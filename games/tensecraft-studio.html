@@ -1,0 +1,2394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TenseCraft — Interactive English Tenses Studio & 2,000-Question Game</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --past-main: #d97706;
+      --past-soft: #fef3c7;
+      --present-main: #059669;
+      --present-soft: #d1fae5;
+      --future-main: #4f46e5;
+      --future-soft: #e0e7ff;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+    .tab-active {
+      background-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    }
+    .glass-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.03);
+    }
+    .tense-pill-active {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.22); opacity: 0.78; }
+    }
+    .svg-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -28; }
+    }
+    .svg-flow {
+      animation: dashFlow 1.8s linear infinite;
+    }
+    .formula-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 0.82rem;
+      line-height: 1.2;
+    }
+    .option-btn {
+      transition: all 0.16s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: #94a3b8;
+      background-color: #f8fafc;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <a href="../index.html" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-sm font-medium flex items-center gap-1.5 transition" title="Back to Main Page">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Back</span>
+        </a>
+        <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="clock" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-none">TenseCraft</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Beginner Friendly</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">English Tenses Timeline & 2,000-Question Arcade</p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto max-w-full" aria-label="Main navigation">
+        <button id="nav-learn" data-tab="learn" class="nav-tab tab-active flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Learn</span>
+        </button>
+        <button id="nav-timeline" data-tab="timeline" class="nav-tab text-slate-600 hover:text-slate-900 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+          <i data-lucide="git-commit-horizontal" class="w-4 h-4"></i>
+          <span>Timeline</span>
+        </button>
+        <button id="nav-game1" data-tab="game1" class="nav-tab text-slate-600 hover:text-slate-900 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+          <i data-lucide="search-check" class="w-4 h-4"></i>
+          <span>Identify Game</span>
+        </button>
+        <button id="nav-game2" data-tab="game2" class="nav-tab text-slate-600 hover:text-slate-900 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+          <i data-lucide="pen-line" class="w-4 h-4"></i>
+          <span>Fill Blanks</span>
+        </button>
+      </nav>
+
+      <!-- Sound & Stats Quick Controls -->
+      <div class="flex items-center gap-2">
+        <button id="btn-sound-toggle" type="button" title="Toggle sound effects" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors">
+          <i data-lucide="volume-2" id="sound-icon" class="w-4 h-4 text-emerald-600"></i>
+          <span id="sound-label" class="hidden md:inline">Sound On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== TAB 1: LEARN & STRUCTURE ==================== -->
+    <section id="view-learn" class="fade-in space-y-6">
+      <!-- Intro Banner -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-white via-slate-50/70 to-indigo-50/40">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5 max-w-2xl">
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Master All 12 English Tenses</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Every English tense combines a <strong class="text-slate-800">Time</strong> (Past, Present, or Future) with an <strong class="text-slate-800">Aspect</strong> (Simple, Continuous, Perfect, or Perfect Continuous). Click any tense below to see its structure, timeline, and everyday examples.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button data-goto="timeline" class="quick-goto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-slate-300 text-xs sm:text-sm font-semibold text-slate-800 shadow-sm transition-all">
+              <i data-lucide="git-commit-horizontal" class="w-4 h-4 text-indigo-600"></i>
+              Compare Timeline
+            </button>
+            <button data-goto="game1" class="quick-goto inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs sm:text-sm font-semibold text-white shadow-sm transition-all">
+              <i data-lucide="gamepad-2" class="w-4 h-4 text-emerald-400"></i>
+              Play Games (2,000 Qs)
+            </button>
+          </div>
+        </div>
+
+        <!-- Time Filter Pills -->
+        <div class="mt-5 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">Filter Time:</span>
+          <button data-learn-filter="all" class="learn-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white transition-all">All 12 Tenses</button>
+          <button data-learn-filter="past" class="learn-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition-all">Past (4)</button>
+          <button data-learn-filter="present" class="learn-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition-all">Present (4)</button>
+          <button data-learn-filter="future" class="learn-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 transition-all">Future (4)</button>
+        </div>
+      </div>
+
+      <!-- 12 Tense Selector Grid + Active Detail Panel -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Selector List -->
+        <div class="lg:col-span-4 space-y-2.5" id="learn-tense-list"></div>
+
+        <!-- Right: Detailed Study Card -->
+        <div class="lg:col-span-8" id="learn-detail-card"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CHRONOLOGICAL TIMELINE ==================== -->
+    <section id="view-timeline" class="hidden fade-in space-y-6">
+      <!-- Interactive Timeline Spotlight -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">Chronological Tense Timeline</h2>
+            <p class="text-sm text-slate-600 mt-0.5">See exactly where each action happens on the timeline of <strong class="text-amber-700">Past</strong>, <strong class="text-emerald-700">Now</strong>, and <strong class="text-indigo-700">Future</strong>.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="timeline-story-select" class="text-xs font-semibold text-slate-500">Everyday Action:</label>
+            <select id="timeline-story-select" class="text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900">
+              <option value="cook">Cook dinner</option>
+              <option value="read">Read a book</option>
+              <option value="study">Study English</option>
+              <option value="walk">Walk in the park</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Spotlight Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3">
+          <div class="flex items-center gap-2">
+            <button id="tl-prev" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center gap-1">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i> Prev
+            </button>
+            <button id="tl-next" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 flex items-center gap-1">
+              Next <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+            <button id="tl-tour" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-white flex items-center gap-1.5">
+              <i data-lucide="play" id="tl-tour-icon" class="w-3.5 h-3.5"></i>
+              <span id="tl-tour-label">Auto Tour</span>
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-medium text-slate-600">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-900 inline-block"></span> Specific Event</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-5 h-1.5 rounded-full bg-emerald-500 inline-block"></span> Ongoing Action</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full border-2 border-dashed border-indigo-600 inline-block"></span> Reference Point</span>
+          </div>
+        </div>
+
+        <!-- Interactive Spotlight SVG Canvas -->
+        <div id="timeline-spotlight" class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5"></div>
+
+        <!-- Quick Tense Pills for Spotlight -->
+        <div id="timeline-pill-bar" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2"></div>
+      </div>
+
+      <!-- Master Comparison Map (All 12 Tenses Stacked Chronologically) -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">All 12 Tenses at a Glance</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Click any row to inspect it above or jump straight to its structure.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold">
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200">Past</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Present</span>
+            <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Future</span>
+          </div>
+        </div>
+        <div id="timeline-master-list" class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden bg-white"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: GAME 1 — IDENTIFY THE TENSE ==================== -->
+    <section id="view-game1" class="hidden fade-in space-y-5">
+      <!-- Game 1 Header & Controls -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">GAME 1</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Identify the Tense</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Read the everyday sentence and pick the exact English tense it uses. <strong>1,000 unique questions</strong> ready!</p>
+          </div>
+          <!-- Scoreboard Pills -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-800">
+              Score: <span id="g1-score" class="text-emerald-600">0</span>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-800">
+              Streak: <span id="g1-streak" class="text-amber-600">0</span> 🔥
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-800">
+              Accuracy: <span id="g1-acc">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters & Mode Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-slate-100">
+          <div>
+            <label for="g1-filter" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Tense Pack</label>
+            <select id="g1-filter" class="w-full text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800">
+              <option value="all">All 12 Tenses (1,000 Qs)</option>
+              <option value="core6">Beginner Core 6 (Simple &amp; Cont.)</option>
+              <option value="past">Past Tenses Only (4)</option>
+              <option value="present">Present Tenses Only (4)</option>
+              <option value="future">Future Tenses Only (4)</option>
+            </select>
+          </div>
+          <div>
+            <label for="g1-mode" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Session Length</label>
+            <select id="g1-mode" class="w-full text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800">
+              <option value="marathon">Full Bank (1,000 Questions)</option>
+              <option value="quick10">Quick Practice (10 Questions)</option>
+              <option value="quick25">Classroom Sprint (25 Questions)</option>
+            </select>
+          </div>
+          <div>
+            <label for="g1-jump" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Jump to Question #</label>
+            <div class="flex gap-1.5">
+              <input id="g1-jump" type="number" min="1" max="1000" placeholder="1 - 1000" class="w-full text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800" />
+              <button id="g1-jump-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-xs font-bold text-slate-800">Go</button>
+            </div>
+          </div>
+          <div class="flex items-end gap-2">
+            <button id="g1-shuffle" type="button" class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-1.5">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Shuffle / Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game 1 Play Card -->
+      <div id="g1-play-area" class="glass-card rounded-2xl p-5 sm:p-7 space-y-6">
+        <!-- Progress Bar -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+            <span id="g1-progress-label">Question 1 of 1,000</span>
+            <span id="g1-bank-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Bank ID #1</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="g1-progress-bar" class="h-full bg-slate-900 rounded-full transition-all duration-300" style="width: 1%"></div>
+          </div>
+        </div>
+
+        <!-- Sentence Prompt -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-7 text-center space-y-4">
+          <div class="flex items-center justify-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Which tense is used in this sentence?</span>
+          </div>
+          <p id="g1-sentence" class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 leading-snug"></p>
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <button id="g1-speak" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5 text-indigo-600"></i> Listen
+            </button>
+            <button id="g1-hint-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700">
+              <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-amber-500"></i> Highlight Clue
+            </button>
+          </div>
+          <p id="g1-hint-text" class="hidden text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5 inline-block"></p>
+        </div>
+
+        <!-- 4 Multiple Choice Options -->
+        <div id="g1-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Instant Feedback Box -->
+        <div id="g1-feedback" class="hidden rounded-2xl p-4 sm:p-5 border space-y-3 fade-in"></div>
+
+        <!-- Footer Controls -->
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <span class="text-[11px] text-slate-400 hidden sm:inline">Tip: Press keys 1–4 to answer, Enter for next</span>
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="g1-skip" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-600">Skip</button>
+            <button id="g1-next" type="button" class="hidden px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs sm:text-sm font-semibold text-white items-center gap-1.5">
+              Next Question <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game 1 Summary Card (for Quick Rounds) -->
+      <div id="g1-summary" class="hidden glass-card rounded-2xl p-6 sm:p-8 text-center space-y-5 fade-in"></div>
+    </section>
+
+    <!-- ==================== TAB 4: GAME 2 — FILL IN THE BLANKS ==================== -->
+    <section id="view-game2" class="hidden fade-in space-y-5">
+      <!-- Game 2 Header & Controls -->
+      <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800">GAME 2</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Fill in the Blanks</h2>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Look at the target tense and complete the sentence with the right verb form. <strong>1,000 separate everyday questions!</strong></p>
+          </div>
+          <!-- Scoreboard Pills -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-800">
+              Score: <span id="g2-score" class="text-emerald-600">0</span>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-800">
+              Streak: <span id="g2-streak" class="text-amber-600">0</span> 🔥
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-800">
+              Accuracy: <span id="g2-acc">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filters & Mode Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 pt-2 border-t border-slate-100">
+          <div>
+            <label for="g2-filter" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Tense Pack</label>
+            <select id="g2-filter" class="w-full text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800">
+              <option value="all">All 12 Tenses (1,000 Qs)</option>
+              <option value="core6">Beginner Core 6 (Simple &amp; Cont.)</option>
+              <option value="past">Past Tenses Only (4)</option>
+              <option value="present">Present Tenses Only (4)</option>
+              <option value="future">Future Tenses Only (4)</option>
+            </select>
+          </div>
+          <div>
+            <label for="g2-mode" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Session Length</label>
+            <select id="g2-mode" class="w-full text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800">
+              <option value="marathon">Full Bank (1,000 Questions)</option>
+              <option value="quick10">Quick Practice (10 Questions)</option>
+              <option value="quick25">Classroom Sprint (25 Questions)</option>
+            </select>
+          </div>
+          <div>
+            <label for="g2-input-mode" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Answer Style</label>
+            <select id="g2-input-mode" class="w-full text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800">
+              <option value="choices">Tap Choices (Beginner)</option>
+              <option value="typing">Type Answer (Challenge)</option>
+            </select>
+          </div>
+          <div>
+            <label for="g2-jump" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1">Jump to Question #</label>
+            <div class="flex gap-1.5">
+              <input id="g2-jump" type="number" min="1" max="1000" placeholder="1 - 1000" class="w-full text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800" />
+              <button id="g2-jump-btn" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-xs font-bold text-slate-800">Go</button>
+            </div>
+          </div>
+          <div class="flex items-end gap-2">
+            <button id="g2-shuffle" type="button" class="flex-1 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs sm:text-sm font-semibold text-white flex items-center justify-center gap-1.5">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Shuffle / Reset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game 2 Play Card -->
+      <div id="g2-play-area" class="glass-card rounded-2xl p-5 sm:p-7 space-y-6">
+        <!-- Progress Bar -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+            <span id="g2-progress-label">Question 1 of 1,000</span>
+            <span id="g2-bank-badge" class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Bank ID #1</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="g2-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 1%"></div>
+          </div>
+        </div>
+
+        <!-- Target Tense Banner + Blank Sentence -->
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5 sm:p-7 text-center space-y-4">
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Target Tense:</span>
+            <span id="g2-target-tense" class="px-3.5 py-1 rounded-full text-sm font-extrabold shadow-sm"></span>
+            <span id="g2-polarity-badge" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 border border-rose-200">Negative Form</span>
+          </div>
+
+          <p id="g2-sentence" class="text-xl sm:text-2xl md:text-3xl font-bold text-slate-900 leading-relaxed"></p>
+
+          <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-slate-700">
+              Base Verb: <strong id="g2-base-verb" class="text-indigo-700"></strong>
+            </span>
+            <button id="g2-formula-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-500"></i> Show Formula Hint
+            </button>
+            <button id="g2-speak" type="button" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700">
+              <i data-lucide="volume-2" class="w-3.5 h-3.5 text-indigo-600"></i> Listen Full Sentence
+            </button>
+          </div>
+          <div id="g2-formula-hint" class="hidden text-xs font-semibold text-indigo-900 bg-indigo-50 border border-indigo-200 rounded-lg px-3.5 py-2 inline-block"></div>
+        </div>
+
+        <!-- Answer Area: Tap Choices -->
+        <div id="g2-choices-wrap" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+        <!-- Answer Area: Type Mode -->
+        <form id="g2-typing-form" class="hidden max-w-xl mx-auto flex flex-col sm:flex-row gap-2.5">
+          <input id="g2-typing-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type the exact verb phrase (e.g., is cooking)" class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-indigo-600 focus:outline-none text-base font-semibold text-slate-900 bg-white" />
+          <button id="g2-typing-submit" type="submit" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-sm font-bold text-white shadow-sm transition-colors">Check Answer</button>
+        </form>
+
+        <!-- Instant Feedback Box -->
+        <div id="g2-feedback" class="hidden rounded-2xl p-4 sm:p-5 border space-y-3 fade-in"></div>
+
+        <!-- Footer Controls -->
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <span class="text-[11px] text-slate-400 hidden sm:inline">Tip: Contractions like "doesn't" or "won't" are also accepted in Type Mode</span>
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="g2-skip" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-semibold text-slate-600">Skip</button>
+            <button id="g2-next" type="button" class="hidden px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs sm:text-sm font-semibold text-white items-center gap-1.5">
+              Next Question <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game 2 Summary Card -->
+      <div id="g2-summary" class="hidden glass-card rounded-2xl p-6 sm:p-8 text-center space-y-5 fade-in"></div>
+    </section>
+
+  </main>
+
+  <!-- Compact Footer -->
+  <footer class="border-t border-slate-200 bg-white mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>TenseCraft Learning Studio • 12 Tenses • <strong id="footer-counts" class="text-slate-700">2,000 Unique Questions</strong></span>
+      <span>Designed for beginner English learners with everyday examples</span>
+    </div>
+  </footer>
+
+<script>
+/* ============================================================================
+   1. SOUND ENGINE (Web Audio API — zero external audio files)
+   ============================================================================ */
+const SoundFX = (() => {
+  let ctx = null;
+  let enabled = true;
+
+  function ensureCtx() {
+    if (!enabled) return null;
+    if (!ctx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) ctx = new AudioCtx();
+    }
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+    return ctx;
+  }
+
+  function playTone(freq, duration, type = 'sine', delay = 0, gainVal = 0.08) {
+    const c = ensureCtx();
+    if (!c) return;
+    const osc = c.createOscillator();
+    const gain = c.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, c.currentTime + delay);
+    gain.gain.setValueAtTime(0.001, c.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(gainVal, c.currentTime + delay + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + delay + duration);
+    osc.connect(gain);
+    gain.connect(c.destination);
+    osc.start(c.currentTime + delay);
+    osc.stop(c.currentTime + delay + duration + 0.02);
+  }
+
+  return {
+    get enabled() { return enabled; },
+    toggle() {
+      enabled = !enabled;
+      if (enabled) playTone(520, 0.1, 'sine', 0, 0.05);
+      return enabled;
+    },
+    correct() {
+      playTone(523.25, 0.14, 'triangle', 0, 0.09);
+      playTone(659.25, 0.2, 'triangle', 0.08, 0.09);
+    },
+    wrong() {
+      playTone(240, 0.16, 'sawtooth', 0, 0.05);
+      playTone(195, 0.22, 'sawtooth', 0.1, 0.045);
+    },
+    celebrate() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.24, 'triangle', i * 0.09, 0.08));
+    }
+  };
+})();
+
+function speakText(text) {
+  try {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    utter.rate = 0.92;
+    window.speechSynthesis.speak(utter);
+  } catch (e) { /* ignore */ }
+}
+
+/* ============================================================================
+   2. ALL 12 ENGLISH TENSES — STRUCTURE, TIMELINE METADATA & EVERYDAY EXAMPLES
+   ============================================================================ */
+const TENSES = [
+  {
+    id: 'past_simple',
+    name: 'Past Simple',
+    group: 'past',
+    aspect: 'Simple',
+    core6: true,
+    shortRule: 'Finished action at a specific time in the past.',
+    whenToUse: 'Use Past Simple for actions that started and completely finished in the past, like what you did yesterday or last week.',
+    formula: {
+      aff: ['Subject', 'Verb (V2 / -ed)'],
+      neg: ['Subject', 'did not', 'Base Verb (V1)'],
+      q:   ['Did', 'Subject', 'Base Verb (V1)?']
+    },
+    quickFormula: 'Subject + Past Verb (V2)  |  Negative: did not + Base Verb',
+    signals: ['yesterday', 'last night', 'two days ago', 'last Sunday', 'in 2022'],
+    tip: 'After "did not" (didn\'t), always return to the base verb: say "I did not go", not "I did not went".',
+    examples: [
+      { type: '+', text: 'I walked to the market yesterday morning.' },
+      { type: '+', text: 'Priya baked a chocolate cake last Sunday.' },
+      { type: '−', text: 'They did not watch television last night.' },
+      { type: '?', text: 'Did you call your grandmother yesterday?' }
+    ],
+    timelineDesc: 'A single completed dot located clearly in the PAST, before NOW.',
+    story: {
+      cook: 'She cooked dinner at 7 PM yesterday.',
+      read: 'She read a book yesterday evening.',
+      study: 'She studied English last night.',
+      walk: 'She walked in the park yesterday.'
+    }
+  },
+  {
+    id: 'past_continuous',
+    name: 'Past Continuous',
+    group: 'past',
+    aspect: 'Continuous',
+    core6: true,
+    shortRule: 'Action that was in progress at a specific moment in the past.',
+    whenToUse: 'Use Past Continuous to describe an ongoing action happening at a particular time in the past, or an action interrupted by another event.',
+    formula: {
+      aff: ['Subject', 'was / were', 'Verb-ing'],
+      neg: ['Subject', 'was / were + not', 'Verb-ing'],
+      q:   ['Was / Were', 'Subject', 'Verb-ing?']
+    },
+    quickFormula: 'Subject + was/were + Verb-ing',
+    signals: ['at 7 PM yesterday', 'while', 'when the phone rang', 'all evening yesterday'],
+    tip: 'Use "was" with I, he, she, it. Use "were" with you, we, they.',
+    examples: [
+      { type: '+', text: 'I was cooking dinner when the phone rang.' },
+      { type: '+', text: 'The children were playing in the garden at 5 PM.' },
+      { type: '−', text: 'He was not sleeping when you knocked.' },
+      { type: '?', text: 'Were you listening to music last night?' }
+    ],
+    timelineDesc: 'An ongoing wave happening around a specific moment (or interruption) in the PAST.',
+    story: {
+      cook: 'She was cooking dinner when the phone rang.',
+      read: 'She was reading a book at 8 PM yesterday.',
+      study: 'She was studying English when it started to rain.',
+      walk: 'She was walking in the park at sunrise yesterday.'
+    }
+  },
+  {
+    id: 'past_perfect',
+    name: 'Past Perfect',
+    group: 'past',
+    aspect: 'Perfect',
+    core6: false,
+    shortRule: 'Action finished BEFORE another past event.',
+    whenToUse: 'Use Past Perfect when two things happened in the past and you want to show which one finished first.',
+    formula: {
+      aff: ['Subject', 'had', 'Past Participle (V3)'],
+      neg: ['Subject', 'had not', 'Past Participle (V3)'],
+      q:   ['Had', 'Subject', 'Past Participle (V3)?']
+    },
+    quickFormula: 'Subject + had + Past Participle (V3)',
+    signals: ['before the guests arrived', 'by the time', 'already', 'before sunset'],
+    tip: 'Great news: "had" stays the same for every subject (I, you, he, she, we, they)!',
+    examples: [
+      { type: '+', text: 'We had cleaned the kitchen before the guests arrived.' },
+      { type: '+', text: 'The bus had left before I reached the stop.' },
+      { type: '−', text: 'She had not eaten breakfast before 9 AM.' },
+      { type: '?', text: 'Had you finished your homework before dinner?' }
+    ],
+    timelineDesc: 'An earlier past event (1st) completed BEFORE a second past reference point (2nd).',
+    story: {
+      cook: 'She had cooked dinner before the guests arrived.',
+      read: 'She had read the book before the class started.',
+      study: 'She had studied English before moving abroad.',
+      walk: 'She had walked in the park before the rain began.'
+    }
+  },
+  {
+    id: 'past_perfect_continuous',
+    name: 'Past Perfect Continuous',
+    group: 'past',
+    aspect: 'Perfect Continuous',
+    core6: false,
+    shortRule: 'Ongoing action that continued up to a past moment.',
+    whenToUse: 'Use Past Perfect Continuous to show how long an action had been happening before another past event stopped or met it.',
+    formula: {
+      aff: ['Subject', 'had been', 'Verb-ing'],
+      neg: ['Subject', 'had not been', 'Verb-ing'],
+      q:   ['Had', 'Subject', 'been + Verb-ing?']
+    },
+    quickFormula: 'Subject + had been + Verb-ing',
+    signals: ['for two hours before...', 'since morning before...', 'all day before...'],
+    tip: 'Focuses on the duration ("for two hours") leading up to a past moment.',
+    examples: [
+      { type: '+', text: 'Rohan had been waiting for thirty minutes before the train came.' },
+      { type: '+', text: 'They had been painting the room all morning before lunch.' },
+      { type: '−', text: 'I had not been feeling well before I saw the doctor.' },
+      { type: '?', text: 'How long had you been studying before the test?' }
+    ],
+    timelineDesc: 'A continuous duration stretching in the PAST right up to a past reference point.',
+    story: {
+      cook: 'She had been cooking dinner for an hour before we arrived.',
+      read: 'She had been reading a book for two hours before bedtime.',
+      study: 'She had been studying English for a year before the exam.',
+      walk: 'She had been walking in the park for thirty minutes before it rained.'
+    }
+  },
+  {
+    id: 'present_simple',
+    name: 'Present Simple',
+    group: 'present',
+    aspect: 'Simple',
+    core6: true,
+    shortRule: 'Daily habits, routines, and general truths.',
+    whenToUse: 'Use Present Simple for things you do regularly (habits), schedules, and facts that are always true.',
+    formula: {
+      aff: ['Subject', 'Base Verb (add -s/-es for he/she/it)'],
+      neg: ['Subject', 'do / does + not', 'Base Verb (V1)'],
+      q:   ['Do / Does', 'Subject', 'Base Verb (V1)?']
+    },
+    quickFormula: 'Subject + V1 (or V1+s/es for he/she/it)  |  Neg: do/does not + V1',
+    signals: ['every day', 'every morning', 'usually', 'always', 'on weekends'],
+    tip: 'Remember to add -s or -es for he, she, it, or one person (e.g., "Priya drinks tea").',
+    examples: [
+      { type: '+', text: 'I drink a cup of warm tea every morning.' },
+      { type: '+', text: 'My father reads the newspaper after breakfast.' },
+      { type: '−', text: 'She does not eat spicy food on Mondays.' },
+      { type: '?', text: 'Do you take the bus to college every day?' }
+    ],
+    timelineDesc: 'Repeated dots happening regularly across Past, NOW, and Future (habits & routines).',
+    story: {
+      cook: 'She cooks dinner for her family every evening.',
+      read: 'She reads a book before bed every night.',
+      study: 'She studies English for thirty minutes every day.',
+      walk: 'She walks in the park every morning.'
+    }
+  },
+  {
+    id: 'present_continuous',
+    name: 'Present Continuous',
+    group: 'present',
+    aspect: 'Continuous',
+    core6: true,
+    shortRule: 'Action happening right now at this moment.',
+    whenToUse: 'Use Present Continuous for actions happening right now as you speak, or temporary activities happening around today.',
+    formula: {
+      aff: ['Subject', 'am / is / are', 'Verb-ing'],
+      neg: ['Subject', 'am / is / are + not', 'Verb-ing'],
+      q:   ['Am / Is / Are', 'Subject', 'Verb-ing?']
+    },
+    quickFormula: 'Subject + am/is/are + Verb-ing',
+    signals: ['right now', 'at the moment', 'today', 'Look!', 'Listen!'],
+    tip: 'Match the helper verb: I → am, he/she/it → is, you/we/they → are.',
+    examples: [
+      { type: '+', text: 'My mother is watering the plants right now.' },
+      { type: '+', text: 'We are practicing English at the moment.' },
+      { type: '−', text: 'He is not watching TV right now.' },
+      { type: '?', text: 'Are you waiting for the bus?' }
+    ],
+    timelineDesc: 'An active wave happening right across the NOW marker at this exact moment.',
+    story: {
+      cook: 'She is cooking dinner in the kitchen right now.',
+      read: 'She is reading a book at the moment.',
+      study: 'She is studying English right now.',
+      walk: 'She is walking in the park right now.'
+    }
+  },
+  {
+    id: 'present_perfect',
+    name: 'Present Perfect',
+    group: 'present',
+    aspect: 'Perfect',
+    core6: false,
+    shortRule: 'Past action connected to NOW (result or life experience).',
+    whenToUse: 'Use Present Perfect when an action happened at an unspecified time in the past and matters right now, or happened recently.',
+    formula: {
+      aff: ['Subject', 'have / has', 'Past Participle (V3)'],
+      neg: ['Subject', 'have / has + not', 'Past Participle (V3)'],
+      q:   ['Have / Has', 'Subject', 'Past Participle (V3)?']
+    },
+    quickFormula: 'Subject + have/has + Past Participle (V3)',
+    signals: ['already', 'yet', 'recently', 'so far', 'this week', 'many times'],
+    tip: 'Do NOT use specific past dates like "yesterday" with Present Perfect. Say "I have eaten" (result now), not "I have eaten yesterday".',
+    examples: [
+      { type: '+', text: 'I have washed all the dishes today.' },
+      { type: '+', text: 'Aarav has visited the library three times this month.' },
+      { type: '−', text: 'They have not packed their bags yet.' },
+      { type: '?', text: 'Have you tried this new fruit juice?' }
+    ],
+    timelineDesc: 'An action started/done in the PAST with a bridge connecting its result to NOW.',
+    story: {
+      cook: 'She has cooked dinner already, so the table is ready.',
+      read: 'She has read three chapters this week.',
+      study: 'She has studied English recently.',
+      walk: 'She has walked in the park many times.'
+    }
+  },
+  {
+    id: 'present_perfect_continuous',
+    name: 'Present Perfect Continuous',
+    group: 'present',
+    aspect: 'Perfect Continuous',
+    core6: false,
+    shortRule: 'Action started in the past and STILL going on now.',
+    whenToUse: 'Use Present Perfect Continuous to emphasize how long an activity has been happening from the past all the way up to right now.',
+    formula: {
+      aff: ['Subject', 'have / has + been', 'Verb-ing'],
+      neg: ['Subject', 'have / has + not been', 'Verb-ing'],
+      q:   ['Have / Has', 'Subject', 'been + Verb-ing?']
+    },
+    quickFormula: 'Subject + have/has + been + Verb-ing',
+    signals: ['for two hours', 'since morning', 'all afternoon', 'since 8 AM'],
+    tip: 'Use "for" with a length of time (for 2 hours) and "since" with a starting point (since 9 AM).',
+    examples: [
+      { type: '+', text: 'I have been studying English for two hours.' },
+      { type: '+', text: 'Meera has been baking cookies since morning.' },
+      { type: '−', text: 'We have not been waiting for a long time.' },
+      { type: '?', text: 'How long have you been living in this city?' }
+    ],
+    timelineDesc: 'A continuous wave starting in the PAST and flowing right into NOW (and still continuing).',
+    story: {
+      cook: 'She has been cooking dinner for forty minutes.',
+      read: 'She has been reading a book since morning.',
+      study: 'She has been studying English for two hours.',
+      walk: 'She has been walking in the park since 6 AM.'
+    }
+  },
+  {
+    id: 'future_simple',
+    name: 'Future Simple',
+    group: 'future',
+    aspect: 'Simple',
+    core6: true,
+    shortRule: 'Future plans, quick decisions, promises, or predictions.',
+    whenToUse: 'Use Future Simple to talk about actions that will happen later today, tomorrow, or any time in the future.',
+    formula: {
+      aff: ['Subject', 'will', 'Base Verb (V1)'],
+      neg: ['Subject', 'will not (won\'t)', 'Base Verb (V1)'],
+      q:   ['Will', 'Subject', 'Base Verb (V1)?']
+    },
+    quickFormula: 'Subject + will + Base Verb (V1)',
+    signals: ['tomorrow', 'next week', 'tonight', 'this weekend', 'soon'],
+    tip: 'Always use the plain base verb after "will" — never add -s or -ed ("He will go", not "He will goes").',
+    examples: [
+      { type: '+', text: 'I will buy fresh vegetables tomorrow morning.' },
+      { type: '+', text: 'My friends will visit our house next Sunday.' },
+      { type: '−', text: 'She will not forget her umbrella tonight.' },
+      { type: '?', text: 'Will you help me carry this box?' }
+    ],
+    timelineDesc: 'A single event dot placed clearly ahead in the FUTURE, after NOW.',
+    story: {
+      cook: 'She will cook dinner tomorrow evening.',
+      read: 'She will read a book tonight.',
+      study: 'She will study English tomorrow morning.',
+      walk: 'She will walk in the park next Sunday.'
+    }
+  },
+  {
+    id: 'future_continuous',
+    name: 'Future Continuous',
+    group: 'future',
+    aspect: 'Continuous',
+    core6: true,
+    shortRule: 'Action that will be in progress at a specific future time.',
+    whenToUse: 'Use Future Continuous to picture yourself in the middle of doing something at a particular moment in the future.',
+    formula: {
+      aff: ['Subject', 'will be', 'Verb-ing'],
+      neg: ['Subject', 'will not be', 'Verb-ing'],
+      q:   ['Will', 'Subject', 'be + Verb-ing?']
+    },
+    quickFormula: 'Subject + will be + Verb-ing',
+    signals: ['at 8 PM tomorrow', 'at this time next week', 'when you arrive tomorrow'],
+    tip: 'Think of it as a snapshot of the future: "At 8 PM tomorrow, I will be eating dinner."',
+    examples: [
+      { type: '+', text: 'We will be traveling by train at 9 AM tomorrow.' },
+      { type: '+', text: 'Sarah will be practicing the guitar this evening.' },
+      { type: '−', text: 'I will not be working at midnight tonight.' },
+      { type: '?', text: 'Will you be watching the match at 7 PM?' }
+    ],
+    timelineDesc: 'An ongoing wave happening around a specific future clock-time in the FUTURE.',
+    story: {
+      cook: 'She will be cooking dinner at 7 PM tomorrow.',
+      read: 'She will be reading a book at this time tomorrow.',
+      study: 'She will be studying English at 10 AM tomorrow.',
+      walk: 'She will be walking in the park tomorrow morning.'
+    }
+  },
+  {
+    id: 'future_perfect',
+    name: 'Future Perfect',
+    group: 'future',
+    aspect: 'Perfect',
+    core6: false,
+    shortRule: 'Action that will be COMPLETED before a future deadline.',
+    whenToUse: 'Use Future Perfect when looking back from a future point in time to say something will already be finished by then.',
+    formula: {
+      aff: ['Subject', 'will have', 'Past Participle (V3)'],
+      neg: ['Subject', 'will not have', 'Past Participle (V3)'],
+      q:   ['Will', 'Subject', 'have + Past Participle (V3)?']
+    },
+    quickFormula: 'Subject + will have + Past Participle (V3)',
+    signals: ['by tomorrow evening', 'by 6 PM tonight', 'by next Monday', 'before you arrive'],
+    tip: 'Look for the word "by" + a future time (by 5 PM, by Friday) — it is a strong clue for Future Perfect!',
+    examples: [
+      { type: '+', text: 'I will have finished my project by 6 PM tonight.' },
+      { type: '+', text: 'My parents will have painted the living room by Sunday.' },
+      { type: '−', text: 'He will not have arrived by noon.' },
+      { type: '?', text: 'Will you have cleaned your desk by evening?' }
+    ],
+    timelineDesc: 'An action completed BEFORE a future deadline marker on the timeline.',
+    story: {
+      cook: 'She will have cooked dinner by 8 PM tonight.',
+      read: 'She will have read the whole book by Friday.',
+      study: 'She will have studied all chapters by tomorrow evening.',
+      walk: 'She will have walked five kilometers by 7 AM.'
+    }
+  },
+  {
+    id: 'future_perfect_continuous',
+    name: 'Future Perfect Continuous',
+    group: 'future',
+    aspect: 'Perfect Continuous',
+    core6: false,
+    shortRule: 'How long an action will have been continuing by a future time.',
+    whenToUse: 'Use Future Perfect Continuous to measure the total duration of an ongoing activity up to a specific point in the future.',
+    formula: {
+      aff: ['Subject', 'will have been', 'Verb-ing'],
+      neg: ['Subject', 'will not have been', 'Verb-ing'],
+      q:   ['Will', 'Subject', 'have been + Verb-ing?']
+    },
+    quickFormula: 'Subject + will have been + Verb-ing',
+    signals: ['for two hours by 5 PM', 'for thirty minutes by noon', 'for an hour by the time...'],
+    tip: 'Combines duration ("for 2 hours") + future checkpoint ("by 5 PM").',
+    examples: [
+      { type: '+', text: 'By 5 PM, I will have been studying for three hours.' },
+      { type: '+', text: 'They will have been playing badminton for an hour by noon.' },
+      { type: '−', text: 'She will not have been waiting for long by the time we get there.' },
+      { type: '?', text: 'How long will you have been living here by next year?' }
+    ],
+    timelineDesc: 'A continuous duration stretching forward and measured right up to a FUTURE deadline.',
+    story: {
+      cook: 'She will have been cooking dinner for two hours by 8 PM.',
+      read: 'She will have been reading a book for an hour by 9 PM.',
+      study: 'She will have been studying English for three hours by noon.',
+      walk: 'She will have been walking in the park for an hour by 7 AM.'
+    }
+  }
+];
+
+const TENSE_MAP = Object.fromEntries(TENSES.map(t => [t.id, t]));
+
+const GROUP_STYLE = {
+  past: {
+    badge: 'bg-amber-100 text-amber-800 border-amber-200',
+    pillActive: 'bg-amber-600 text-white border-amber-600',
+    pillIdle: 'bg-amber-50/70 text-amber-900 border-amber-200 hover:bg-amber-100/80',
+    accent: '#d97706',
+    softBg: '#fef3c7',
+    ring: 'ring-amber-500'
+  },
+  present: {
+    badge: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+    pillActive: 'bg-emerald-600 text-white border-emerald-600',
+    pillIdle: 'bg-emerald-50/70 text-emerald-900 border-emerald-200 hover:bg-emerald-100/80',
+    accent: '#059669',
+    softBg: '#d1fae5',
+    ring: 'ring-emerald-500'
+  },
+  future: {
+    badge: 'bg-indigo-100 text-indigo-800 border-indigo-200',
+    pillActive: 'bg-indigo-600 text-white border-indigo-600',
+    pillIdle: 'bg-indigo-50/70 text-indigo-900 border-indigo-200 hover:bg-indigo-100/80',
+    accent: '#4f46e5',
+    softBg: '#e0e7ff',
+    ring: 'ring-indigo-500'
+  }
+};
+
+/* ============================================================================
+   3. CHRONOLOGICAL TIMELINE SVG RENDERER
+   ============================================================================ */
+function renderTimelineSVG(tenseId, compact = false) {
+  const t = TENSE_MAP[tenseId];
+  const color = GROUP_STYLE[t.group].accent;
+  const soft = GROUP_STYLE[t.group].softBg;
+  const w = 640;
+  const h = compact ? 104 : 152;
+  const axisY = compact ? 58 : 88;
+  const nowX = 320;
+  const leftX = 36;
+  const rightX = 604;
+
+  // Aspect-specific visual overlays
+  let visual = '';
+  const uid = `tl_${tenseId}_${compact ? 'c' : 'f'}`;
+
+  if (tenseId === 'past_simple') {
+    visual = `
+      <circle cx="170" cy="${axisY}" r="11" fill="${color}" class="svg-pulse" />
+      <circle cx="170" cy="${axisY}" r="5" fill="#ffffff" />
+      ${compact ? '' : `<text x="170" y="${axisY - 24}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}">Completed Action</text>`}
+    `;
+  } else if (tenseId === 'past_continuous') {
+    visual = `
+      <path d="M 110 ${axisY} Q 130 ${axisY - 18}, 150 ${axisY} T 190 ${axisY} T 230 ${axisY}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 6" class="svg-flow" />
+      <line x1="170" y1="${axisY - 26}" x2="170" y2="${axisY + 22}" stroke="#0f172a" stroke-width="2" stroke-dasharray="4 3" />
+      <circle cx="170" cy="${axisY}" r="6" fill="#0f172a" />
+      ${compact ? '' : `<text x="170" y="${axisY - 34}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}">In Progress at Past Moment</text>`}
+    `;
+  } else if (tenseId === 'past_perfect') {
+    visual = `
+      <path d="M 115 ${axisY - 4} Q 170 ${axisY - 36}, 222 ${axisY - 4}" fill="none" stroke="${color}" stroke-width="2.5" stroke-dasharray="5 4" />
+      <circle cx="115" cy="${axisY}" r="10" fill="${color}" class="svg-pulse" />
+      <text x="115" y="${axisY + 4}" text-anchor="middle" font-size="10" font-weight="800" fill="#ffffff">1</text>
+      <circle cx="225" cy="${axisY}" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+      <text x="225" y="${axisY + 3.5}" text-anchor="middle" font-size="10" font-weight="800" fill="#0f172a">2</text>
+      ${compact ? '' : `
+        <text x="115" y="${axisY - 22}" text-anchor="middle" font-size="11" font-weight="700" fill="${color}">Happened 1st</text>
+        <text x="225" y="${axisY - 22}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Past Event 2</text>
+      `}
+    `;
+  } else if (tenseId === 'past_perfect_continuous') {
+    visual = `
+      <rect x="92" y="${axisY - 10}" width="132" height="20" rx="10" fill="${soft}" stroke="${color}" stroke-width="2.5" />
+      <line x1="102" y1="${axisY}" x2="214" y2="${axisY}" stroke="${color}" stroke-width="4" stroke-dasharray="8 6" class="svg-flow" />
+      <circle cx="228" cy="${axisY}" r="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+      ${compact ? '' : `
+        <text x="158" y="${axisY - 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${color}">Ongoing Duration → Past Point</text>
+      `}
+    `;
+  } else if (tenseId === 'present_simple') {
+    visual = `
+      ${[140, 200, 260, 320, 380, 440, 500].map(x => `
+        <circle cx="${x}" cy="${axisY}" r="${x === 320 ? 9 : 7}" fill="${color}" />
+      `).join('')}
+      ${compact ? '' : `<text x="320" y="${axisY - 36}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}">Repeated Habit / Always True</text>`}
+    `;
+  } else if (tenseId === 'present_continuous') {
+    visual = `
+      <rect x="255" y="${axisY - 12}" width="130" height="24" rx="12" fill="${soft}" stroke="${color}" stroke-width="2.5" />
+      <path d="M 268 ${axisY} Q 285 ${axisY - 14}, 302 ${axisY} T 336 ${axisY} T 372 ${axisY}" fill="none" stroke="${color}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="10 5" class="svg-flow" />
+      ${compact ? '' : `<text x="320" y="${axisY - 36}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}">Happening Right NOW</text>`}
+    `;
+  } else if (tenseId === 'present_perfect') {
+    visual = `
+      <path d="M 185 ${axisY - 4} Q 252 ${axisY - 42}, 315 ${axisY - 6}" fill="none" stroke="${color}" stroke-width="3" stroke-dasharray="6 4" class="svg-flow" />
+      <circle cx="185" cy="${axisY}" r="9" fill="${color}" />
+      <circle cx="320" cy="${axisY}" r="10" fill="${color}" class="svg-pulse" />
+      <circle cx="320" cy="${axisY}" r="4.5" fill="#ffffff" />
+      ${compact ? '' : `<text x="252" y="${axisY - 34}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}">Past Action → Result NOW</text>`}
+    `;
+  } else if (tenseId === 'present_perfect_continuous') {
+    visual = `
+      <rect x="165" y="${axisY - 11}" width="168" height="22" rx="11" fill="${soft}" stroke="${color}" stroke-width="2.5" />
+      <line x1="176" y1="${axisY}" x2="322" y2="${axisY}" stroke="${color}" stroke-width="4.5" stroke-dasharray="10 6" class="svg-flow" />
+      <polygon points="338,${axisY} 324,${axisY - 7} 324,${axisY + 7}" fill="${color}" />
+      ${compact ? '' : `<text x="248" y="${axisY - 24}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}">Started in Past → Still Going NOW</text>`}
+    `;
+  } else if (tenseId === 'future_simple') {
+    visual = `
+      <circle cx="470" cy="${axisY}" r="11" fill="${color}" class="svg-pulse" />
+      <circle cx="470" cy="${axisY}" r="5" fill="#ffffff" />
+      ${compact ? '' : `<text x="470" y="${axisY - 24}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}">Planned / Future Action</text>`}
+    `;
+  } else if (tenseId === 'future_continuous') {
+    visual = `
+      <path d="M 410 ${axisY} Q 430 ${axisY - 18}, 450 ${axisY} T 490 ${axisY} T 530 ${axisY}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 6" class="svg-flow" />
+      <line x1="470" y1="${axisY - 26}" x2="470" y2="${axisY + 22}" stroke="#0f172a" stroke-width="2" stroke-dasharray="4 3" />
+      <circle cx="470" cy="${axisY}" r="6" fill="#0f172a" />
+      ${compact ? '' : `<text x="470" y="${axisY - 34}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}">In Progress at Future Time</text>`}
+    `;
+  } else if (tenseId === 'future_perfect') {
+    visual = `
+      <path d="M 412 ${axisY - 4} Q 466 ${axisY - 36}, 518 ${axisY - 4}" fill="none" stroke="${color}" stroke-width="2.5" stroke-dasharray="5 4" />
+      <circle cx="412" cy="${axisY}" r="10" fill="${color}" class="svg-pulse" />
+      <circle cx="522" cy="${axisY}" r="9" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+      ${compact ? '' : `
+        <text x="412" y="${axisY - 22}" text-anchor="middle" font-size="11" font-weight="700" fill="${color}">Finished</text>
+        <text x="522" y="${axisY - 22}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Future Deadline</text>
+      `}
+    `;
+  } else if (tenseId === 'future_perfect_continuous') {
+    visual = `
+      <rect x="355" y="${axisY - 10}" width="166" height="20" rx="10" fill="${soft}" stroke="${color}" stroke-width="2.5" />
+      <line x1="366" y1="${axisY}" x2="510" y2="${axisY}" stroke="${color}" stroke-width="4" stroke-dasharray="8 6" class="svg-flow" />
+      <circle cx="524" cy="${axisY}" r="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+      ${compact ? '' : `<text x="442" y="${axisY - 24}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${color}">Ongoing Duration → Future Deadline</text>`}
+    `;
+  }
+
+  return `
+    <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto select-none" role="img" aria-label="Chronological timeline for ${t.name}">
+      <defs>
+        <marker id="arrow-${uid}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
+        </marker>
+      </defs>
+      <!-- Subtle Zone Shading -->
+      <rect x="${leftX}" y="${axisY - 28}" width="${nowX - leftX}" height="56" rx="8" fill="#fffbeb" opacity="0.55" />
+      <rect x="${nowX}" y="${axisY - 28}" width="${rightX - nowX}" height="56" rx="8" fill="#eef2ff" opacity="0.55" />
+
+      <!-- Main Horizontal Axis -->
+      <line x1="${leftX}" y1="${axisY}" x2="${rightX}" y2="${axisY}" stroke="#94a3b8" stroke-width="3" marker-end="url(#arrow-${uid})" />
+
+      <!-- NOW Vertical Divider -->
+      <line x1="${nowX}" y1="${axisY - 22}" x2="${nowX}" y2="${axisY + 26}" stroke="#0f172a" stroke-width="2" stroke-dasharray="4 3" />
+      <rect x="${nowX - 24}" y="${axisY + 28}" width="48" height="19" rx="9.5" fill="#0f172a" />
+      <text x="${nowX}" y="${axisY + 41}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">NOW</text>
+
+      <!-- PAST & FUTURE Labels -->
+      <text x="${leftX + 6}" y="${axisY + 41}" font-size="11" font-weight="800" fill="#b45309">⟵ PAST</text>
+      <text x="${rightX - 6}" y="${axisY + 41}" text-anchor="end" font-size="11" font-weight="800" fill="#4338ca">FUTURE ⟶</text>
+
+      <!-- Tense Overlay -->
+      ${visual}
+    </svg>
+  `;
+}
+
+/* ============================================================================
+   4. DETERMINISTIC 2,000-QUESTION LINGUISTIC ENGINE
+      (1,000 Unique Questions for Game 1 + 1,000 Unique Questions for Game 2)
+   ============================================================================ */
+const SUBJECTS = [
+  { text: 'I', p: '1s' },
+  { text: 'You', p: '2' },
+  { text: 'He', p: '3s' },
+  { text: 'She', p: '3s' },
+  { text: 'We', p: 'pl' },
+  { text: 'They', p: 'pl' },
+  { text: 'Aarav', p: '3s' },
+  { text: 'Priya', p: '3s' },
+  { text: 'Rohan', p: '3s' },
+  { text: 'Meera', p: '3s' },
+  { text: 'Rahul', p: '3s' },
+  { text: 'Ananya', p: '3s' },
+  { text: 'David', p: '3s' },
+  { text: 'Sarah', p: '3s' },
+  { text: 'My mother', p: '3s' },
+  { text: 'My father', p: '3s' },
+  { text: 'My sister', p: '3s' },
+  { text: 'My brother', p: '3s' },
+  { text: 'My best friend', p: '3s' },
+  { text: 'My neighbor', p: '3s' },
+  { text: 'My parents', p: 'pl' },
+  { text: 'My friends', p: 'pl' },
+  { text: 'The students', p: 'pl' },
+  { text: 'My cousins', p: 'pl' }
+];
+
+// Curated everyday beginner-level verb frames with verified irregular/regular forms
+const VERB_FRAMES = [
+  { base: 'cook', s: 'cooks', past: 'cooked', pp: 'cooked', ing: 'cooking', obj: 'dinner in the kitchen', dur: true },
+  { base: 'read', s: 'reads', past: 'read', pp: 'read', ing: 'reading', obj: 'a story book', dur: true },
+  { base: 'drink', s: 'drinks', past: 'drank', pp: 'drunk', ing: 'drinking', obj: 'warm green tea', dur: false },
+  { base: 'eat', s: 'eats', past: 'ate', pp: 'eaten', ing: 'eating', obj: 'a healthy breakfast', dur: true },
+  { base: 'walk', s: 'walks', past: 'walked', pp: 'walked', ing: 'walking', obj: 'in the park', dur: true },
+  { base: 'watch', s: 'watches', past: 'watched', pp: 'watched', ing: 'watching', obj: 'a comedy movie', dur: true },
+  { base: 'listen', s: 'listens', past: 'listened', pp: 'listened', ing: 'listening', obj: 'to calm music', dur: true },
+  { base: 'clean', s: 'cleans', past: 'cleaned', pp: 'cleaned', ing: 'cleaning', obj: 'the living room', dur: true },
+  { base: 'wash', s: 'washes', past: 'washed', pp: 'washed', ing: 'washing', obj: 'the dirty dishes', dur: true },
+  { base: 'buy', s: 'buys', past: 'bought', pp: 'bought', ing: 'buying', obj: 'fresh vegetables at the market', dur: false },
+  { base: 'write', s: 'writes', past: 'wrote', pp: 'written', ing: 'writing', obj: 'a letter to a friend', dur: true },
+  { base: 'water', s: 'waters', past: 'watered', pp: 'watered', ing: 'watering', obj: 'the garden plants', dur: true },
+  { base: 'pack', s: 'packs', past: 'packed', pp: 'packed', ing: 'packing', obj: 'a travel bag', dur: true },
+  { base: 'ride', s: 'rides', past: 'rode', pp: 'ridden', ing: 'riding', obj: 'a bicycle down the lane', dur: true },
+  { base: 'wait', s: 'waits', past: 'waited', pp: 'waited', ing: 'waiting', obj: 'for the city bus', dur: true },
+  { base: 'practice', s: 'practices', past: 'practiced', pp: 'practiced', ing: 'practicing', obj: 'spoken English', dur: true },
+  { base: 'learn', s: 'learns', past: 'learned', pp: 'learned', ing: 'learning', obj: 'a new song', dur: true },
+  { base: 'bake', s: 'bakes', past: 'baked', pp: 'baked', ing: 'baking', obj: 'a vanilla cake', dur: true },
+  { base: 'draw', s: 'draws', past: 'drew', pp: 'drawn', ing: 'drawing', obj: 'a colorful picture', dur: true },
+  { base: 'play', s: 'plays', past: 'played', pp: 'played', ing: 'playing', obj: 'badminton outside', dur: true },
+  { base: 'visit', s: 'visits', past: 'visited', pp: 'visited', ing: 'visiting', obj: 'the local bookstore', dur: false },
+  { base: 'open', s: 'opens', past: 'opened', pp: 'opened', ing: 'opening', obj: 'the bedroom window', dur: false },
+  { base: 'send', s: 'sends', past: 'sent', pp: 'sent', ing: 'sending', obj: 'a cheerful text message', dur: false },
+  { base: 'paint', s: 'paints', past: 'painted', pp: 'painted', ing: 'painting', obj: 'the garden fence', dur: true },
+  { base: 'fix', s: 'fixes', past: 'fixed', pp: 'fixed', ing: 'fixing', obj: 'the wooden chair', dur: true },
+  { base: 'plan', s: 'plans', past: 'planned', pp: 'planned', ing: 'planning', obj: 'a weekend picnic', dur: true },
+  { base: 'help', s: 'helps', past: 'helped', pp: 'helped', ing: 'helping', obj: 'a friend with groceries', dur: true },
+  { base: 'feed', s: 'feeds', past: 'fed', pp: 'fed', ing: 'feeding', obj: 'the friendly stray dog', dur: false },
+  { base: 'sweep', s: 'sweeps', past: 'swept', pp: 'swept', ing: 'sweeping', obj: 'the front porch', dur: true },
+  { base: 'iron', s: 'irons', past: 'ironed', pp: 'ironed', ing: 'ironing', obj: 'the clean shirts', dur: true },
+  { base: 'make', s: 'makes', past: 'made', pp: 'made', ing: 'making', obj: 'fresh mango juice', dur: true },
+  { base: 'cut', s: 'cuts', past: 'cut', pp: 'cut', ing: 'cutting', obj: 'fresh fruit for salad', dur: true },
+  { base: 'study', s: 'studies', past: 'studied', pp: 'studied', ing: 'studying', obj: 'English grammar', dur: true },
+  { base: 'swim', s: 'swims', past: 'swam', pp: 'swum', ing: 'swimming', obj: 'in the community pool', dur: true },
+  { base: 'jog', s: 'jogs', past: 'jogged', pp: 'jogged', ing: 'jogging', obj: 'around the lake', dur: true },
+  { base: 'sing', s: 'sings', past: 'sang', pp: 'sung', ing: 'singing', obj: 'a happy melody', dur: true },
+  { base: 'tidy', s: 'tidies', past: 'tidied', pp: 'tidied', ing: 'tidying', obj: 'the study desk', dur: true },
+  { base: 'fold', s: 'folds', past: 'folded', pp: 'folded', ing: 'folding', obj: 'the warm laundry', dur: true },
+  { base: 'order', s: 'orders', past: 'ordered', pp: 'ordered', ing: 'ordering', obj: 'a hot vegetable pizza', dur: false },
+  { base: 'borrow', s: 'borrows', past: 'borrowed', pp: 'borrowed', ing: 'borrowing', obj: 'a storybook from the library', dur: false },
+  { base: 'carry', s: 'carries', past: 'carried', pp: 'carried', ing: 'carrying', obj: 'a blue umbrella', dur: true },
+  { base: 'prepare', s: 'prepares', past: 'prepared', pp: 'prepared', ing: 'preparing', obj: 'lunch for the afternoon', dur: true },
+  { base: 'check', s: 'checks', past: 'checked', pp: 'checked', ing: 'checking', obj: 'the morning weather report', dur: false },
+  { base: 'share', s: 'shares', past: 'shared', pp: 'shared', ing: 'sharing', obj: 'snacks with everyone', dur: false },
+  { base: 'teach', s: 'teaches', past: 'taught', pp: 'taught', ing: 'teaching', obj: 'a simple board game', dur: true }
+];
+
+const TIME_MARKERS = {
+  past_simple: {
+    aff: ['yesterday', 'last night', 'two days ago', 'last Sunday', 'yesterday evening', 'last week'],
+    neg: ['yesterday', 'last night', 'last Sunday', 'yesterday evening', 'last week']
+  },
+  past_continuous: {
+    aff: ['at 7 PM yesterday', 'when the phone rang', 'when it started to rain', 'at that time yesterday', 'at noon yesterday'],
+    neg: ['at 7 PM yesterday', 'when the phone rang', 'at that time yesterday', 'at noon yesterday']
+  },
+  past_perfect: {
+    aff: ['before the guests arrived', 'before sunset', 'before 6 PM yesterday', 'by the time the bus came', 'before dinner started'],
+    neg: ['before the guests arrived', 'before sunset', 'before 6 PM yesterday', 'before dinner started']
+  },
+  past_perfect_continuous: {
+    aff: ['for an hour before the guests arrived', 'for two hours before it rained', 'since morning before taking a break', 'for thirty minutes before the bell rang'],
+    neg: ['for long before the guests arrived', 'for long before the bell rang', 'for long before it rained']
+  },
+  present_simple: {
+    aff: ['every morning', 'every day', 'on weekends', 'every Sunday', 'every evening', 'twice a week'],
+    neg: ['on Mondays', 'every day', 'on weekends', 'in the evening', 'at night']
+  },
+  present_continuous: {
+    aff: ['right now', 'at the moment', 'right this minute', 'at present', 'today'],
+    neg: ['right now', 'at the moment', 'today', 'at present']
+  },
+  present_perfect: {
+    aff: ['recently', 'this week', 'so far', 'lately', 'many times', 'already'],
+    neg: ['yet', 'this week', 'recently', 'so far']
+  },
+  present_perfect_continuous: {
+    aff: ['for two hours', 'since morning', 'for thirty minutes', 'since 8 AM', 'all afternoon'],
+    neg: ['for long', 'since morning', 'for very long', 'all afternoon']
+  },
+  future_simple: {
+    aff: ['tomorrow', 'next week', 'tomorrow morning', 'tonight', 'next Sunday', 'this weekend'],
+    neg: ['tomorrow', 'tonight', 'next week', 'this weekend']
+  },
+  future_continuous: {
+    aff: ['at 8 PM tomorrow', 'at this time next week', 'when you arrive tomorrow', 'all morning tomorrow', 'at noon tomorrow'],
+    neg: ['at 8 PM tomorrow', 'at this time next week', 'at noon tomorrow']
+  },
+  future_perfect: {
+    aff: ['by tomorrow evening', 'by 6 PM tonight', 'before the guests arrive', 'by next Monday', 'by the end of the day'],
+    neg: ['by tomorrow evening', 'by 6 PM tonight', 'by next Monday', 'by noon tomorrow']
+  },
+  future_perfect_continuous: {
+    aff: ['for two hours by 5 PM', 'for thirty minutes by noon', 'for an hour by the time you arrive', 'for three hours by tonight'],
+    neg: ['for long by 5 PM', 'for long by noon', 'for long by tonight']
+  }
+};
+
+function conjugateVerb(tenseId, person, v, isNeg) {
+  const is3s = person === '3s';
+  const is1s = person === '1s';
+  switch (tenseId) {
+    case 'past_simple':
+      return isNeg ? `did not ${v.base}` : v.past;
+    case 'past_continuous': {
+      const aux = (is1s || is3s) ? 'was' : 'were';
+      return isNeg ? `${aux} not ${v.ing}` : `${aux} ${v.ing}`;
+    }
+    case 'past_perfect':
+      return isNeg ? `had not ${v.pp}` : `had ${v.pp}`;
+    case 'past_perfect_continuous':
+      return isNeg ? `had not been ${v.ing}` : `had been ${v.ing}`;
+    case 'present_simple':
+      if (isNeg) return is3s ? `does not ${v.base}` : `do not ${v.base}`;
+      return is3s ? v.s : v.base;
+    case 'present_continuous': {
+      const aux = is1s ? 'am' : (is3s ? 'is' : 'are');
+      return isNeg ? `${aux} not ${v.ing}` : `${aux} ${v.ing}`;
+    }
+    case 'present_perfect': {
+      const aux = is3s ? 'has' : 'have';
+      return isNeg ? `${aux} not ${v.pp}` : `${aux} ${v.pp}`;
+    }
+    case 'present_perfect_continuous': {
+      const aux = is3s ? 'has' : 'have';
+      return isNeg ? `${aux} not been ${v.ing}` : `${aux} been ${v.ing}`;
+    }
+    case 'future_simple':
+      return isNeg ? `will not ${v.base}` : `will ${v.base}`;
+    case 'future_continuous':
+      return isNeg ? `will not be ${v.ing}` : `will be ${v.ing}`;
+    case 'future_perfect':
+      return isNeg ? `will not have ${v.pp}` : `will have ${v.pp}`;
+    case 'future_perfect_continuous':
+      return isNeg ? `will not have been ${v.ing}` : `will have been ${v.ing}`;
+    default:
+      return v.base;
+  }
+}
+
+// Seeded PRNG (Mulberry32) for deterministic, reproducible 1,000 + 1,000 question banks
+function createPRNG(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function shuffleWithRNG(arr, rng) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function buildQuestionBanks() {
+  const rng = createPRNG(20261223);
+  const usedSentences = new Set();
+  const durativeVerbs = VERB_FRAMES.filter(v => v.dur);
+  const needsDurative = new Set([
+    'past_continuous', 'past_perfect_continuous',
+    'present_continuous', 'present_perfect_continuous',
+    'future_continuous', 'future_perfect_continuous'
+  ]);
+
+  function generateBank(count, seedOffset) {
+    const bank = [];
+    const tenseIds = TENSES.map(t => t.id);
+    // Distribute 1,000 evenly: 84 for first 4 tenses, 83 for remaining 8 tenses => 336 + 664 = 1000
+    const targets = tenseIds.map((id, idx) => ({ id, need: idx < 4 ? 84 : 83 }));
+
+    for (const { id: tenseId, need } of targets) {
+      const verbPool = needsDurative.has(tenseId) ? durativeVerbs : VERB_FRAMES;
+      let created = 0;
+      let attempts = 0;
+
+      while (created < need && attempts < 20000) {
+        attempts++;
+        const subj = SUBJECTS[Math.floor(rng() * SUBJECTS.length)];
+        const verb = verbPool[Math.floor(rng() * verbPool.length)];
+        // ~22% negative sentences for well-rounded beginner practice
+        const isNeg = rng() < 0.22;
+        const markerList = TIME_MARKERS[tenseId][isNeg ? 'neg' : 'aff'];
+        const marker = markerList[Math.floor(rng() * markerList.length)];
+        const verbPhrase = conjugateVerb(tenseId, subj.p, verb, isNeg);
+        const sentence = `${subj.text} ${verbPhrase} ${verb.obj} ${marker}.`;
+
+        if (usedSentences.has(sentence)) continue;
+        usedSentences.add(sentence);
+
+        // Build 3 smart distractor verb forms for Game 2
+        const otherTenses = shuffleWithRNG(tenseIds.filter(x => x !== tenseId), rng);
+        const distractorForms = [];
+        const seenForms = new Set([verbPhrase]);
+        for (const ot of otherTenses) {
+          const cand = conjugateVerb(ot, subj.p, verb, isNeg);
+          if (!seenForms.has(cand)) {
+            seenForms.add(cand);
+            distractorForms.push(cand);
+          }
+          if (distractorForms.length === 3) break;
+        }
+
+        // Build 3 smart distractor tense IDs for Game 1 (preferring same time or same aspect for real learning)
+        const sameGroup = tenseIds.filter(x => x !== tenseId && TENSE_MAP[x].group === TENSE_MAP[tenseId].group);
+        const sameAspect = tenseIds.filter(x => x !== tenseId && TENSE_MAP[x].aspect === TENSE_MAP[tenseId].aspect);
+        const smartPool = Array.from(new Set([...sameGroup, ...sameAspect, ...otherTenses]));
+        const g1Distractors = shuffleWithRNG(smartPool.slice(0, 6), rng).slice(0, 3);
+
+        bank.push({
+          tenseId,
+          group: TENSE_MAP[tenseId].group,
+          core6: TENSE_MAP[tenseId].core6,
+          subject: subj.text,
+          person: subj.p,
+          baseVerb: verb.base,
+          verbPhrase,
+          obj: verb.obj,
+          marker,
+          isNeg,
+          sentence,
+          blankSentence: `${subj.text} ________ ${verb.obj} ${marker}.`,
+          g1Options: shuffleWithRNG([tenseId, ...g1Distractors], rng),
+          g2Options: shuffleWithRNG([verbPhrase, ...distractorForms], rng)
+        });
+        created++;
+      }
+    }
+
+    // Shuffle whole bank so consecutive questions cover varied tenses
+    const shuffled = shuffleWithRNG(bank, createPRNG(seedOffset));
+    shuffled.forEach((q, idx) => { q.bankId = idx + 1; });
+    return shuffled;
+  }
+
+  const identifyBank = generateBank(1000, 100001);
+  const fillBank = generateBank(1000, 200002);
+  return { identifyBank, fillBank };
+}
+
+const { identifyBank: GAME1_BANK, fillBank: GAME2_BANK } = buildQuestionBanks();
+
+/* ============================================================================
+   5. CONTRACTION & ANSWER NORMALIZER FOR GAME 2 TYPING MODE
+   ============================================================================ */
+function normalizeVerbInput(str) {
+  let s = str.trim().toLowerCase().replace(/\s+/g, ' ');
+  const contractions = [
+    [/\bdon't\b/g, 'do not'],
+    [/\bdoesn't\b/g, 'does not'],
+    [/\bdidn't\b/g, 'did not'],
+    [/\bwon't\b/g, 'will not'],
+    [/\bisn't\b/g, 'is not'],
+    [/\baren't\b/g, 'are not'],
+    [/\bwasn't\b/g, 'was not'],
+    [/\bweren't\b/g, 'were not'],
+    [/\bhasn't\b/g, 'has not'],
+    [/\bhaven't\b/g, 'have not'],
+    [/\bhadn't\b/g, 'had not'],
+    [/\b'm\b/g, ' am'],
+    [/\b're\b/g, ' are'],
+    [/\b've\b/g, ' have'],
+    [/\b'll\b/g, ' will']
+  ];
+  for (const [regex, rep] of contractions) {
+    s = s.replace(regex, rep);
+  }
+  return s.replace(/\s+/g, ' ').trim();
+}
+
+/* ============================================================================
+   6. APPLICATION STATE & RENDERING
+   ============================================================================ */
+const AppState = {
+  activeTab: 'learn',
+  learnFilter: 'all',
+  selectedTenseId: 'present_simple',
+  timelineTenseId: 'present_simple',
+  timelineStory: 'cook',
+  tourTimer: null,
+
+  // Game 1 State
+  g1: {
+    filter: 'all',
+    mode: 'marathon',
+    queue: [],
+    idx: 0,
+    score: 0,
+    answeredCount: 0,
+    streak: 0,
+    bestStreak: 0,
+    answeredCurrent: false
+  },
+
+  // Game 2 State
+  g2: {
+    filter: 'all',
+    mode: 'marathon',
+    inputMode: 'choices',
+    queue: [],
+    idx: 0,
+    score: 0,
+    answeredCount: 0,
+    streak: 0,
+    bestStreak: 0,
+    answeredCurrent: false
+  }
+};
+
+/* ---------- Tab Switching ---------- */
+function switchTab(tab) {
+  AppState.activeTab = tab;
+  if (tab !== 'timeline') stopTimelineTour();
+
+  ['learn', 'timeline', 'game1', 'game2'].forEach(id => {
+    const view = document.getElementById(`view-${id}`);
+    const btn = document.getElementById(`nav-${id}`);
+    if (id === tab) {
+      view.classList.remove('hidden');
+      btn.classList.add('tab-active');
+      btn.classList.remove('text-slate-600', 'hover:text-slate-900');
+    } else {
+      view.classList.add('hidden');
+      btn.classList.remove('tab-active');
+      btn.classList.add('text-slate-600', 'hover:text-slate-900');
+    }
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ---------- Tab 1: Learn & Structure ---------- */
+function renderLearnList() {
+  const container = document.getElementById('learn-tense-list');
+  const filtered = AppState.learnFilter === 'all'
+    ? TENSES
+    : TENSES.filter(t => t.group === AppState.learnFilter);
+
+  if (!filtered.some(t => t.id === AppState.selectedTenseId)) {
+    AppState.selectedTenseId = filtered[0].id;
+  }
+
+  container.innerHTML = filtered.map(t => {
+    const st = GROUP_STYLE[t.group];
+    const active = t.id === AppState.selectedTenseId;
+    return `
+      <button type="button" data-select-tense="${t.id}"
+        class="w-full text-left px-4 py-3 rounded-xl border transition-all flex items-center justify-between gap-2 ${active ? st.pillActive + ' tense-pill-active' : 'bg-white border-slate-200 hover:border-slate-300 text-slate-800'}">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-sm">${t.name}</span>
+            ${t.core6 ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'}">Core</span>` : ''}
+          </div>
+          <p class="text-xs mt-0.5 ${active ? 'text-white/90' : 'text-slate-500'} line-clamp-1">${t.shortRule}</p>
+        </div>
+        <i data-lucide="chevron-right" class="w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-slate-400'}"></i>
+      </button>
+    `;
+  }).join('');
+
+  container.querySelectorAll('[data-select-tense]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      AppState.selectedTenseId = btn.dataset.selectTense;
+      renderLearnList();
+      renderLearnDetail();
+    });
+  });
+
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderFormulaRow(label, badgeClass, parts) {
+  return `
+    <div class="flex flex-wrap items-center gap-2 py-2 border-b border-slate-100 last:border-b-0">
+      <span class="w-24 shrink-0 text-xs font-bold ${badgeClass}">${label}</span>
+      <div class="flex flex-wrap items-center gap-1.5">
+        ${parts.map((p, i) => `
+          ${i > 0 ? '<span class="text-slate-400 font-bold text-xs">+</span>' : ''}
+          <span class="formula-chip ${i === 0 ? 'bg-slate-100 text-slate-800' : (i === 1 ? 'bg-indigo-50 text-indigo-800 border border-indigo-200' : 'bg-emerald-50 text-emerald-800 border border-emerald-200')}">${p}</span>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderLearnDetail() {
+  const t = TENSE_MAP[AppState.selectedTenseId];
+  const st = GROUP_STYLE[t.group];
+  const container = document.getElementById('learn-detail-card');
+
+  container.innerHTML = `
+    <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-6 fade-in">
+      <!-- Header -->
+      <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border uppercase tracking-wide ${st.badge}">${t.group} • ${t.aspect}</span>
+            ${t.core6 ? '<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">Beginner Essential</span>' : ''}
+          </div>
+          <h3 class="text-2xl font-extrabold text-slate-900">${t.name}</h3>
+          <p class="text-sm text-slate-600 mt-1 leading-relaxed">${t.whenToUse}</p>
+        </div>
+        <button type="button" id="learn-practice-this" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-white inline-flex items-center gap-1.5 shrink-0">
+          <i data-lucide="play" class="w-3.5 h-3.5 text-emerald-400"></i> Practice ${t.group.charAt(0).toUpperCase() + t.group.slice(1)} Tenses
+        </button>
+      </div>
+
+      <!-- Mini Chronological Timeline -->
+      <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Where it happens on the timeline</span>
+          <button type="button" id="learn-open-timeline" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1">
+            Open Full Time Map <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+        ${renderTimelineSVG(t.id, false)}
+        <p class="text-xs text-slate-600 text-center font-medium">${t.timelineDesc}</p>
+      </div>
+
+      <!-- Structure & Format -->
+      <div class="space-y-2">
+        <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+          <i data-lucide="blocks" class="w-4 h-4 text-indigo-600"></i> Structure &amp; Formula
+        </h4>
+        <div class="rounded-xl border border-slate-200 bg-white px-4 py-1">
+          ${renderFormulaRow('Affirmative (+)', 'text-emerald-700', t.formula.aff)}
+          ${renderFormulaRow('Negative (−)', 'text-rose-700', t.formula.neg)}
+          ${renderFormulaRow('Question (?)', 'text-indigo-700', t.formula.q)}
+        </div>
+      </div>
+
+      <!-- Everyday Examples with Audio -->
+      <div class="space-y-2.5">
+        <h4 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+          <i data-lucide="message-square-quote" class="w-4 h-4 text-emerald-600"></i> Everyday Examples
+        </h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          ${t.examples.map((ex, i) => `
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 flex items-start justify-between gap-2.5">
+              <div class="flex items-start gap-2.5">
+                <span class="w-6 h-6 rounded-lg shrink-0 flex items-center justify-center text-xs font-extrabold ${ex.type === '+' ? 'bg-emerald-100 text-emerald-700' : (ex.type === '−' ? 'bg-rose-100 text-rose-700' : 'bg-indigo-100 text-indigo-700')}">${ex.type}</span>
+                <p class="text-sm font-medium text-slate-800 leading-snug">${ex.text}</p>
+              </div>
+              <button type="button" data-speak-example="${i}" title="Listen to example" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 shrink-0">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Signal Words & Beginner Tip -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="rounded-xl border border-slate-200 bg-white p-4 space-y-2">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Common Time Clue Words</h4>
+          <div class="flex flex-wrap gap-1.5">
+            ${t.signals.map(s => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">${s}</span>`).join('')}
+          </div>
+        </div>
+        <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-4 space-y-1.5">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+            <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> Beginner Tip
+          </h4>
+          <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">${t.tip}</p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  container.querySelectorAll('[data-speak-example]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.speakExample);
+      speakText(t.examples[idx].text);
+    });
+  });
+
+  document.getElementById('learn-open-timeline').addEventListener('click', () => {
+    AppState.timelineTenseId = t.id;
+    renderTimeline();
+    switchTab('timeline');
+  });
+
+  document.getElementById('learn-practice-this').addEventListener('click', () => {
+    document.getElementById('g1-filter').value = t.group;
+    AppState.g1.filter = t.group;
+    initGame1Session(true);
+    switchTab('game1');
+  });
+
+  if (window.lucide) lucide.createIcons();
+}
+
+/* ---------- Tab 2: Chronological Timeline ---------- */
+function renderTimeline() {
+  const t = TENSE_MAP[AppState.timelineTenseId];
+  const st = GROUP_STYLE[t.group];
+  const storyLine = t.story[AppState.timelineStory];
+
+  // Spotlight
+  const spot = document.getElementById('timeline-spotlight');
+  spot.innerHTML = `
+    <div class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border uppercase ${st.badge}">${t.group}</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">${t.name}</h3>
+        </div>
+        <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-3 py-1 rounded-full">${t.quickFormula.split('|')[0].trim()}</span>
+      </div>
+      ${renderTimelineSVG(t.id, false)}
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Everyday Timeline Sentence</span>
+          <p class="text-base sm:text-lg font-bold text-slate-900 mt-0.5">"${storyLine}"</p>
+          <p class="text-xs text-slate-600 mt-1">${t.timelineDesc}</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="tl-speak-story" class="px-3 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-700 inline-flex items-center gap-1.5">
+            <i data-lucide="volume-2" class="w-4 h-4 text-indigo-600"></i> Listen
+          </button>
+          <button type="button" id="tl-study-btn" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-semibold text-white">
+            Full Rules
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('tl-speak-story').addEventListener('click', () => speakText(storyLine));
+  document.getElementById('tl-study-btn').addEventListener('click', () => {
+    AppState.selectedTenseId = t.id;
+    AppState.learnFilter = 'all';
+    updateLearnFilterButtons();
+    renderLearnList();
+    renderLearnDetail();
+    switchTab('learn');
+  });
+
+  // Pill Bar
+  const pillBar = document.getElementById('timeline-pill-bar');
+  pillBar.innerHTML = TENSES.map(item => {
+    const ist = GROUP_STYLE[item.group];
+    const active = item.id === AppState.timelineTenseId;
+    return `
+      <button type="button" data-tl-pick="${item.id}"
+        class="px-3 py-2 rounded-xl border text-xs font-bold text-left transition-all ${active ? ist.pillActive + ' tense-pill-active' : ist.pillIdle}">
+        ${item.name}
+      </button>
+    `;
+  }).join('');
+
+  pillBar.querySelectorAll('[data-tl-pick]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      stopTimelineTour();
+      AppState.timelineTenseId = btn.dataset.tlPick;
+      renderTimeline();
+    });
+  });
+
+  // Master Stacked Comparison
+  const master = document.getElementById('timeline-master-list');
+  master.innerHTML = TENSES.map(item => {
+    const ist = GROUP_STYLE[item.group];
+    const active = item.id === AppState.timelineTenseId;
+    return `
+      <div data-tl-row="${item.id}" class="p-3 sm:p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center cursor-pointer transition-colors ${active ? 'bg-slate-50' : 'hover:bg-slate-50/70'}">
+        <div class="md:col-span-4 space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${ist.accent}"></span>
+            <span class="font-bold text-sm text-slate-900">${item.name}</span>
+          </div>
+          <p class="text-xs text-slate-600 font-medium pl-4.5">"${item.story[AppState.timelineStory]}"</p>
+        </div>
+        <div class="md:col-span-8">
+          ${renderTimelineSVG(item.id, true)}
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  master.querySelectorAll('[data-tl-row]').forEach(row => {
+    row.addEventListener('click', () => {
+      stopTimelineTour();
+      AppState.timelineTenseId = row.dataset.tlRow;
+      renderTimeline();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  if (window.lucide) lucide.createIcons();
+}
+
+function stopTimelineTour() {
+  if (AppState.tourTimer) {
+    clearInterval(AppState.tourTimer);
+    AppState.tourTimer = null;
+  }
+  const label = document.getElementById('tl-tour-label');
+  const icon = document.getElementById('tl-tour-icon');
+  if (label) label.textContent = 'Auto Tour';
+  if (icon) icon.setAttribute('data-lucide', 'play');
+  if (window.lucide) lucide.createIcons();
+}
+
+function toggleTimelineTour() {
+  if (AppState.tourTimer) {
+    stopTimelineTour();
+    return;
+  }
+  const label = document.getElementById('tl-tour-label');
+  const icon = document.getElementById('tl-tour-icon');
+  label.textContent = 'Pause Tour';
+  icon.setAttribute('data-lucide', 'pause');
+  if (window.lucide) lucide.createIcons();
+
+  AppState.tourTimer = setInterval(() => {
+    const cur = TENSES.findIndex(t => t.id === AppState.timelineTenseId);
+    AppState.timelineTenseId = TENSES[(cur + 1) % TENSES.length].id;
+    renderTimeline();
+  }, 2800);
+}
+
+/* ---------- Helper: Filter Question Bank ---------- */
+function filterBank(bank, filterKey) {
+  if (filterKey === 'all') return bank.slice();
+  if (filterKey === 'core6') return bank.filter(q => q.core6);
+  return bank.filter(q => q.group === filterKey);
+}
+
+function shuffleLive(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+/* ---------- Tab 3: Game 1 (Identify the Tense) ---------- */
+function initGame1Session(doShuffle = false) {
+  const g = AppState.g1;
+  let pool = filterBank(GAME1_BANK, g.filter);
+  if (doShuffle) pool = shuffleLive(pool);
+  if (g.mode === 'quick10') pool = pool.slice(0, 10);
+  else if (g.mode === 'quick25') pool = pool.slice(0, 25);
+
+  g.queue = pool;
+  g.idx = 0;
+  g.score = 0;
+  g.answeredCount = 0;
+  g.streak = 0;
+  g.bestStreak = 0;
+  g.answeredCurrent = false;
+
+  document.getElementById('g1-summary').classList.add('hidden');
+  document.getElementById('g1-play-area').classList.remove('hidden');
+  renderGame1Question();
+}
+
+function updateGame1Stats() {
+  const g = AppState.g1;
+  document.getElementById('g1-score').textContent = g.score;
+  document.getElementById('g1-streak').textContent = g.streak;
+  const acc = g.answeredCount > 0 ? Math.round((g.score / g.answeredCount) * 100) : 0;
+  document.getElementById('g1-acc').textContent = `${acc}%`;
+}
+
+function renderGame1Question() {
+  const g = AppState.g1;
+  updateGame1Stats();
+
+  if (g.idx >= g.queue.length) {
+    showGameSummary('g1');
+    return;
+  }
+
+  const q = g.queue[g.idx];
+  g.answeredCurrent = false;
+
+  document.getElementById('g1-progress-label').textContent = `Question ${(g.idx + 1).toLocaleString()} of ${g.queue.length.toLocaleString()}`;
+  document.getElementById('g1-bank-badge').textContent = `Bank ID #${q.bankId} / 1,000`;
+  const pct = Math.max(1, Math.round(((g.idx + 1) / g.queue.length) * 100));
+  document.getElementById('g1-progress-bar').style.width = `${pct}%`;
+
+  const sentenceEl = document.getElementById('g1-sentence');
+  sentenceEl.textContent = q.sentence;
+
+  const hintText = document.getElementById('g1-hint-text');
+  hintText.classList.add('hidden');
+  hintText.textContent = '';
+
+  const fb = document.getElementById('g1-feedback');
+  fb.classList.add('hidden');
+  fb.innerHTML = '';
+
+  const nextBtn = document.getElementById('g1-next');
+  nextBtn.classList.add('hidden');
+  nextBtn.classList.remove('inline-flex');
+  document.getElementById('g1-skip').classList.remove('hidden');
+
+  const optsWrap = document.getElementById('g1-options');
+  optsWrap.innerHTML = q.g1Options.map((tid, i) => {
+    const t = TENSE_MAP[tid];
+    return `
+      <button type="button" data-g1-opt="${tid}"
+        class="option-btn text-left p-4 rounded-xl border-2 border-slate-200 bg-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0">${i + 1}</span>
+          <div>
+            <div class="font-bold text-sm sm:text-base text-slate-900">${t.name}</div>
+            <div class="text-[11px] text-slate-500">${t.group.toUpperCase()} • ${t.aspect}</div>
+          </div>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  optsWrap.querySelectorAll('[data-g1-opt]').forEach(btn => {
+    btn.addEventListener('click', () => handleGame1Answer(btn.dataset.g1Opt));
+  });
+
+  if (window.lucide) lucide.createIcons();
+}
+
+function handleGame1Answer(chosenId) {
+  const g = AppState.g1;
+  if (g.answeredCurrent) return;
+  g.answeredCurrent = true;
+  g.answeredCount++;
+
+  const q = g.queue[g.idx];
+  const isCorrect = chosenId === q.tenseId;
+  const correctTense = TENSE_MAP[q.tenseId];
+
+  if (isCorrect) {
+    g.score++;
+    g.streak++;
+    if (g.streak > g.bestStreak) g.bestStreak = g.streak;
+    SoundFX.correct();
+    if (g.streak > 0 && g.streak % 10 === 0 && typeof confetti === 'function') {
+      confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 } });
+    }
+  } else {
+    g.streak = 0;
+    SoundFX.wrong();
+  }
+  updateGame1Stats();
+
+  // Highlight verb & time clue in sentence
+  document.getElementById('g1-sentence').innerHTML =
+    `${q.subject} <span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-900">${q.verbPhrase}</span> ${q.obj} <span class="underline decoration-amber-400 decoration-2 underline-offset-4">${q.marker}</span>.`;
+
+  // Style option buttons
+  document.querySelectorAll('[data-g1-opt]').forEach(btn => {
+    btn.disabled = true;
+    const tid = btn.dataset.g1Opt;
+    if (tid === q.tenseId) {
+      btn.classList.remove('border-slate-200', 'bg-white');
+      btn.classList.add('border-emerald-500', 'bg-emerald-50');
+    } else if (tid === chosenId && !isCorrect) {
+      btn.classList.remove('border-slate-200', 'bg-white');
+      btn.classList.add('border-rose-400', 'bg-rose-50');
+    } else {
+      btn.classList.add('opacity-55');
+    }
+  });
+
+  // Feedback box with mini timeline
+  const fb = document.getElementById('g1-feedback');
+  fb.className = `rounded-2xl p-4 sm:p-5 border space-y-3 fade-in ${isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'}`;
+  fb.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-extrabold text-sm sm:text-base ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+        <i data-lucide="${isCorrect ? 'check-circle-2' : 'x-circle'}" class="w-5 h-5"></i>
+        <span>${isCorrect ? 'Spot on!' : `Not quite — this is ${correctTense.name}.`}</span>
+      </div>
+      <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-700">${correctTense.quickFormula.split('|')[0].trim()}</span>
+    </div>
+    <p class="text-xs sm:text-sm text-slate-700">
+      Verb clue: <strong class="text-slate-900">"${q.verbPhrase}"</strong> + time clue <strong class="text-slate-900">"${q.marker}"</strong> → ${correctTense.shortRule}
+    </p>
+    <div class="bg-white rounded-xl border border-slate-200 p-2">
+      ${renderTimelineSVG(q.tenseId, true)}
+    </div>
+  `;
+
+  document.getElementById('g1-skip').classList.add('hidden');
+  const nextBtn = document.getElementById('g1-next');
+  nextBtn.classList.remove('hidden');
+  nextBtn.classList.add('inline-flex');
+  if (window.lucide) lucide.createIcons();
+}
+
+/* ---------- Tab 4: Game 2 (Fill in the Blanks) ---------- */
+function initGame2Session(doShuffle = false) {
+  const g = AppState.g2;
+  let pool = filterBank(GAME2_BANK, g.filter);
+  if (doShuffle) pool = shuffleLive(pool);
+  if (g.mode === 'quick10') pool = pool.slice(0, 10);
+  else if (g.mode === 'quick25') pool = pool.slice(0, 25);
+
+  g.queue = pool;
+  g.idx = 0;
+  g.score = 0;
+  g.answeredCount = 0;
+  g.streak = 0;
+  g.bestStreak = 0;
+  g.answeredCurrent = false;
+
+  document.getElementById('g2-summary').classList.add('hidden');
+  document.getElementById('g2-play-area').classList.remove('hidden');
+  renderGame2Question();
+}
+
+function updateGame2Stats() {
+  const g = AppState.g2;
+  document.getElementById('g2-score').textContent = g.score;
+  document.getElementById('g2-streak').textContent = g.streak;
+  const acc = g.answeredCount > 0 ? Math.round((g.score / g.answeredCount) * 100) : 0;
+  document.getElementById('g2-acc').textContent = `${acc}%`;
+}
+
+function renderGame2Question() {
+  const g = AppState.g2;
+  updateGame2Stats();
+
+  if (g.idx >= g.queue.length) {
+    showGameSummary('g2');
+    return;
+  }
+
+  const q = g.queue[g.idx];
+  const t = TENSE_MAP[q.tenseId];
+  const st = GROUP_STYLE[t.group];
+  g.answeredCurrent = false;
+
+  document.getElementById('g2-progress-label').textContent = `Question ${(g.idx + 1).toLocaleString()} of ${g.queue.length.toLocaleString()}`;
+  document.getElementById('g2-bank-badge').textContent = `Bank ID #${q.bankId} / 1,000`;
+  const pct = Math.max(1, Math.round(((g.idx + 1) / g.queue.length) * 100));
+  document.getElementById('g2-progress-bar').style.width = `${pct}%`;
+
+  const badge = document.getElementById('g2-target-tense');
+  badge.textContent = t.name;
+  badge.className = `px-3.5 py-1 rounded-full text-sm font-extrabold border ${st.badge}`;
+
+  const polBadge = document.getElementById('g2-polarity-badge');
+  if (q.isNeg) polBadge.classList.remove('hidden');
+  else polBadge.classList.add('hidden');
+
+  document.getElementById('g2-sentence').innerHTML =
+    `${q.subject} <span class="inline-block min-w-[120px] border-b-4 border-indigo-400 text-indigo-600 px-2 mx-1">________</span> ${q.obj} ${q.marker}.`;
+  document.getElementById('g2-base-verb').textContent = q.isNeg ? `not + ${q.baseVerb}` : q.baseVerb;
+
+  const hintEl = document.getElementById('g2-formula-hint');
+  hintEl.classList.add('hidden');
+  hintEl.textContent = '';
+  document.getElementById('g2-speak').classList.add('hidden');
+
+  const fb = document.getElementById('g2-feedback');
+  fb.classList.add('hidden');
+  fb.innerHTML = '';
+
+  const nextBtn = document.getElementById('g2-next');
+  nextBtn.classList.add('hidden');
+  nextBtn.classList.remove('inline-flex');
+  document.getElementById('g2-skip').classList.remove('hidden');
+
+  // Toggle Tap Choices vs Type Answer
+  const choicesWrap = document.getElementById('g2-choices-wrap');
+  const typingForm = document.getElementById('g2-typing-form');
+  const typingInput = document.getElementById('g2-typing-input');
+
+  if (g.inputMode === 'choices') {
+    choicesWrap.classList.remove('hidden');
+    typingForm.classList.add('hidden');
+    choicesWrap.innerHTML = q.g2Options.map((opt, i) => `
+      <button type="button" data-g2-opt="${opt}"
+        class="option-btn text-left p-4 rounded-xl border-2 border-slate-200 bg-white flex items-center gap-3">
+        <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-extrabold text-xs flex items-center justify-center shrink-0">${i + 1}</span>
+        <span class="font-bold text-base text-slate-900">${opt}</span>
+      </button>
+    `).join('');
+
+    choicesWrap.querySelectorAll('[data-g2-opt]').forEach(btn => {
+      btn.addEventListener('click', () => handleGame2Answer(btn.dataset.g2Opt));
+    });
+  } else {
+    choicesWrap.classList.add('hidden');
+    typingForm.classList.remove('hidden');
+    typingInput.value = '';
+    typingInput.disabled = false;
+    document.getElementById('g2-typing-submit').disabled = false;
+    setTimeout(() => typingInput.focus(), 40);
+  }
+
+  if (window.lucide) lucide.createIcons();
+}
+
+function handleGame2Answer(userAnswer) {
+  const g = AppState.g2;
+  if (g.answeredCurrent) return;
+  const trimmed = userAnswer.trim();
+  if (!trimmed) return;
+
+  g.answeredCurrent = true;
+  g.answeredCount++;
+
+  const q = g.queue[g.idx];
+  const t = TENSE_MAP[q.tenseId];
+  const isCorrect = normalizeVerbInput(trimmed) === normalizeVerbInput(q.verbPhrase);
+
+  if (isCorrect) {
+    g.score++;
+    g.streak++;
+    if (g.streak > g.bestStreak) g.bestStreak = g.streak;
+    SoundFX.correct();
+    if (g.streak > 0 && g.streak % 10 === 0 && typeof confetti === 'function') {
+      confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 } });
+    }
+  } else {
+    g.streak = 0;
+    SoundFX.wrong();
+  }
+  updateGame2Stats();
+
+  // Fill the blank visibly
+  document.getElementById('g2-sentence').innerHTML =
+    `${q.subject} <span class="px-2.5 py-0.5 rounded-lg ${isCorrect ? 'bg-emerald-100 text-emerald-900' : 'bg-indigo-100 text-indigo-900'}">${q.verbPhrase}</span> ${q.obj} ${q.marker}.`;
+  document.getElementById('g2-speak').classList.remove('hidden');
+
+  if (g.inputMode === 'choices') {
+    document.querySelectorAll('[data-g2-opt]').forEach(btn => {
+      btn.disabled = true;
+      const val = btn.dataset.g2Opt;
+      if (val === q.verbPhrase) {
+        btn.classList.remove('border-slate-200', 'bg-white');
+        btn.classList.add('border-emerald-500', 'bg-emerald-50');
+      } else if (val === trimmed && !isCorrect) {
+        btn.classList.remove('border-slate-200', 'bg-white');
+        btn.classList.add('border-rose-400', 'bg-rose-50');
+      } else {
+        btn.classList.add('opacity-55');
+      }
+    });
+  } else {
+    document.getElementById('g2-typing-input').disabled = true;
+    document.getElementById('g2-typing-submit').disabled = true;
+  }
+
+  const fb = document.getElementById('g2-feedback');
+  fb.className = `rounded-2xl p-4 sm:p-5 border space-y-2.5 fade-in ${isCorrect ? 'bg-emerald-50/70 border-emerald-200' : 'bg-rose-50/70 border-rose-200'}`;
+  fb.innerHTML = `
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-extrabold text-sm sm:text-base ${isCorrect ? 'text-emerald-800' : 'text-rose-800'}">
+        <i data-lucide="${isCorrect ? 'check-circle-2' : 'x-circle'}" class="w-5 h-5"></i>
+        <span>${isCorrect ? 'Correct verb form!' : `Expected "${q.verbPhrase}" for ${t.name}.`}</span>
+      </div>
+      <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-white border border-slate-200 text-slate-700">${q.isNeg ? t.formula.neg.join(' + ') : t.formula.aff.join(' + ')}</span>
+    </div>
+    <p class="text-xs sm:text-sm text-slate-700">
+      Full sentence: <strong class="text-slate-900">"${q.sentence}"</strong>
+    </p>
+  `;
+
+  document.getElementById('g2-skip').classList.add('hidden');
+  const nextBtn = document.getElementById('g2-next');
+  nextBtn.classList.remove('hidden');
+  nextBtn.classList.add('inline-flex');
+  if (window.lucide) lucide.createIcons();
+}
+
+/* ---------- Round Summary Screen ---------- */
+function showGameSummary(which) {
+  const g = AppState[which];
+  const acc = g.answeredCount > 0 ? Math.round((g.score / g.answeredCount) * 100) : 0;
+  SoundFX.celebrate();
+  if (typeof confetti === 'function') {
+    confetti({ particleCount: 70, spread: 75, origin: { y: 0.6 } });
+  }
+
+  document.getElementById(`${which}-play-area`).classList.add('hidden');
+  const sum = document.getElementById(`${which}-summary`);
+  sum.classList.remove('hidden');
+  sum.innerHTML = `
+    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto">
+      <i data-lucide="trophy" class="w-8 h-8"></i>
+    </div>
+    <div>
+      <h3 class="text-2xl font-extrabold text-slate-900">Session Complete!</h3>
+      <p class="text-sm text-slate-600 mt-1">Great work practicing everyday English tenses.</p>
+    </div>
+    <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+        <div class="text-xs font-semibold text-slate-500">Score</div>
+        <div class="text-xl font-extrabold text-emerald-600">${g.score}/${g.queue.length}</div>
+      </div>
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+        <div class="text-xs font-semibold text-slate-500">Accuracy</div>
+        <div class="text-xl font-extrabold text-slate-900">${acc}%</div>
+      </div>
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+        <div class="text-xs font-semibold text-slate-500">Best Streak</div>
+        <div class="text-xl font-extrabold text-amber-600">${g.bestStreak} 🔥</div>
+      </div>
+    </div>
+    <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+      <button type="button" id="${which}-play-again" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-sm font-bold text-white">Play Another Shuffled Set</button>
+      <button type="button" id="${which}-review-learn" class="px-5 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-sm font-bold text-slate-700">Review Tense Structures</button>
+    </div>
+  `;
+
+  document.getElementById(`${which}-play-again`).addEventListener('click', () => {
+    if (which === 'g1') initGame1Session(true);
+    else initGame2Session(true);
+  });
+  document.getElementById(`${which}-review-learn`).addEventListener('click', () => switchTab('learn'));
+  if (window.lucide) lucide.createIcons();
+}
+
+function updateLearnFilterButtons() {
+  document.querySelectorAll('.learn-filter-btn').forEach(btn => {
+    const f = btn.dataset.learnFilter;
+    const isSelected = f === AppState.learnFilter;
+    btn.className = 'learn-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition-all ';
+    if (isSelected) {
+      btn.className += f === 'past' ? 'bg-amber-600 text-white'
+        : f === 'present' ? 'bg-emerald-600 text-white'
+        : f === 'future' ? 'bg-indigo-600 text-white'
+        : 'bg-slate-900 text-white';
+    } else {
+      btn.className += f === 'past' ? 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'
+        : f === 'present' ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100'
+        : f === 'future' ? 'bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100'
+        : 'bg-slate-100 text-slate-700 hover:bg-slate-200';
+    }
+  });
+}
+
+/* ============================================================================
+   7. EVENT WIRING & BOOTSTRAP
+   ============================================================================ */
+window.addEventListener('DOMContentLoaded', () => {
+  // Footer bank count verification
+  document.getElementById('footer-counts').textContent =
+    `${(GAME1_BANK.length + GAME2_BANK.length).toLocaleString()} Unique Questions (${GAME1_BANK.length.toLocaleString()} + ${GAME2_BANK.length.toLocaleString()})`;
+
+  // Nav tabs
+  document.querySelectorAll('.nav-tab').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+  document.querySelectorAll('.quick-goto').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.goto));
+  });
+
+  // Sound toggle
+  document.getElementById('btn-sound-toggle').addEventListener('click', () => {
+    const on = SoundFX.toggle();
+    document.getElementById('sound-label').textContent = on ? 'Sound On' : 'Muted';
+    const icon = document.getElementById('sound-icon');
+    icon.setAttribute('data-lucide', on ? 'volume-2' : 'volume-x');
+    icon.className = `w-4 h-4 ${on ? 'text-emerald-600' : 'text-slate-400'}`;
+    if (window.lucide) lucide.createIcons();
+  });
+
+  // Learn filters
+  document.querySelectorAll('.learn-filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      AppState.learnFilter = btn.dataset.learnFilter;
+      updateLearnFilterButtons();
+      renderLearnList();
+      renderLearnDetail();
+    });
+  });
+
+  // Timeline controls
+  document.getElementById('timeline-story-select').addEventListener('change', e => {
+    AppState.timelineStory = e.target.value;
+    renderTimeline();
+  });
+  document.getElementById('tl-prev').addEventListener('click', () => {
+    stopTimelineTour();
+    const cur = TENSES.findIndex(t => t.id === AppState.timelineTenseId);
+    AppState.timelineTenseId = TENSES[(cur - 1 + TENSES.length) % TENSES.length].id;
+    renderTimeline();
+  });
+  document.getElementById('tl-next').addEventListener('click', () => {
+    stopTimelineTour();
+    const cur = TENSES.findIndex(t => t.id === AppState.timelineTenseId);
+    AppState.timelineTenseId = TENSES[(cur + 1) % TENSES.length].id;
+    renderTimeline();
+  });
+  document.getElementById('tl-tour').addEventListener('click', toggleTimelineTour);
+
+  // Game 1 Controls
+  document.getElementById('g1-filter').addEventListener('change', e => {
+    AppState.g1.filter = e.target.value;
+    initGame1Session(false);
+  });
+  document.getElementById('g1-mode').addEventListener('change', e => {
+    AppState.g1.mode = e.target.value;
+    initGame1Session(false);
+  });
+  document.getElementById('g1-shuffle').addEventListener('click', () => initGame1Session(true));
+  document.getElementById('g1-jump-btn').addEventListener('click', () => {
+    const val = parseInt(document.getElementById('g1-jump').value, 10);
+    if (!isNaN(val) && val >= 1 && val <= AppState.g1.queue.length) {
+      AppState.g1.idx = val - 1;
+      document.getElementById('g1-summary').classList.add('hidden');
+      document.getElementById('g1-play-area').classList.remove('hidden');
+      renderGame1Question();
+    }
+  });
+  document.getElementById('g1-speak').addEventListener('click', () => {
+    const q = AppState.g1.queue[AppState.g1.idx];
+    if (q) speakText(q.sentence);
+  });
+  document.getElementById('g1-hint-btn').addEventListener('click', () => {
+    const q = AppState.g1.queue[AppState.g1.idx];
+    if (!q) return;
+    document.getElementById('g1-sentence').innerHTML =
+      `${q.subject} <span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-900">${q.verbPhrase}</span> ${q.obj} <span class="underline decoration-amber-400 decoration-2 underline-offset-4">${q.marker}</span>.`;
+    const hint = document.getElementById('g1-hint-text');
+    hint.textContent = `Look closely at the verb "${q.verbPhrase}" and the time marker "${q.marker}".`;
+    hint.classList.remove('hidden');
+  });
+  document.getElementById('g1-skip').addEventListener('click', () => {
+    AppState.g1.idx++;
+    renderGame1Question();
+  });
+  document.getElementById('g1-next').addEventListener('click', () => {
+    AppState.g1.idx++;
+    renderGame1Question();
+  });
+
+  // Game 2 Controls
+  document.getElementById('g2-filter').addEventListener('change', e => {
+    AppState.g2.filter = e.target.value;
+    initGame2Session(false);
+  });
+  document.getElementById('g2-mode').addEventListener('change', e => {
+    AppState.g2.mode = e.target.value;
+    initGame2Session(false);
+  });
+  document.getElementById('g2-input-mode').addEventListener('change', e => {
+    AppState.g2.inputMode = e.target.value;
+    renderGame2Question();
+  });
+  document.getElementById('g2-shuffle').addEventListener('click', () => initGame2Session(true));
+  document.getElementById('g2-jump-btn').addEventListener('click', () => {
+    const val = parseInt(document.getElementById('g2-jump').value, 10);
+    if (!isNaN(val) && val >= 1 && val <= AppState.g2.queue.length) {
+      AppState.g2.idx = val - 1;
+      document.getElementById('g2-summary').classList.add('hidden');
+      document.getElementById('g2-play-area').classList.remove('hidden');
+      renderGame2Question();
+    }
+  });
+  document.getElementById('g2-formula-btn').addEventListener('click', () => {
+    const q = AppState.g2.queue[AppState.g2.idx];
+    if (!q) return;
+    const t = TENSE_MAP[q.tenseId];
+    const hint = document.getElementById('g2-formula-hint');
+    hint.textContent = `Formula (${q.isNeg ? 'Negative' : 'Affirmative'}): ${q.isNeg ? t.formula.neg.join(' + ') : t.formula.aff.join(' + ')}`;
+    hint.classList.remove('hidden');
+  });
+  document.getElementById('g2-speak').addEventListener('click', () => {
+    const q = AppState.g2.queue[AppState.g2.idx];
+    if (q) speakText(q.sentence);
+  });
+  document.getElementById('g2-typing-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const val = document.getElementById('g2-typing-input').value;
+    handleGame2Answer(val);
+  });
+  document.getElementById('g2-skip').addEventListener('click', () => {
+    AppState.g2.idx++;
+    renderGame2Question();
+  });
+  document.getElementById('g2-next').addEventListener('click', () => {
+    AppState.g2.idx++;
+    renderGame2Question();
+  });
+
+  // Keyboard shortcuts for fast gameplay
+  document.addEventListener('keydown', e => {
+    if (document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'SELECT')) {
+      return;
+    }
+    if (AppState.activeTab === 'game1') {
+      if (!AppState.g1.answeredCurrent && ['1', '2', '3', '4'].includes(e.key)) {
+        const btns = document.querySelectorAll('[data-g1-opt]');
+        const b = btns[Number(e.key) - 1];
+        if (b) b.click();
+      } else if (AppState.g1.answeredCurrent && e.key === 'Enter') {
+        document.getElementById('g1-next').click();
+      }
+    } else if (AppState.activeTab === 'game2') {
+      if (AppState.g2.inputMode === 'choices' && !AppState.g2.answeredCurrent && ['1', '2', '3', '4'].includes(e.key)) {
+        const btns = document.querySelectorAll('[data-g2-opt]');
+        const b = btns[Number(e.key) - 1];
+        if (b) b.click();
+      } else if (AppState.g2.answeredCurrent && e.key === 'Enter') {
+        document.getElementById('g2-next').click();
+      }
+    }
+  });
+
+  // Initial Renders
+  renderLearnList();
+  renderLearnDetail();
+  renderTimeline();
+  initGame1Session(false);
+  initGame2Session(false);
+  if (window.lucide) lucide.createIcons();
+});
+</script>
+
+<!-- Floating Back-to-Hub Button (GitHub Pages Relative Link) -->
+<a href="../index.html" title="Return to Soft Skills Games Hub" style="
+    position: fixed;
+    bottom: 16px;
+    left: 16px;
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.88);
+    color: #f8fafc;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-family: Inter, system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+" onmouseover="this.style.transform='translateY(-2px)';this.style.background='rgba(30, 41, 59, 0.96)';this.style.borderColor='rgba(56, 189, 248, 0.7)';"
+   onmouseout="this.style.transform='translateY(0)';this.style.background='rgba(15, 23, 42, 0.88)';this.style.borderColor='rgba(148, 163, 184, 0.35)';">
+    <span style="font-size:15px; line-height:1;">&#8592;</span>
+    <span>All Games</span>
+</a>
+
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debate Jeopardy — Persuasion, Argument &amp; Philosophy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top right, #31102f, #0f172a 70%);
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.78);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+        .tile-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .tile-btn:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 24px -6px rgba(244, 63, 94, 0.35);
+        }
+        .tile-opened {
+            opacity: 0.32;
+            background: rgba(15, 23, 42, 0.6) !important;
+            border-color: rgba(148, 163, 184, 0.15) !important;
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-6 flex flex-col min-h-screen">
+
+    <!-- Top Navigation Header -->
+    <header class="max-w-7xl w-full mx-auto mb-5 flex flex-wrap items-center justify-between gap-3 glass-card px-5 py-3.5 rounded-2xl">
+        <div class="flex items-center gap-3">
+            <a href="../index.html" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm flex items-center gap-2 transition" title="Back to Main Page">
+                <i class="fa-solid fa-arrow-left text-rose-400"></i>
+                <span class="hidden sm:inline">Back</span>
+            </a>
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-500 to-amber-500 flex items-center justify-center shadow-lg shadow-rose-500/30">
+                <i class="fa-solid fa-scale-balanced text-white text-xl"></i>
+            </div>
+            <div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-wide bg-gradient-to-r from-white via-rose-200 to-amber-200 bg-clip-text text-transparent">
+                    Debate Jeopardy
+                </h1>
+                <p class="text-xs text-slate-400">The Ultimate Game of Persuasion, Argument &amp; Philosophy</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <button onclick="addTeam()" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm font-semibold flex items-center gap-2 transition">
+                <i class="fa-solid fa-plus text-emerald-400"></i>
+                <span class="hidden sm:inline">Add Team</span>
+            </button>
+            <button onclick="resetBoard()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-sm font-semibold flex items-center gap-2 transition">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span class="hidden sm:inline">Reset Board</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Scoreboard -->
+    <section id="scoreboard" class="max-w-7xl w-full mx-auto mb-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></section>
+
+    <!-- Game Board -->
+    <main class="max-w-7xl w-full mx-auto flex-1">
+        <div id="boardGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+    </main>
+
+    <!-- Prompt Modal -->
+    <div id="promptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div class="glass-card max-w-2xl w-full rounded-3xl p-6 sm:p-8 border border-rose-500/30 relative">
+            <button onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-400 mb-3">
+                <span id="modalCategory">Category</span>
+                <span>•</span>
+                <span id="modalValue">$200</span>
+            </div>
+
+            <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-6 sm:p-8 my-4 text-center">
+                <p id="modalPrompt" class="font-display text-2xl sm:text-3xl font-semibold text-white leading-snug"></p>
+            </div>
+
+            <p class="text-xs text-slate-400 text-center mb-4">
+                The speaker has <b>60 seconds</b> to make a compelling argument or defense. Remaining players vote on whether they earned the points!
+            </p>
+
+            <!-- 60s Timer -->
+            <div class="flex items-center justify-between bg-slate-900/70 rounded-2xl px-4 py-3 border border-slate-800 mb-5">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-stopwatch text-amber-400 text-xl"></i>
+                    <span id="timerDisplay" class="font-display text-2xl font-bold text-white">01:00</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="timerStartBtn" onclick="toggleTimer()" class="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">Start 60s</button>
+                    <button onclick="resetTimer()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition">Reset</button>
+                </div>
+            </div>
+
+            <!-- Award Points -->
+            <div id="awardButtons" class="flex flex-wrap gap-2 justify-center"></div>
+        </div>
+    </div>
+
+    <script>
+        const CATEGORIES = [
+            "Tech & Tomorrow",
+            "Media & Messaging",
+            "Mind & Meaning",
+            "Society & Norms",
+            "Personal Perspectives",
+            "Human Nature"
+        ];
+
+        const TILES = [
+            // Tech & Tomorrow
+            { id: "T-200", cat: 0, val: 200, prompt: "Does modern technology make life convenient?" },
+            { id: "T-400", cat: 0, val: 400, prompt: "Will modern technology such as the Web ever replace printed media as the main source of information?" },
+            { id: "T-600", cat: 0, val: 600, prompt: "In what ways has information technology changed the rules and working practices in the last 5 years?" },
+            { id: "T-800", cat: 0, val: 800, prompt: "Computers are becoming better translators every day. Do children need to learn more languages?" },
+            { id: "T-1000", cat: 0, val: 1000, prompt: "The worldwide improvement in the standard of living is the reason for the damage to the environment." },
+
+            // Media & Messaging
+            { id: "M-200", cat: 1, val: 200, prompt: "TV and Mass Media: could we exist without it?" },
+            { id: "M-400", cat: 1, val: 400, prompt: "Junk food's popularity relies on marketing." },
+            { id: "M-600", cat: 1, val: 600, prompt: "Children should not watch television." },
+            { id: "M-800", cat: 1, val: 800, prompt: "Advertising targeting children is immoral." },
+            { id: "M-1000", cat: 1, val: 1000, prompt: "The media controls how and what we think." },
+
+            // Mind & Meaning
+            { id: "MM-200", cat: 2, val: 200, prompt: "Goals are good for you." },
+            { id: "MM-400", cat: 2, val: 400, prompt: "Laughter is the best medicine." },
+            { id: "MM-600", cat: 2, val: 600, prompt: "Ill health begins in the mind." },
+            { id: "MM-800", cat: 2, val: 800, prompt: "What would you rather be — wise or intelligent?" },
+            { id: "MM-1000", cat: 2, val: 1000, prompt: "Poverty is a state of mind." },
+
+            // Society & Norms
+            { id: "S-200", cat: 3, val: 200, prompt: "Manners matter." },
+            { id: "S-400", cat: 3, val: 400, prompt: "Uniforms stifle individuality." },
+            { id: "S-600", cat: 3, val: 600, prompt: "Cities are for people, not cars." },
+            { id: "S-800", cat: 3, val: 800, prompt: "What is normal is decided by the society we live in." },
+            { id: "S-1000", cat: 3, val: 1000, prompt: "Real wealth is never measured in money or possessions." },
+
+            // Personal Perspectives
+            { id: "P-200", cat: 4, val: 200, prompt: "If I were an animal I'd be a..." },
+            { id: "P-400", cat: 4, val: 400, prompt: "When I grow up..." },
+            { id: "P-600", cat: 4, val: 600, prompt: "The most important lesson of my life so far..." },
+            { id: "P-800", cat: 4, val: 800, prompt: "Who has been the most influential person in your life and why?" },
+            { id: "P-1000", cat: 4, val: 1000, prompt: "My biggest concern for the future is..." },
+
+            // Human Nature
+            { id: "H-200", cat: 5, val: 200, prompt: "Beauty is always in the eye of the beholder." },
+            { id: "H-400", cat: 5, val: 400, prompt: "How we look is unimportant. It's who we are on the inside that counts." },
+            { id: "H-600", cat: 5, val: 600, prompt: "To be grown up is a state of mind." },
+            { id: "H-800", cat: 5, val: 800, prompt: "To err is human. To forgive is divine. Discuss." },
+            { id: "H-1000", cat: 5, val: 1000, prompt: "The more we communicate, the less we really say." }
+        ];
+
+        let teams = [
+            { name: "Team 1", score: 0 },
+            { name: "Team 2", score: 0 }
+        ];
+        let openedTiles = new Set();
+        let activeTile = null;
+        let timerSeconds = 60;
+        let timerInterval = null;
+
+        function renderScoreboard() {
+            const sb = document.getElementById("scoreboard");
+            sb.innerHTML = "";
+            teams.forEach((team, idx) => {
+                const card = document.createElement("div");
+                card.className = "glass-card rounded-2xl p-3.5 flex items-center justify-between gap-2 border-l-4 border-l-rose-400";
+                card.innerHTML = `
+                    <input type="text" value="${team.name}" onchange="renameTeam(${idx}, this.value)"
+                        class="bg-transparent font-display text-base font-bold text-rose-200 focus:outline-none focus:border-b border-rose-400 w-28" />
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="adjustScore(${idx}, -200)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-bold">-200</button>
+                        <span class="font-display text-xl font-bold text-white min-w-[3.5rem] text-center">$${team.score}</span>
+                        <button onclick="adjustScore(${idx}, 200)" class="px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-xs text-rose-200 font-bold">+200</button>
+                    </div>
+                `;
+                sb.appendChild(card);
+            });
+        }
+
+        function addTeam() {
+            if (teams.length >= 8) return;
+            teams.push({ name: `Team ${teams.length + 1}`, score: 0 });
+            renderScoreboard();
+        }
+
+        function renameTeam(idx, newName) {
+            teams[idx].name = newName.trim() || `Team ${idx + 1}`;
+        }
+
+        function adjustScore(idx, delta) {
+            teams[idx].score += delta;
+            renderScoreboard();
+        }
+
+        function renderBoard() {
+            const grid = document.getElementById("boardGrid");
+            grid.innerHTML = "";
+
+            CATEGORIES.forEach((catName, catIdx) => {
+                const col = document.createElement("div");
+                col.className = "flex flex-col gap-3";
+
+                const header = document.createElement("div");
+                header.className = "glass-card rounded-2xl p-3 text-center font-display font-bold text-sm sm:text-base text-rose-300 border border-rose-500/30 min-h-[4rem] flex items-center justify-center";
+                header.textContent = catName;
+                col.appendChild(header);
+
+                const colTiles = TILES.filter(t => t.cat === catIdx);
+                colTiles.forEach(tile => {
+                    const isOpened = openedTiles.has(tile.id);
+                    const btn = document.createElement("button");
+                    btn.className = `tile-btn glass-card rounded-2xl py-5 px-3 text-center font-display text-2xl sm:text-3xl font-bold border ${isOpened ? "tile-opened text-slate-500" : "text-amber-300 border-rose-500/30 hover:border-amber-400"}`;
+                    btn.textContent = `$${tile.val}`;
+                    btn.onclick = () => openTile(tile);
+                    col.appendChild(btn);
+                });
+
+                grid.appendChild(col);
+            });
+        }
+
+        function openTile(tile) {
+            activeTile = tile;
+            document.getElementById("modalCategory").textContent = CATEGORIES[tile.cat];
+            document.getElementById("modalValue").textContent = `$${tile.val}`;
+            document.getElementById("modalPrompt").textContent = tile.prompt;
+
+            const awardContainer = document.getElementById("awardButtons");
+            awardContainer.innerHTML = "";
+            teams.forEach((team, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-200 font-bold text-sm transition";
+                btn.textContent = `+ $${tile.val} to ${team.name}`;
+                btn.onclick = () => awardTile(idx);
+                awardContainer.appendChild(btn);
+            });
+
+            const noPts = document.createElement("button");
+            noPts.className = "px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold text-sm transition";
+            noPts.textContent = "Mark Played (No Points)";
+            noPts.onclick = () => awardTile(null);
+            awardContainer.appendChild(noPts);
+
+            resetTimer();
+            const modal = document.getElementById("promptModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeModal() {
+            stopTimer();
+            const modal = document.getElementById("promptModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            activeTile = null;
+        }
+
+        function awardTile(teamIdx) {
+            if (!activeTile) return;
+            openedTiles.add(activeTile.id);
+            if (teamIdx !== null) {
+                teams[teamIdx].score += activeTile.val;
+                renderScoreboard();
+            }
+            closeModal();
+            renderBoard();
+        }
+
+        function resetBoard() {
+            openedTiles.clear();
+            teams.forEach(t => t.score = 0);
+            renderScoreboard();
+            renderBoard();
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+            const secs = String(timerSeconds % 60).padStart(2, "0");
+            const el = document.getElementById("timerDisplay");
+            el.textContent = `${mins}:${secs}`;
+            el.className = `font-display text-2xl font-bold ${timerSeconds <= 10 ? "text-rose-400" : "text-white"}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById("timerStartBtn");
+            if (timerInterval) {
+                stopTimer();
+                btn.textContent = "Resume";
+            } else {
+                btn.textContent = "Pause";
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        stopTimer();
+                        btn.textContent = "Time's Up!";
+                    }
+                }, 1000);
+            }
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function resetTimer() {
+            stopTimer();
+            timerSeconds = 60;
+            updateTimerDisplay();
+            document.getElementById("timerStartBtn").textContent = "Start 60s";
+        }
+
+        renderScoreboard();
+        renderBoard();
+    </script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Jeopardy: Taboo Edition — 60-Word Master Kit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #1e1b4b, #0f172a 70%);
+            min-height: 100vh;
+            color: #f8fafc;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.78);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+        .tile-btn {
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .tile-btn:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 12px 24px -6px rgba(245, 158, 11, 0.35);
+        }
+        .tile-opened {
+            opacity: 0.32;
+            background: rgba(15, 23, 42, 0.6) !important;
+            border-color: rgba(148, 163, 184, 0.15) !important;
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-6 flex flex-col min-h-screen">
+
+    <!-- Top Navigation Header -->
+    <header class="max-w-7xl w-full mx-auto mb-5 flex flex-wrap items-center justify-between gap-3 glass-card px-5 py-3.5 rounded-2xl">
+        <div class="flex items-center gap-3">
+            <a href="../index.html" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm flex items-center gap-2 transition" title="Back to Main Page">
+                <i class="fa-solid fa-arrow-left text-amber-400"></i>
+                <span class="hidden sm:inline">Back</span>
+            </a>
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/30">
+                <i class="fa-solid fa-comments text-white text-xl"></i>
+            </div>
+            <div>
+                <h1 class="text-xl sm:text-2xl font-bold tracking-wide bg-gradient-to-r from-white via-amber-200 to-orange-300 bg-clip-text text-transparent">
+                    College Jeopardy: Taboo Edition
+                </h1>
+                <p class="text-xs text-slate-400">60-Word Crowd-Speaking &amp; Fluency Master Kit</p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-xl bg-slate-900/90 p-1 border border-slate-700">
+                <button id="round1Btn" onclick="switchRound(1)" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-amber-500 text-slate-950 transition">
+                    Round 1 (100–500)
+                </button>
+                <button id="round2Btn" onclick="switchRound(2)" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition">
+                    Round 2: Double (200–1000)
+                </button>
+            </div>
+            <button onclick="resetBoard()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-sm font-semibold flex items-center gap-2 transition">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span class="hidden sm:inline">Reset Board</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Live Scoreboard -->
+    <section class="max-w-7xl w-full mx-auto mb-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-4 border-l-4 border-l-cyan-400">
+            <div>
+                <input id="teamAName" type="text" value="Team A (Left Crowd)" class="bg-transparent font-display text-lg font-bold text-cyan-300 focus:outline-none focus:border-b border-cyan-400 w-48 sm:w-56" />
+                <p class="text-xs text-slate-400 mt-0.5">Click name to edit</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="adjustScore('A', -100)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold transition">-100</button>
+                <div id="scoreA" class="min-w-[5rem] text-center font-display text-3xl font-bold text-white">0</div>
+                <button onclick="adjustScore('A', 100)" class="w-9 h-9 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 font-bold transition">+100</button>
+            </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-4 border-l-4 border-l-amber-400">
+            <div>
+                <input id="teamBName" type="text" value="Team B (Right Crowd)" class="bg-transparent font-display text-lg font-bold text-amber-300 focus:outline-none focus:border-b border-amber-400 w-48 sm:w-56" />
+                <p class="text-xs text-slate-400 mt-0.5">Click name to edit</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="adjustScore('B', -100)" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold transition">-100</button>
+                <div id="scoreB" class="min-w-[5rem] text-center font-display text-3xl font-bold text-white">0</div>
+                <button onclick="adjustScore('B', 100)" class="w-9 h-9 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-300 font-bold transition">+100</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Board -->
+    <main class="max-w-7xl w-full mx-auto flex-1">
+        <div id="boardGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+    </main>
+
+    <!-- Clue Modal -->
+    <div id="clueModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+        <div class="glass-card max-w-xl w-full rounded-3xl p-6 sm:p-8 border border-amber-500/30 relative">
+            <button onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">
+                <span id="modalCategory">Category</span>
+                <span>•</span>
+                <span id="modalPoints">100 PTS</span>
+            </div>
+
+            <!-- Secret Word Box -->
+            <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-6 text-center my-4">
+                <p class="text-xs uppercase tracking-widest text-slate-400 mb-2">Secret Word (English Only)</p>
+                <div id="modalWord" class="font-display text-3xl sm:text-4xl font-bold text-white tracking-wide">Assignment</div>
+                <button id="toggleWordBtn" onclick="toggleWordVisibility()" class="mt-3 px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 transition">
+                    <i class="fa-solid fa-eye-slash mr-1"></i> Hide Word from Screen
+                </button>
+            </div>
+
+            <!-- Crowd Clue Idea -->
+            <div class="bg-amber-500/10 border border-amber-500/25 rounded-2xl p-4 mb-5">
+                <p class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-1">
+                    <i class="fa-solid fa-lightbulb mr-1"></i> Crowd Clue Idea
+                </p>
+                <p id="modalClue" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
+            </div>
+
+            <!-- 60s Timer -->
+            <div class="flex items-center justify-between bg-slate-900/70 rounded-2xl px-4 py-3 border border-slate-800 mb-5">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-stopwatch text-cyan-400 text-xl"></i>
+                    <span id="timerDisplay" class="font-display text-2xl font-bold text-white">01:00</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="timerStartBtn" onclick="toggleTimer()" class="px-3.5 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold transition">Start</button>
+                    <button onclick="resetTimer()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition">Reset</button>
+                </div>
+            </div>
+
+            <!-- Award Points -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <button onclick="awardTile('A')" class="px-4 py-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-200 font-bold text-sm transition">
+                    + Award Team A
+                </button>
+                <button onclick="awardTile('B')" class="px-4 py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 font-bold text-sm transition">
+                    + Award Team B
+                </button>
+                <button onclick="awardTile(null)" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold text-sm transition">
+                    Mark Opened
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const ROUNDS = {
+            1: {
+                categories: [
+                    "1. Campus Life",
+                    "2. Food & Gear",
+                    "3. Feelings",
+                    "4. Tech & Media",
+                    "5. Daily Habits",
+                    "6. Places & Travel"
+                ],
+                values: [100, 200, 300, 400, 500],
+                tiles: [
+                    // 1. Campus Life
+                    { id: "C1-100", cat: 0, pts: 100, word: "Assignment", clue: "Homework given by your professor to submit on time." },
+                    { id: "C1-200", cat: 0, pts: 200, word: "Canteen", clue: "The place on campus where you eat snacks and drink tea." },
+                    { id: "C1-300", cat: 0, pts: 300, word: "Attendance", clue: "The daily roll call to check if you are present in class." },
+                    { id: "C1-400", cat: 0, pts: 400, word: "Library", clue: "A very quiet building filled with thousands of study books." },
+                    { id: "C1-500", cat: 0, pts: 500, word: "Hostel", clue: "The student residence building where you live away from home." },
+                    // 2. Food & Gear
+                    { id: "C2-100", cat: 1, pts: 100, word: "Backpack", clue: "The heavy bag you carry on your shoulders to college." },
+                    { id: "C2-200", cat: 1, pts: 200, word: "Earphones", clue: "Devices you put in your ears to listen to music privately." },
+                    { id: "C2-300", cat: 1, pts: 300, word: "Water bottle", clue: "A container you carry to keep yourself hydrated all day." },
+                    { id: "C2-400", cat: 1, pts: 400, word: "Umbrella", clue: "You open this above your head when monsoon rain starts." },
+                    { id: "C2-500", cat: 1, pts: 500, word: "Alarm clock", clue: "The loud sound that wakes you up early for morning lectures." },
+                    // 3. Feelings
+                    { id: "C3-100", cat: 2, pts: 100, word: "Sleepy", clue: "How you feel sitting in a slow afternoon lecture after lunch." },
+                    { id: "C3-200", cat: 2, pts: 200, word: "Hungry", clue: "When your stomach makes loud rumbling sounds before break." },
+                    { id: "C3-300", cat: 2, pts: 300, word: "Excited", clue: "Extremely happy and full of energy before a college cultural fest." },
+                    { id: "C3-400", cat: 2, pts: 400, word: "Confused", clue: "When you have zero idea what the professor is explaining." },
+                    { id: "C3-500", cat: 2, pts: 500, word: "Nervous", clue: "Shaking and sweating right before a viva or stage speech." },
+                    // 4. Tech & Media
+                    { id: "C4-100", cat: 3, pts: 100, word: "Password", clue: "A secret code you type to unlock your phone or email." },
+                    { id: "C4-200", cat: 3, pts: 200, word: "Screenshot", clue: "Capturing an image of whatever is currently on your phone screen." },
+                    { id: "C4-300", cat: 3, pts: 300, word: "Notification", clue: "A pop-up alert sound when a friend sends you a message." },
+                    { id: "C4-400", cat: 3, pts: 400, word: "Status", clue: "A photo or short video update you post on WhatsApp for 24 hours." },
+                    { id: "C4-500", cat: 3, pts: 500, word: "Charger", clue: "The cable and plug you need when your mobile battery hits 1%." },
+                    // 5. Daily Habits
+                    { id: "C5-100", cat: 4, pts: 100, word: "Daydreaming", clue: "Staring out the classroom window and imagining a movie scene." },
+                    { id: "C5-200", cat: 4, pts: 200, word: "Gossip", clue: "Whispering spicy news or rumors about others with your friends." },
+                    { id: "C5-300", cat: 4, pts: 300, word: "Bargaining", clue: "Arguing politely with a shopkeeper to lower the price of an item." },
+                    { id: "C5-400", cat: 4, pts: 400, word: "Sneaking", clue: "Walking on tiptoes very quietly so the warden doesn't catch you." },
+                    { id: "C5-500", cat: 4, pts: 500, word: "Snoring", clue: "Making loud breathing noises through your nose while fast asleep." },
+                    // 6. Places & Travel
+                    { id: "C6-100", cat: 5, pts: 100, word: "Auto-rickshaw", clue: "A three-wheeled yellow and black vehicle for city rides." },
+                    { id: "C6-200", cat: 5, pts: 200, word: "Traffic jam", clue: "Hundreds of buses, cars, and bikes stuck without moving on the road." },
+                    { id: "C6-300", cat: 5, pts: 300, word: "Railway station", clue: "The busy place with platforms where you board an express train." },
+                    { id: "C6-400", cat: 5, pts: 400, word: "Supermarket", clue: "A large air-conditioned store where you push a trolley for groceries." },
+                    { id: "C6-500", cat: 5, pts: 500, word: "Cinema theater", clue: "A dark hall with a giant screen and popcorn for watching new movies." }
+                ]
+            },
+            2: {
+                categories: [
+                    "1. Campus II",
+                    "2. Treats & Items",
+                    "3. Moods II",
+                    "4. Digital World",
+                    "5. Action Verbs",
+                    "6. City Spots"
+                ],
+                values: [200, 400, 600, 800, 1000],
+                tiles: [
+                    // 1. Campus II
+                    { id: "D1-200", cat: 0, pts: 200, word: "Lecture", clue: "A 50-minute class session where the professor teaches a subject." },
+                    { id: "D1-400", cat: 0, pts: 400, word: "Bunking", clue: "Skipping a scheduled college class to hang out with friends." },
+                    { id: "D1-600", cat: 0, pts: 600, word: "Semester", clue: "A six-month academic term that ends with university exams." },
+                    { id: "D1-800", cat: 0, pts: 800, word: "Notebook", clue: "A ruled book where you write down formulas and class notes." },
+                    { id: "D1-1000", cat: 0, pts: 1000, word: "Exam Hall", clue: "The strict, silent room where you sit far apart to write tests." },
+                    // 2. Treats & Items
+                    { id: "D2-200", cat: 1, pts: 200, word: "Biryani", clue: "Famous fragrant spiced rice cooked with chicken, mutton, or veggies." },
+                    { id: "D2-400", cat: 1, pts: 400, word: "Filter coffee", clue: "Traditional frothy South Indian hot milk drink served in a steel tumbler." },
+                    { id: "D2-600", cat: 1, pts: 600, word: "Samosa", clue: "A crispy fried triangle snack stuffed with spicy mashed potatoes." },
+                    { id: "D2-800", cat: 1, pts: 800, word: "Ice cream", clue: "A frozen sweet dessert in a cone or cup that melts in the heat." },
+                    { id: "D2-1000", cat: 1, pts: 1000, word: "Chewing gum", clue: "A minty or fruity candy you keep in your mouth but never swallow." },
+                    // 3. Moods II
+                    { id: "D3-200", cat: 2, pts: 200, word: "Angry", clue: "How you feel when someone takes your bike or pen without asking." },
+                    { id: "D3-400", cat: 2, pts: 400, word: "Bored", clue: "Feeling restless when there is nothing fun to do and Wi-Fi is down." },
+                    { id: "D3-600", cat: 2, pts: 600, word: "Surprised", clue: "Your eyes go wide when friends throw an unexpected birthday party." },
+                    { id: "D3-800", cat: 2, pts: 800, word: "Tired", clue: "Completely exhausted after travelling on a crowded bus for hours." },
+                    { id: "D3-1000", cat: 2, pts: 1000, word: "Happy", clue: "Smiling brightly when the college announces an unexpected holiday." },
+                    // 4. Digital World
+                    { id: "D4-200", cat: 3, pts: 200, word: "Selfie", clue: "A photo you take of yourself holding the phone in front of you." },
+                    { id: "D4-400", cat: 3, pts: 400, word: "Bluetooth", clue: "Wireless technology that connects your phone to wireless speakers." },
+                    { id: "D4-600", cat: 3, pts: 600, word: "Emoji", clue: "Small yellow cartoon faces used to express feelings in chat apps." },
+                    { id: "D4-800", cat: 3, pts: 800, word: "Filter", clue: "A visual camera effect on Instagram that changes lighting and colors." },
+                    { id: "D4-1000", cat: 3, pts: 1000, word: "Keyboard", clue: "The panel of letter buttons you press to type on a computer." },
+                    // 5. Action Verbs
+                    { id: "D5-200", cat: 4, pts: 200, word: "Yawning", clue: "Opening your mouth wide and taking a deep breath when sleepy." },
+                    { id: "D5-400", cat: 4, pts: 400, word: "Sprinting", clue: "Running at full speed to catch the college bus before it leaves." },
+                    { id: "D5-600", cat: 4, pts: 600, word: "Whispering", clue: "Speaking in a very soft, quiet voice right next to a friend's ear." },
+                    { id: "D5-800", cat: 4, pts: 800, word: "Cheating", clue: "Secretly peeking at someone else's answer sheet during an exam." },
+                    { id: "D5-1000", cat: 4, pts: 1000, word: "Laughing", clue: "Making loud happy sounds when your friend tells a hilarious joke." },
+                    // 6. City Spots
+                    { id: "D6-200", cat: 5, pts: 200, word: "Playground", clue: "The large outdoor field where students play cricket and football." },
+                    { id: "D6-400", cat: 5, pts: 400, word: "Parking lot", clue: "The designated area on campus where hundreds of two-wheelers are kept." },
+                    { id: "D6-600", cat: 5, pts: 600, word: "Traffic signal", clue: "The post with red, yellow, and green lights at a road junction." },
+                    { id: "D6-800", cat: 5, pts: 800, word: "Bookstore", clue: "A shop where you buy novels, textbooks, pens, and stationery." },
+                    { id: "D6-1000", cat: 5, pts: 1000, word: "Bus stop", clue: "The shelter on the side of the main road where commuters wait for a ride." }
+                ]
+            }
+        };
+
+        let currentRound = 1;
+        let openedTiles = new Set();
+        let scores = { A: 0, B: 0 };
+        let activeTile = null;
+        let wordHidden = false;
+        let timerSeconds = 60;
+        let timerInterval = null;
+
+        function renderBoard() {
+            const round = ROUNDS[currentRound];
+            const grid = document.getElementById("boardGrid");
+            grid.innerHTML = "";
+
+            round.categories.forEach((catName, catIdx) => {
+                const col = document.createElement("div");
+                col.className = "flex flex-col gap-3";
+
+                const header = document.createElement("div");
+                header.className = "glass-card rounded-2xl p-3 text-center font-display font-bold text-sm sm:text-base text-amber-300 border border-amber-500/30 min-h-[3.75rem] flex items-center justify-center";
+                header.textContent = catName;
+                col.appendChild(header);
+
+                const colTiles = round.tiles.filter(t => t.cat === catIdx);
+                colTiles.forEach(tile => {
+                    const isOpened = openedTiles.has(tile.id);
+                    const btn = document.createElement("button");
+                    btn.className = `tile-btn glass-card rounded-2xl py-5 px-3 text-center font-display text-2xl sm:text-3xl font-bold border ${isOpened ? "tile-opened text-slate-500" : "text-white border-indigo-500/30 hover:border-amber-400"}`;
+                    btn.textContent = tile.pts;
+                    btn.onclick = () => openTile(tile);
+                    col.appendChild(btn);
+                });
+
+                grid.appendChild(col);
+            });
+        }
+
+        function switchRound(roundNum) {
+            currentRound = roundNum;
+            const r1 = document.getElementById("round1Btn");
+            const r2 = document.getElementById("round2Btn");
+            if (roundNum === 1) {
+                r1.className = "px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-amber-500 text-slate-950 transition";
+                r2.className = "px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition";
+            } else {
+                r2.className = "px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-amber-500 text-slate-950 transition";
+                r1.className = "px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-300 hover:text-white transition";
+            }
+            renderBoard();
+        }
+
+        function openTile(tile) {
+            activeTile = tile;
+            wordHidden = false;
+            const round = ROUNDS[currentRound];
+            document.getElementById("modalCategory").textContent = round.categories[tile.cat];
+            document.getElementById("modalPoints").textContent = `${tile.pts} PTS`;
+            document.getElementById("modalWord").textContent = tile.word;
+            document.getElementById("modalWord").classList.remove("blur-md", "select-none");
+            document.getElementById("toggleWordBtn").innerHTML = '<i class="fa-solid fa-eye-slash mr-1"></i> Hide Word from Screen';
+            document.getElementById("modalClue").textContent = tile.clue;
+
+            resetTimer();
+            const modal = document.getElementById("clueModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeModal() {
+            stopTimer();
+            const modal = document.getElementById("clueModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            activeTile = null;
+        }
+
+        function toggleWordVisibility() {
+            wordHidden = !wordHidden;
+            const wordEl = document.getElementById("modalWord");
+            const btn = document.getElementById("toggleWordBtn");
+            if (wordHidden) {
+                wordEl.classList.add("blur-md", "select-none");
+                btn.innerHTML = '<i class="fa-solid fa-eye mr-1"></i> Reveal Word';
+            } else {
+                wordEl.classList.remove("blur-md", "select-none");
+                btn.innerHTML = '<i class="fa-solid fa-eye-slash mr-1"></i> Hide Word from Screen';
+            }
+        }
+
+        function awardTile(team) {
+            if (!activeTile) return;
+            openedTiles.add(activeTile.id);
+            if (team === "A" || team === "B") {
+                adjustScore(team, activeTile.pts);
+            }
+            closeModal();
+            renderBoard();
+        }
+
+        function adjustScore(team, delta) {
+            scores[team] += delta;
+            document.getElementById(`score${team}`).textContent = scores[team];
+        }
+
+        function resetBoard() {
+            openedTiles.clear();
+            scores = { A: 0, B: 0 };
+            document.getElementById("scoreA").textContent = "0";
+            document.getElementById("scoreB").textContent = "0";
+            renderBoard();
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+            const secs = String(timerSeconds % 60).padStart(2, "0");
+            const el = document.getElementById("timerDisplay");
+            el.textContent = `${mins}:${secs}`;
+            el.className = `font-display text-2xl font-bold ${timerSeconds <= 10 ? "text-rose-400" : "text-white"}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById("timerStartBtn");
+            if (timerInterval) {
+                stopTimer();
+                btn.textContent = "Resume";
+            } else {
+                btn.textContent = "Pause";
+                timerInterval = setInterval(() => {
+                    if (timerSeconds > 0) {
+                        timerSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        stopTimer();
+                        btn.textContent = "Time's Up!";
+                    }
+                }, 1000);
+            }
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function resetTimer() {
+            stopTimer();
+            timerSeconds = 60;
+            updateTimerDisplay();
+            document.getElementById("timerStartBtn").textContent = "Start";
+        }
+
+        renderBoard();
+    </script>
+</body>
+</html>
