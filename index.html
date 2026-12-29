@@ -7,62 +7,95 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <style>
+    :root {
+      --paper: #fbf9f4;
+      --ink: #1e293b;
+    }
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.22), transparent 42%),
-                  radial-gradient(circle at 88% 12%, rgba(6, 182, 212, 0.16), transparent 40%),
-                  radial-gradient(circle at 50% 92%, rgba(16, 185, 129, 0.12), transparent 45%),
-                  #0b1120;
-      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(#cbd5e1 1px, transparent 1px),
+        radial-gradient(circle at 8% 6%, rgba(251, 191, 36, 0.16), transparent 36%),
+        radial-gradient(circle at 92% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 85% 88%, rgba(244, 114, 182, 0.12), transparent 40%);
+      background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+      color: var(--ink);
       min-height: 100vh;
     }
     h1, h2, h3, .font-display {
       font-family: 'Fredoka', system-ui, sans-serif;
     }
-    .glass {
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(148, 163, 184, 0.16);
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+    .paper-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 6px 0 #e2e8f0, 0 14px 30px -12px rgba(15, 23, 42, 0.08);
     }
     .game-card {
-      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 6px 0 #e2e8f0, 0 12px 24px -10px rgba(15, 23, 42, 0.07);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .game-card:hover {
       transform: translateY(-5px);
-      border-color: rgba(129, 140, 248, 0.55);
-      box-shadow: 0 22px 44px -16px rgba(15, 23, 42, 0.85), 0 0 0 1px rgba(129, 140, 248, 0.2);
+      border-color: #6366f1;
+      box-shadow: 0 10px 0 #c7d2fe, 0 22px 38px -14px rgba(79, 70, 229, 0.18);
+    }
+    .sticky-note {
+      background: #fef3c7;
+      border: 2px solid #fde68a;
+      box-shadow: 0 4px 10px rgba(217, 119, 6, 0.12);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
     }
   </style>
 </head>
-<body class="flex flex-col min-h-screen selection:bg-indigo-500 selection:text-white">
+<body class="flex flex-col min-h-screen selection:bg-amber-200 selection:text-slate-900">
 
   <!-- Top Bar -->
-  <header class="sticky top-0 z-30 glass border-b border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b-2 border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3.5">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-sky-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-indigo-500/25">
-          <i class="fa-solid fa-gamepad text-white text-xl"></i>
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-violet-500 to-amber-400 flex items-center justify-center shadow-md shadow-indigo-200 text-white">
+          <i class="fa-solid fa-shapes text-xl"></i>
         </div>
         <div>
-          <h1 class="text-xl sm:text-2xl font-bold tracking-tight bg-gradient-to-r from-white via-indigo-200 to-cyan-300 bg-clip-text text-transparent">
-            Soft Skills Games Hub
-          </h1>
-          <p class="text-xs text-slate-400">Interactive Classroom Games &amp; Speaking Kits</p>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+              Soft Skills Games Hub
+            </h1>
+            <span class="hidden md:inline-block font-hand text-lg text-amber-600 -rotate-2 bg-amber-100 px-2 py-0.5 rounded-lg border border-amber-200">
+              Classroom Edition!
+            </span>
+          </div>
+          <p class="text-xs font-medium text-slate-500">Interactive English, Speaking &amp; Teamwork Activities</p>
         </div>
       </div>
 
       <div class="flex items-center gap-2.5">
-        <div id="stats-badge" class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs font-semibold text-slate-300">
-          <i class="fa-solid fa-sparkles text-cyan-400"></i>
+        <div id="stats-badge" class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-700">
+          <i class="fa-solid fa-sparkles text-emerald-500"></i>
           <span id="stats-text">Loading games...</span>
         </div>
-        <button id="btn-how-to-add" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold flex items-center gap-2 transition">
-          <i class="fa-solid fa-plus-circle text-emerald-400"></i>
-          <span>Add More Games</span>
+        <button id="btn-random-game" type="button" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+          <i class="fa-solid fa-dice text-amber-600"></i>
+          <span class="hidden sm:inline">Surprise Pick</span>
+        </button>
+        <button id="btn-how-to-add" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+          <i class="fa-solid fa-plus-circle text-indigo-600"></i>
+          <span>Add Game</span>
         </button>
       </div>
     </div>
@@ -71,55 +104,117 @@
   <!-- Main Content -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-8">
 
-    <!-- Hero & Search/Filter Controls -->
-    <section class="glass rounded-3xl p-6 sm:p-8 space-y-6 relative overflow-hidden">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div class="space-y-3 max-w-2xl">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-            <i class="fa-solid fa-chalkboard-user"></i> Classroom Ready
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
-            Pick a Game &amp; Launch the Session
+    <!-- Hero Section with Illustrated Classroom Scene -->
+    <section class="paper-card rounded-3xl p-6 sm:p-9 relative overflow-hidden">
+      <!-- Subtle playful corner confetti dots -->
+      <div class="absolute -top-6 -right-6 w-32 h-32 rounded-full bg-amber-100/70 pointer-events-none"></div>
+      <div class="absolute -bottom-8 left-1/3 w-24 h-24 rounded-full bg-sky-100/60 pointer-events-none"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200">
+              <i class="fa-solid fa-chalkboard-user text-indigo-500"></i> Built for Students &amp; Teachers
+            </span>
+            <span class="sticky-note px-3 py-0.5 rounded-lg font-hand text-base font-bold text-amber-900 -rotate-1">
+              No login needed — just click &amp; play!
+            </span>
+          </div>
+
+          <h2 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold text-slate-900 leading-[1.15]">
+            Turn Every Class into a
+            <span class="text-indigo-600 underline decoration-amber-400 decoration-4 underline-offset-4">Lively Workshop</span>
           </h2>
-          <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Interactive HTML games built for lively classrooms. Click any card to launch full-screen on a projector or share the link with students.
+
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+            Pick an activity below to practice grammar, sentence sequencing, prepositions, public speaking, debate, and real-world case studies—designed for classroom projectors and student teams.
           </p>
-          <!-- Search Input -->
-          <div class="pt-2 max-w-md">
-            <label for="search-input" class="sr-only">Search games</label>
-            <div class="relative">
-              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+
+          <!-- Search + Quick Highlights -->
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            <div class="relative flex-1 max-w-md">
+              <label for="search-input" class="sr-only">Search games</label>
+              <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
               <input id="search-input" type="search" placeholder="Search games, skills, topics..."
-                class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 focus:border-cyan-400 text-sm text-white placeholder-slate-400 focus:outline-none transition" />
+                class="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-50 border-2 border-slate-200 focus:border-indigo-500 focus:bg-white text-sm font-medium text-slate-800 placeholder-slate-400 focus:outline-none transition" />
+            </div>
+            <div class="flex items-center gap-2 text-xs font-bold text-slate-500 px-1">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+              <span>3,000+ Questions &amp; Prompts</span>
             </div>
           </div>
         </div>
 
-        <!-- Custom Classroom & Games Illustration -->
-        <div class="hidden md:flex items-center justify-center shrink-0">
-          <svg width="260" height="170" viewBox="0 0 260 170" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-xl">
-            <rect x="18" y="24" width="224" height="128" rx="22" fill="#0f172a" stroke="#334155" stroke-width="2"/>
-            <!-- Speech Bubble -->
-            <rect x="34" y="42" width="84" height="44" rx="14" fill="#4f46e5" fill-opacity="0.25" stroke="#818cf8" stroke-width="2"/>
-            <circle cx="56" cy="64" r="4" fill="#a5b4fc"/>
-            <circle cx="76" cy="64" r="4" fill="#a5b4fc"/>
-            <circle cx="96" cy="64" r="4" fill="#a5b4fc"/>
-            <!-- Trophy -->
-            <path d="M168 44H202V64C202 73.3888 194.389 81 185 81C175.611 81 168 73.3888 168 64V44Z" fill="#f59e0b" fill-opacity="0.25" stroke="#fbbf24" stroke-width="2"/>
-            <path d="M185 81V95M173 95H197" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Cards / Blocks -->
-            <rect x="44" y="102" width="52" height="32" rx="8" fill="#10b981" fill-opacity="0.22" stroke="#34d399" stroke-width="2"/>
-            <rect x="106" y="102" width="52" height="32" rx="8" fill="#06b6d4" fill-opacity="0.22" stroke="#22d3ee" stroke-width="2"/>
-            <rect x="168" y="108" width="52" height="26" rx="8" fill="#f43f5e" fill-opacity="0.22" stroke="#fb7185" stroke-width="2"/>
-            <!-- Sparkles -->
-            <path d="M138 34L141 41L148 44L141 47L138 54L135 47L128 44L135 41L138 34Z" fill="#38bdf8"/>
-            <circle cx="222" cy="40" r="3.5" fill="#34d399"/>
-          </svg>
+        <!-- Custom Hand-Crafted Hero Illustration -->
+        <div class="lg:col-span-5 flex items-center justify-center">
+          <div class="relative w-full max-w-[380px] float-slow">
+            <svg viewBox="0 0 380 250" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-sm">
+              <!-- Warm backdrop blob -->
+              <path d="M44 132C30 82 72 28 148 24C224 20 318 44 338 112C358 180 296 226 206 226C116 226 58 182 44 132Z" fill="#EEF2FF"/>
+              <circle cx="318" cy="54" r="18" fill="#FEF3C7"/>
+              <circle cx="62" cy="186" r="14" fill="#FCE7F3"/>
+
+              <!-- Classroom Projector Board -->
+              <rect x="64" y="34" width="236" height="142" rx="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
+              <rect x="76" y="46" width="212" height="118" rx="11" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+
+              <!-- Board Header Bar -->
+              <rect x="88" y="56" width="74" height="10" rx="5" fill="#6366F1"/>
+              <rect x="168" y="56" width="42" height="10" rx="5" fill="#CBD5E1"/>
+              <circle cx="272" cy="61" r="6" fill="#34D399"/>
+
+              <!-- Mini Cards on Board -->
+              <rect x="88" y="78" width="58" height="42" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+              <path d="M101 94H133M101 104H123" stroke="#D97706" stroke-width="2.5" stroke-linecap="round"/>
+
+              <rect x="155" y="78" width="58" height="42" rx="8" fill="#DCFCE7" stroke="#10B981" stroke-width="2"/>
+              <path d="M174 99L181 106L195 92" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <rect x="222" y="78" width="54" height="42" rx="8" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="2"/>
+              <circle cx="249" cy="95" r="7" fill="#38BDF8"/>
+              <path d="M238 110H260" stroke="#0284C7" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- Progress Bar at bottom of board -->
+              <rect x="88" y="134" width="188" height="12" rx="6" fill="#E2E8F0"/>
+              <rect x="88" y="134" width="128" height="12" rx="6" fill="#6366F1"/>
+
+              <!-- Floating Speech Bubble Left -->
+              <g transform="translate(22, 68) rotate(-4)">
+                <rect x="0" y="0" width="92" height="46" rx="14" fill="#FEF08A" stroke="#1E293B" stroke-width="2.5"/>
+                <path d="M22 46L16 58L34 46" fill="#FEF08A" stroke="#1E293B" stroke-width="2.5" stroke-linejoin="round"/>
+                <rect x="16" y="14" width="60" height="6" rx="3" fill="#B45309"/>
+                <rect x="16" y="26" width="40" height="6" rx="3" fill="#D97706"/>
+              </g>
+
+              <!-- Floating Trophy Right -->
+              <g transform="translate(284, 96) rotate(6)">
+                <rect x="0" y="0" width="72" height="72" rx="18" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                <path d="M22 18H50V32C50 39.732 43.732 46 36 46C28.268 46 22 39.732 22 32V18Z" fill="#FBBF24" stroke="#1E293B" stroke-width="2.2"/>
+                <path d="M22 22H15C15 28 18 32 22 32" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M50 22H57C57 28 54 32 50 32" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M36 46V55M26 55H46" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Stacked Books Bottom Left -->
+              <g transform="translate(56, 174)">
+                <rect x="0" y="18" width="94" height="18" rx="5" fill="#FB7185" stroke="#1E293B" stroke-width="2.5"/>
+                <rect x="10" y="2" width="80" height="16" rx="5" fill="#38BDF8" stroke="#1E293B" stroke-width="2.5"/>
+                <path d="M20 10H64" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M12 27H58" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+              </g>
+
+              <!-- Paper Airplane & Sparkles -->
+              <path d="M204 196L264 176L238 214L228 198L204 196Z" fill="#34D399" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M174 202C184 202 192 200 200 198" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+              <path d="M312 26L315 33L322 36L315 39L312 46L309 39L302 36L309 33L312 26Z" fill="#F59E0B"/>
+              <path d="M38 140L40 145L45 147L40 149L38 154L36 149L31 147L36 145L38 140Z" fill="#6366F1"/>
+            </svg>
+          </div>
         </div>
       </div>
 
       <!-- Category Filter Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800/90">
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-6 mt-6 border-t-2 border-slate-100">
         <div id="category-filters" class="flex flex-wrap items-center gap-2">
           <!-- Populated dynamically from games-data.js -->
         </div>
@@ -128,18 +223,18 @@
 
     <!-- Games Grid -->
     <section aria-label="Soft skill games catalog">
-      <div id="games-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id="games-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
         <!-- Cards rendered dynamically from games-data.js -->
       </div>
 
       <!-- Empty Search State -->
-      <div id="empty-state" class="hidden glass rounded-3xl p-12 text-center space-y-3">
-        <div class="w-14 h-14 rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center text-2xl mx-auto">
+      <div id="empty-state" class="hidden paper-card rounded-3xl p-12 text-center space-y-3">
+        <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mx-auto border-2 border-amber-200">
           <i class="fa-solid fa-folder-open"></i>
         </div>
-        <h3 class="text-xl font-bold text-white">No matching games found</h3>
-        <p class="text-sm text-slate-400">Try clearing your search or switching back to "All" categories.</p>
-        <button id="btn-reset-filters" type="button" class="mt-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition">
+        <h3 class="text-2xl font-bold text-slate-900">No matching games found</h3>
+        <p class="text-sm text-slate-500">Try clearing your search or switching back to "All" categories.</p>
+        <button id="btn-reset-filters" type="button" class="mt-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition shadow-sm">
           Reset Filters
         </button>
       </div>
@@ -147,38 +242,38 @@
   </main>
 
   <!-- Footer -->
-  <footer class="border-t border-slate-800/80 bg-slate-950/60 mt-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <span>Soft Skills Games Hub &bull; Hosted on GitHub Pages</span>
-      <span>Tip: Edit <code class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">games-data.js</code> to add new games anytime.</span>
+  <footer class="border-t-2 border-slate-200/80 bg-white/80 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-medium text-slate-500">
+      <span>Soft Skills Games Hub &bull; Crafted for Classroom Learning</span>
+      <span>Tip: Edit <code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-indigo-700">games-data.js</code> to add new games anytime.</span>
     </div>
   </footer>
 
   <!-- Modal: How to Add More Games -->
-  <div id="add-modal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm items-center justify-center p-4">
-    <div class="glass border border-slate-700 rounded-3xl max-w-xl w-full p-6 sm:p-7 space-y-5 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3.5">
+  <div id="add-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm items-center justify-center p-4">
+    <div class="paper-card rounded-3xl max-w-xl w-full p-6 sm:p-7 space-y-5">
+      <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3.5">
         <div class="flex items-center gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
+          <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 border border-emerald-200 flex items-center justify-center">
             <i class="fa-solid fa-code-branch"></i>
           </div>
-          <h3 class="text-xl font-bold text-white">Adding New Games Later</h3>
+          <h3 class="text-xl font-bold text-slate-900">Adding New Games Later</h3>
         </div>
-        <button id="btn-close-modal" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+        <button id="btn-close-modal" type="button" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
           <i class="fa-solid fa-xmark"></i>
         </button>
       </div>
 
-      <ol class="space-y-3 text-sm text-slate-300 list-decimal list-inside">
+      <ol class="space-y-3 text-sm text-slate-600 list-decimal list-inside">
         <li>
-          Save your new HTML file inside the <code class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">games/</code> folder using a clean lowercase name (e.g., <code class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">games/vocabulary-blitz.html</code>).
+          Save your new HTML file inside the <code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-indigo-700">games/</code> folder using a clean lowercase name (e.g., <code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-indigo-700">games/vocabulary-blitz.html</code>).
         </li>
         <li>
-          Open <code class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">games-data.js</code> and add a new item to the <code class="px-1.5 py-0.5 rounded bg-slate-800 text-amber-300">SOFT_SKILLS_GAMES</code> list:
+          Open <code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-indigo-700">games-data.js</code> and add a new item to the <code class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-amber-700">SOFT_SKILLS_GAMES</code> list:
         </li>
       </ol>
 
-      <pre class="bg-slate-950 border border-slate-800 rounded-2xl p-4 text-xs text-cyan-200 overflow-x-auto leading-relaxed"><code>{
+      <pre class="bg-slate-900 text-cyan-200 rounded-2xl p-4 text-xs overflow-x-auto leading-relaxed"><code>{
   id: "vocabulary-blitz",
   title: "Vocabulary Blitz",
   subtitle: "Fast-Paced Word Challenge",
@@ -192,12 +287,12 @@
   players: "2–8 Teams"
 }</code></pre>
 
-      <p class="text-xs text-slate-400">
+      <p class="text-xs text-slate-500">
         3. Push to your GitHub repository — new cards and any new categories appear on this page automatically!
       </p>
 
       <div class="flex justify-end pt-2">
-        <button id="btn-close-modal-2" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold transition">
+        <button id="btn-close-modal-2" type="button" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">
           Got It
         </button>
       </div>
@@ -210,7 +305,6 @@
     (function () {
       const games = Array.isArray(window.SOFT_SKILLS_GAMES) ? window.SOFT_SKILLS_GAMES : [];
       let activeCategory = "All";
-      let activeFormat = "all";
       let searchQuery = "";
 
       const gridEl = document.getElementById("games-grid");
@@ -219,13 +313,170 @@
       const searchInput = document.getElementById("search-input");
       const statsText = document.getElementById("stats-text");
 
+      // Custom hand-crafted SVG illustrations per game ID
+      const ILLUSTRATIONS = {
+        "grammar-error-detective": {
+          bg: "from-indigo-50 via-sky-50 to-cyan-50",
+          badgeBg: "bg-indigo-100 text-indigo-700 border-indigo-200",
+          svg: `
+            <svg viewBox="0 0 280 110" fill="none" class="w-full h-full">
+              <rect x="24" y="22" width="168" height="66" rx="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.2"/>
+              <rect x="38" y="36" width="54" height="8" rx="4" fill="#CBD5E1"/>
+              <rect x="98" y="36" width="44" height="8" rx="4" fill="#FCA5A5"/>
+              <path d="M98 48Q105 44 112 48T126 48T140 48" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
+              <rect x="38" y="60" width="96" height="8" rx="4" fill="#A5B4FC"/>
+              <circle cx="164" cy="64" r="10" fill="#DCFCE7" stroke="#10B981" stroke-width="2"/>
+              <path d="M159 64L163 68L170 60" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Magnifying glass -->
+              <circle cx="212" cy="48" r="24" fill="#E0F2FE" fill-opacity="0.85" stroke="#1E293B" stroke-width="2.5"/>
+              <circle cx="212" cy="48" r="15" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2"/>
+              <path d="M229 65L248 84" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+              <path d="M204 48H220M212 40V56" stroke="#6366F1" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>`
+        },
+        "parajumble-arena": {
+          bg: "from-sky-50 via-teal-50 to-emerald-50",
+          badgeBg: "bg-sky-100 text-sky-700 border-sky-200",
+          svg: `
+            <svg viewBox="0 0 280 110" fill="none" class="w-full h-full">
+              <!-- Sentence Blocks -->
+              <rect x="28" y="20" width="128" height="22" rx="7" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+              <circle cx="42" cy="31" r="6" fill="#38BDF8"/>
+              <rect x="55" y="28" width="84" height="6" rx="3" fill="#94A3B8"/>
+
+              <rect x="98" y="47" width="136" height="22" rx="7" fill="#FEF3C7" stroke="#1E293B" stroke-width="2"/>
+              <circle cx="112" cy="58" r="6" fill="#F59E0B"/>
+              <rect x="125" y="55" width="94" height="6" rx="3" fill="#B45309"/>
+
+              <rect x="44" y="74" width="136" height="22" rx="7" fill="#DCFCE7" stroke="#1E293B" stroke-width="2"/>
+              <circle cx="58" cy="85" r="6" fill="#10B981"/>
+              <rect x="71" y="82" width="92" height="6" rx="3" fill="#047857"/>
+
+              <!-- Curved Reorder Arrows -->
+              <path d="M166 31C186 31 190 40 190 45" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 3"/>
+              <path d="M88 58C68 58 62 66 62 72" stroke="#10B981" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="242" cy="28" r="9" fill="#E0F2FE" stroke="#0EA5E9" stroke-width="2"/>
+              <path d="M239 28L242 31L246 25" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>`
+        },
+        "tensecraft-studio": {
+          bg: "from-emerald-50 via-teal-50 to-indigo-50",
+          badgeBg: "bg-emerald-100 text-emerald-700 border-emerald-200",
+          svg: `
+            <svg viewBox="0 0 280 110" fill="none" class="w-full h-full">
+              <!-- Timeline Track -->
+              <line x1="34" y1="68" x2="246" y2="68" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="62" cy="68" r="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+              <circle cx="140" cy="68" r="12" fill="#D1FAE5" stroke="#059669" stroke-width="2.5"/>
+              <circle cx="218" cy="68" r="10" fill="#E0E7FF" stroke="#4F46E5" stroke-width="2.5"/>
+              <!-- Labels -->
+              <rect x="44" y="84" width="36" height="10" rx="5" fill="#FDE68A"/>
+              <rect x="118" y="84" width="44" height="10" rx="5" fill="#A7F3D0"/>
+              <rect x="198" y="84" width="40" height="10" rx="5" fill="#C7D2FE"/>
+              <!-- Floating Clock -->
+              <circle cx="140" cy="34" r="20" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.4"/>
+              <path d="M140 23V34L148 39" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M90 42C102 32 110 30 116 32" stroke="#10B981" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+              <path d="M164 32C174 30 184 34 192 42" stroke="#6366F1" stroke-width="2" stroke-dasharray="3 3" stroke-linecap="round"/>
+            </svg>`
+        },
+        "mystery-case-study-deck": {
+          bg: "from-fuchsia-50 via-rose-50 to-amber-50",
+          badgeBg: "bg-fuchsia-100 text-fuchsia-700 border-fuchsia-200",
+          svg: `
+            <svg viewBox="0 0 280 110" fill="none" class="w-full h-full">
+              <!-- Back Card Left -->
+              <g transform="translate(56, 24) rotate(-10)">
+                <rect x="0" y="0" width="54" height="70" rx="10" fill="#FCE7F3" stroke="#1E293B" stroke-width="2.2"/>
+                <circle cx="27" cy="35" r="10" fill="#F472B6"/>
+              </g>
+              <!-- Back Card Right -->
+              <g transform="translate(166, 18) rotate(10)">
+                <rect x="0" y="0" width="54" height="70" rx="10" fill="#FEF3C7" stroke="#1E293B" stroke-width="2.2"/>
+                <rect x="14" y="20" width="26" height="6" rx="3" fill="#F59E0B"/>
+                <rect x="14" y="32" width="18" height="6" rx="3" fill="#FBBF24"/>
+              </g>
+              <!-- Center Spotlight Card -->
+              <rect x="108" y="14" width="64" height="82" rx="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+              <circle cx="140" cy="46" r="16" fill="#F5D0FE" stroke="#C026D3" stroke-width="2"/>
+              <text x="140" y="52" text-anchor="middle" fill="#86198F" font-size="18" font-weight="800" font-family="Fredoka, sans-serif">?</text>
+              <rect x="122" y="72" width="36" height="7" rx="3.5" fill="#CBD5E1"/>
+            </svg>`
+        },
+        "college-jeopardy-taboo-kit": {
+          bg: "from-amber-50 via-orange-50 to-yellow-50",
+          badgeBg: "bg-amber-100 text-amber-800 border-amber-200",
+          svg: `
+            <svg viewBox="0 0 280 110" fill="none" class="w-full h-full">
+              <!-- Jeopardy Tile -->
+              <rect x="34" y="24" width="76" height="62" rx="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.3"/>
+              <text x="72" y="62" text-anchor="middle" fill="#D97706" font-size="22" font-weight="800" font-family="Fredoka, sans-serif">500</text>
+              <!-- Speech Bubble 1 -->
+              <rect x="126" y="18" width="90" height="40" rx="14" fill="#FFEDD5" stroke="#1E293B" stroke-width="2.2"/>
+              <circle cx="152" cy="38" r="4" fill="#EA580C"/>
+              <circle cx="171" cy="38" r="4" fill="#EA580C"/>
+              <circle cx="190" cy="38" r="4" fill="#EA580C"/>
+              <!-- Speech Bubble 2 -->
+              <rect x="156" y="64" width="90" height="32" rx="12" fill="#FEF08A" stroke="#1E293B" stroke-width="2.2"/>
+              <rect x="172" y="77" width="56" height="6" rx="3" fill="#B45309"/>
+            </svg>`
+        },
+        "debate-jeopardy-game": {
+          bg: "from-rose-50 via-orange-50 to-amber-50",
+          badgeBg: "bg-rose-100 text-rose-700 border-rose-200",
+          svg: `
+            <svg viewBox="0 0 280 110" fill="none" class="w-full h-full">
+              <!-- Balance Scale -->
+              <line x1="140" y1="22" x2="140" y2="84" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+              <rect x="114" y="84" width="52" height="10" rx="5" fill="#FECDD3" stroke="#1E293B" stroke-width="2.2"/>
+              <line x1="80" y1="36" x2="200" y2="30" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+              <!-- Left Pan -->
+              <path d="M80 36L64 62H96L80 36Z" stroke="#64748B" stroke-width="1.8"/>
+              <path d="M60 62C60 70 100 70 100 62H60Z" fill="#FB7185" stroke="#1E293B" stroke-width="2"/>
+              <!-- Right Pan -->
+              <path d="M200 30L184 56H216L200 30Z" stroke="#64748B" stroke-width="1.8"/>
+              <path d="M180 56C180 64 220 64 220 56H180Z" fill="#FBBF24" stroke="#1E293B" stroke-width="2"/>
+              <!-- Dollar Badge -->
+              <rect x="226" y="64" width="38" height="24" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+              <text x="245" y="81" text-anchor="middle" fill="#E11D48" font-size="12" font-weight="800" font-family="Fredoka, sans-serif">$800</text>
+            </svg>`
+        },
+        "prepquest-prepositions-lab": {
+          bg: "from-violet-50 via-indigo-50 to-sky-50",
+          badgeBg: "bg-violet-100 text-violet-700 border-violet-200",
+          svg: `
+            <svg viewBox="0 0 280 110" fill="none" class="w-full h-full">
+              <!-- Isometric Cube -->
+              <polygon points="140,36 182,54 140,72 98,54" fill="#C7D2FE" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+              <polygon points="98,54 140,72 140,98 98,80" fill="#A5B4FC" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+              <polygon points="182,54 140,72 140,98 182,80" fill="#818CF8" stroke="#1E293B" stroke-width="2.2" stroke-linejoin="round"/>
+              <!-- Bouncing Ball ON/ABOVE -->
+              <circle cx="140" cy="24" r="10" fill="#FBBF24" stroke="#1E293B" stroke-width="2.2"/>
+              <!-- Motion Arcs & Chips -->
+              <path d="M74 44C84 26 106 18 122 22" stroke="#6366F1" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+              <rect x="28" y="48" width="44" height="22" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+              <text x="50" y="63" text-anchor="middle" fill="#4F46E5" font-size="11" font-weight="800" font-family="Fredoka, sans-serif">ON</text>
+              <rect x="206" y="48" width="50" height="22" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+              <text x="231" y="63" text-anchor="middle" fill="#0EA5E9" font-size="11" font-weight="800" font-family="Fredoka, sans-serif">OVER</text>
+            </svg>`
+        }
+      };
+
+      const FALLBACK_ILLUST = {
+        bg: "from-slate-50 via-indigo-50 to-sky-50",
+        badgeBg: "bg-indigo-100 text-indigo-700 border-indigo-200",
+        svg: `
+          <svg viewBox="0 0 280 110" fill="none" class="w-full h-full">
+            <rect x="76" y="20" width="128" height="70" rx="16" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.3"/>
+            <circle cx="116" cy="55" r="14" fill="#A5B4FC" stroke="#1E293B" stroke-width="2"/>
+            <rect x="142" y="44" width="44" height="8" rx="4" fill="#CBD5E1"/>
+            <rect x="142" y="58" width="32" height="8" rx="4" fill="#94A3B8"/>
+          </svg>`
+      };
+
       function updateStats() {
-        const htmlCount = games.filter(g => g.format === "html").length;
-        const pdfCount = games.filter(g => g.format === "pdf").length;
-        const parts = [];
-        if (htmlCount) parts.push(`${htmlCount} Interactive Game${htmlCount === 1 ? "" : "s"}`);
-        if (pdfCount) parts.push(`${pdfCount} PDF Kit${pdfCount === 1 ? "" : "s"}`);
-        statsText.textContent = parts.join(" • ") || "0 Items";
+        const count = games.length;
+        statsText.textContent = `${count} Interactive Game${count === 1 ? "" : "s"} Ready`;
       }
 
       function renderCategoryPills() {
@@ -233,10 +484,10 @@
         catWrap.innerHTML = categories.map(cat => {
           const isActive = cat === activeCategory;
           return `
-            <button type="button" data-cat="${cat}" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${
+            <button type="button" data-cat="${cat}" class="px-4 py-1.5 rounded-full text-xs font-bold border-2 transition ${
               isActive
-                ? "bg-white text-slate-950 border-white shadow"
-                : "bg-slate-900/80 text-slate-300 border-slate-700 hover:border-slate-500 hover:text-white"
+                ? "bg-slate-900 text-white border-slate-900 shadow-sm"
+                : "bg-slate-50 text-slate-600 border-slate-200 hover:border-slate-400 hover:text-slate-900"
             }">
               ${cat}
             </button>
@@ -256,10 +507,9 @@
         const q = searchQuery.trim().toLowerCase();
         const filtered = games.filter(g => {
           const matchCat = activeCategory === "All" || g.category === activeCategory;
-          const matchFmt = activeFormat === "all" || g.format === activeFormat;
           const haystack = [g.title, g.subtitle, g.description, g.category, ...(g.tags || [])].join(" ").toLowerCase();
           const matchSearch = !q || haystack.includes(q);
-          return matchCat && matchFmt && matchSearch;
+          return matchCat && matchSearch;
         });
 
         if (filtered.length === 0) {
@@ -270,52 +520,35 @@
         emptyEl.classList.add("hidden");
 
         gridEl.innerHTML = filtered.map(g => {
-          const isPdf = g.format === "pdf";
-          const formatBadge = isPdf
-            ? `<span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[11px] font-bold uppercase tracking-wide"><i class="fa-regular fa-file-pdf mr-1"></i>PDF Kit</span>`
-            : `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold uppercase tracking-wide"><i class="fa-solid fa-play mr-1"></i>HTML Game</span>`;
-
-          const primaryCta = isPdf
-            ? `<a href="${g.path}" target="_blank" rel="noopener" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r ${g.accent || "from-amber-500 to-orange-500"} text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 hover:opacity-95 transition">
-                 <span>Open PDF Kit</span><i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-               </a>`
-            : `<a href="${g.path}" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r ${g.accent || "from-indigo-500 to-cyan-500"} text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-950/40 hover:opacity-95 transition">
-                 <span>Launch Game</span><i class="fa-solid fa-arrow-right text-xs"></i>
-               </a>
-               <a href="${g.path}" target="_blank" rel="noopener" title="Open in new tab" class="w-10 h-10 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition">
-                 <i class="fa-solid fa-up-right-from-square text-xs"></i>
-               </a>`;
+          const art = ILLUSTRATIONS[g.id] || FALLBACK_ILLUST;
 
           const tagsHtml = (g.tags || []).map(t =>
-            `<span class="px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-800 text-[11px] font-semibold text-slate-300">${t}</span>`
+            `<span class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-600">${t}</span>`
           ).join("");
 
           return `
-            <article class="game-card glass rounded-3xl overflow-hidden flex flex-col justify-between">
+            <article class="game-card rounded-3xl overflow-hidden flex flex-col justify-between">
               <div>
-                <div class="h-1.5 w-full bg-gradient-to-r ${g.accent || "from-indigo-500 to-cyan-400"}"></div>
-                <!-- Subtle decorative illustration strip -->
-                <div class="relative h-14 bg-slate-900/60 border-b border-slate-800/70 px-6 flex items-center justify-between overflow-hidden">
-                  <div class="flex items-center gap-2.5 z-10">
-                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br ${g.accent || "from-indigo-500 to-cyan-400"} flex items-center justify-center text-white text-base shadow-md shrink-0">
-                      <i class="fa-solid ${g.icon || "fa-gamepad"}"></i>
-                    </div>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">${g.category}</span>
+                <!-- Illustrated Card Header -->
+                <div class="relative h-36 bg-gradient-to-br ${art.bg} border-b-2 border-slate-100 overflow-hidden">
+                  <div class="absolute top-3 left-4 z-10 flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wide border ${art.badgeBg}">
+                      <i class="fa-solid ${g.icon || "fa-gamepad"} mr-1"></i>${g.category}
+                    </span>
                   </div>
-                  <div class="z-10">${formatBadge}</div>
-                  <svg class="absolute right-2 -bottom-2 opacity-15 pointer-events-none" width="90" height="56" viewBox="0 0 90 56" fill="none">
-                    <circle cx="70" cy="28" r="24" stroke="white" stroke-width="2" stroke-dasharray="4 4"/>
-                    <circle cx="28" cy="40" r="14" stroke="white" stroke-width="2"/>
-                  </svg>
+                  <div class="w-full h-full pt-5 px-4 flex items-center justify-center">
+                    ${art.svg}
+                  </div>
                 </div>
 
-                <div class="p-6 space-y-3.5">
+                <!-- Card Body -->
+                <div class="p-6 space-y-3">
                   <div>
-                    <h3 class="text-xl font-bold text-white leading-snug">${g.title}</h3>
-                    <p class="text-xs font-medium text-slate-400 mt-0.5">${g.subtitle || ""}</p>
+                    <h3 class="text-xl font-bold text-slate-900 leading-snug">${g.title}</h3>
+                    <p class="text-xs font-semibold text-indigo-600 mt-0.5">${g.subtitle || ""}</p>
                   </div>
 
-                  <p class="text-sm text-slate-300 leading-relaxed">
+                  <p class="text-sm text-slate-600 leading-relaxed">
                     ${g.description || ""}
                   </p>
 
@@ -325,19 +558,32 @@
                 </div>
               </div>
 
-              <div class="px-6 pb-6 pt-3 border-t border-slate-800/70 space-y-3">
-                <div class="flex items-center justify-between text-xs text-slate-400">
-                  <span><i class="fa-solid fa-users text-indigo-400 mr-1.5"></i>${g.players || "Classroom"}</span>
-                  <code class="text-[11px] text-slate-500 truncate max-w-[170px]" title="${g.path}">${g.path.replace("./", "")}</code>
+              <!-- Card Footer -->
+              <div class="px-6 pb-6 pt-3.5 border-t border-slate-100 space-y-3 bg-slate-50/60">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+                  <span><i class="fa-solid fa-users text-indigo-500 mr-1.5"></i>${g.players || "Classroom"}</span>
+                  <span class="text-emerald-600 font-bold"><i class="fa-solid fa-circle-play mr-1"></i>Ready to Play</span>
                 </div>
                 <div class="flex items-center gap-2">
-                  ${primaryCta}
+                  <a href="${g.path}" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r ${g.accent || "from-indigo-500 to-cyan-500"} text-white font-bold text-sm flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition">
+                    <span>Launch Game</span><i class="fa-solid fa-arrow-right text-xs"></i>
+                  </a>
+                  <a href="${g.path}" target="_blank" rel="noopener" title="Open in new tab" class="w-10 h-10 rounded-xl bg-white hover:bg-slate-100 border-2 border-slate-200 text-slate-600 hover:text-slate-900 flex items-center justify-center transition">
+                    <i class="fa-solid fa-up-right-from-square text-xs"></i>
+                  </a>
                 </div>
               </div>
             </article>
           `;
         }).join("");
       }
+
+      // Surprise Random Game Picker
+      document.getElementById("btn-random-game").addEventListener("click", () => {
+        if (!games.length) return;
+        const pick = games[Math.floor(Math.random() * games.length)];
+        window.location.href = pick.path;
+      });
 
       // Search input
       searchInput.addEventListener("input", e => {
