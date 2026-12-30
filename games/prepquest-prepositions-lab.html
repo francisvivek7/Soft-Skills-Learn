@@ -90,23 +90,27 @@
             <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 leading-none">PrepQuest: Prepositions Lab</h1>
             <span class="hidden md:inline-block font-hand text-lg text-violet-700 -rotate-2 bg-violet-100 px-2 py-0.5 rounded-lg border border-violet-200">Visual Lab!</span>
           </div>
-          <p class="text-xs font-medium text-slate-500 mt-0.5">56 Prepositions &bull; 336 Visual MCQs</p>
+          <p class="text-xs font-medium text-slate-500 mt-0.5">56 Prepositions &bull; 3D Place It! &bull; 336 MCQs &amp; Fill Blanks</p>
         </div>
       </div>
 
       <!-- Mode Switcher Tabs -->
-      <nav class="flex items-center bg-slate-100 p-1 rounded-xl border-2 border-slate-200 gap-1" aria-label="App Modes">
+      <nav class="flex items-center bg-slate-100 p-1 rounded-xl border-2 border-slate-200 gap-1 overflow-x-auto max-w-full" aria-label="App Modes">
         <button id="tab-learn" type="button" data-tab="learn"
-          class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-indigo-700 shadow-sm">
+          class="nav-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-white text-indigo-700 shadow-sm">
           1. Lesson Lab
         </button>
         <button id="tab-spot" type="button" data-tab="spot"
-          class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
-          2. Place It!
+          class="nav-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-slate-600 hover:text-slate-900">
+          2. Place It! (3D)
         </button>
         <button id="tab-quiz" type="button" data-tab="quiz"
-          class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+          class="nav-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-slate-600 hover:text-slate-900">
           3. MCQ Quiz
+        </button>
+        <button id="tab-fill" type="button" data-tab="fill"
+          class="nav-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-slate-600 hover:text-slate-900">
+          4. Fill Blanks
         </button>
       </nav>
 
@@ -306,29 +310,51 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: PLACE THE OBJECT MINI-GAME ==================== -->
+    <!-- ==================== TAB 2: PLACE THE OBJECT 3D CHALLENGE ==================== -->
     <section id="view-spot" class="hidden space-y-5">
       <div class="max-w-4xl mx-auto paper-card rounded-3xl overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Place the Object Challenge</h2>
-            <p class="text-xs text-slate-500">Read the sentence and tap the matching hotspot on the scene.</p>
+            <div class="flex items-center gap-2">
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">3D Place, Move &amp; Time Challenge</h2>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-700">3D Stage</span>
+            </div>
+            <p class="text-xs text-slate-500">Read the sentence and tap the matching 3D position, movement path, or time zone.</p>
           </div>
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2.5 flex-wrap">
             <div class="text-xs font-bold text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-lg">
-              Round <span id="spot-round">1</span>/10
+              Round <span id="spot-round">1</span>/<span id="spot-total">10</span>
             </div>
             <div class="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-lg">
               🔥 Streak: <span id="spot-streak">0</span>
             </div>
-            <button id="btn-spot-restart" type="button" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 px-2 py-1">
+            <button id="btn-spot-restart" type="button" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 px-2.5 py-1.5 rounded-lg bg-white border border-slate-200">
               Restart
             </button>
           </div>
         </div>
 
+        <!-- Category Switcher for Place It! -->
+        <div class="px-5 py-2.5 border-b border-slate-100 bg-white flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Challenge Mode:</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-spotcat="all" class="spot-cat-btn px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-xs transition">
+              All Mixed (15)
+            </button>
+            <button type="button" data-spotcat="place" class="spot-cat-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+              Place 3D (10)
+            </button>
+            <button type="button" data-spotcat="movement" class="spot-cat-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+              Movement 3D (12)
+            </button>
+            <button type="button" data-spotcat="time" class="spot-cat-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
+              Time 3D (10)
+            </button>
+          </div>
+        </div>
+
         <div class="p-5 text-center border-b border-slate-100 bg-indigo-50/40">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-500 mb-1">Mission</div>
+          <div id="spot-mode-badge" class="text-[11px] font-bold uppercase tracking-wider text-indigo-500 mb-1">Mission</div>
           <p id="spot-prompt" class="text-lg sm:text-xl font-bold text-slate-900"></p>
         </div>
 
@@ -532,6 +558,201 @@
         </div>
       </div>
     </section>
+
+    <!-- ==================== TAB 4: FILL IN THE BLANKS (3D VISUALS) ==================== -->
+    <section id="view-fill" class="hidden space-y-5">
+      <!-- Fill Blanks Setup Screen -->
+      <div id="fill-setup" class="max-w-2xl mx-auto paper-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="text-center space-y-2">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-extrabold">
+            ✏️ 336 3D-Picture Fill in the Blanks
+          </div>
+          <h2 class="text-2xl font-extrabold text-slate-900">Fill in the Blanks (3D Pictures)</h2>
+          <p class="text-sm text-slate-600 max-w-md mx-auto">
+            Look closely at where the 3D object is placed, how it moves, or what the 3D clock/timeline shows — then type the exact preposition!
+          </p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Topic Focus</label>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <button type="button" data-ftopic="all" class="ftopic-btn py-2 px-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 text-xs font-bold transition-all">
+                All (336)
+              </button>
+              <button type="button" data-ftopic="place" class="ftopic-btn py-2 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 text-xs font-bold transition-all">
+                Place (120)
+              </button>
+              <button type="button" data-ftopic="movement" class="ftopic-btn py-2 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 text-xs font-bold transition-all">
+                Move (96)
+              </button>
+              <button type="button" data-ftopic="time" class="ftopic-btn py-2 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 text-xs font-bold transition-all">
+                Time (60)
+              </button>
+              <button type="button" data-ftopic="logic" class="ftopic-btn py-2 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 text-xs font-bold transition-all">
+                Logic (60)
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Session Length</label>
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+              <button type="button" data-fcount="10" class="fcount-btn py-2 px-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 text-xs font-bold transition-all">
+                10 Qs
+              </button>
+              <button type="button" data-fcount="25" class="fcount-btn py-2 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 text-xs font-bold transition-all">
+                25 Qs
+              </button>
+              <button type="button" data-fcount="50" class="fcount-btn py-2 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 text-xs font-bold transition-all">
+                50 Qs
+              </button>
+              <button type="button" data-fcount="100" class="fcount-btn py-2 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 text-xs font-bold transition-all">
+                100 Qs
+              </button>
+              <button type="button" data-fcount="336" class="fcount-btn py-2 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 text-xs font-bold transition-all">
+                All (336)
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Assist Mode</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-fmode="type" class="fmode-btn py-2.5 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 text-xs sm:text-sm font-bold transition-all">
+                Type Answer (+25 XP)
+              </button>
+              <button type="button" data-fmode="bank" class="fmode-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 text-xs sm:text-sm font-bold transition-all">
+                Type + Word Bank Hints
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-start-fill" type="button"
+          class="w-full py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-base shadow-sm transition-colors">
+          Start Fill in the Blanks
+        </button>
+      </div>
+
+      <!-- Active Fill Blanks Screen -->
+      <div id="fill-active" class="hidden max-w-4xl mx-auto space-y-4">
+        <div class="paper-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 flex-1 min-w-[180px]">
+            <span id="fill-counter" class="text-xs font-extrabold text-slate-700 whitespace-nowrap">Q 1 / 10</span>
+            <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div id="fill-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 sm:gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold">
+              🔥 <span id="fill-streak">0</span>
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+              Score: <span id="fill-score">0</span>
+            </span>
+            <button id="btn-quit-fill" type="button" class="text-xs font-semibold text-slate-400 hover:text-slate-700 px-1.5 py-1">
+              Exit
+            </button>
+          </div>
+        </div>
+
+        <div class="paper-card rounded-3xl overflow-hidden">
+          <div class="grid grid-cols-1 md:grid-cols-12">
+            <!-- Left: 3D Picture -->
+            <div class="md:col-span-6 p-4 sm:p-5 bg-gradient-to-b from-sky-50/70 to-slate-50 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-center">
+              <div class="flex items-center justify-between mb-2">
+                <span id="fill-q-cat" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white border border-slate-200 text-slate-600 uppercase">
+                  3D Scene
+                </span>
+                <span class="text-[11px] font-medium text-slate-400">Inspect the 3D placement</span>
+              </div>
+              <div id="fill-svg-container" class="w-full aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 bg-white shadow-inner"></div>
+            </div>
+
+            <!-- Right: Sentence & Fill-in Input -->
+            <div class="md:col-span-6 p-5 sm:p-6 flex flex-col justify-between space-y-5">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-indigo-500">Fill in the Preposition</span>
+                  <button id="btn-fill-hint" type="button" class="text-xs font-bold text-amber-700 hover:text-amber-900 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg transition">
+                    💡 Hint
+                  </button>
+                </div>
+                <p id="fill-sentence" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></p>
+                <p id="fill-hint-box" class="hidden text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2"></p>
+
+                <form id="fill-form" class="flex flex-col sm:flex-row gap-2 pt-1">
+                  <input id="fill-input" type="text" autocomplete="off" spellcheck="false" placeholder="Type preposition (e.g. behind)..."
+                    class="flex-1 px-4 py-3 rounded-xl border-2 border-slate-200 focus:border-indigo-500 focus:outline-none text-sm sm:text-base font-bold text-slate-900 bg-white" />
+                  <button id="btn-fill-check" type="submit"
+                    class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition-colors shrink-0">
+                    Check
+                  </button>
+                </form>
+
+                <!-- Optional Word Bank Chips -->
+                <div id="fill-word-bank" class="hidden flex flex-wrap gap-1.5 pt-1"></div>
+              </div>
+
+              <div id="fill-feedback" class="hidden rounded-xl p-3.5 text-xs sm:text-sm space-y-2.5 anim-pop">
+                <div class="flex items-start gap-2">
+                  <span id="fill-fb-icon" class="text-base leading-none mt-0.5"></span>
+                  <div>
+                    <div id="fill-fb-title" class="font-bold"></div>
+                    <p id="fill-fb-desc" class="text-xs opacity-90 mt-0.5 leading-relaxed"></p>
+                  </div>
+                </div>
+                <button id="btn-fill-next" type="button"
+                  class="w-full py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-colors">
+                  Next Question →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fill Blanks Results Screen -->
+      <div id="fill-results" class="hidden max-w-2xl mx-auto paper-card rounded-3xl p-6 sm:p-8 space-y-6 anim-pop">
+        <div class="text-center space-y-2">
+          <div id="fill-res-stars" class="text-3xl tracking-widest">⭐⭐⭐</div>
+          <h2 id="fill-res-title" class="text-2xl font-extrabold text-slate-900">Outstanding Work!</h2>
+          <p id="fill-res-subtitle" class="text-sm text-slate-600"></p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center">
+            <div class="text-xs font-semibold text-slate-500">Accuracy</div>
+            <div id="fill-res-accuracy" class="text-2xl font-extrabold text-indigo-600 mt-0.5">0%</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center">
+            <div class="text-xs font-semibold text-slate-500">Best Streak</div>
+            <div id="fill-res-streak" class="text-2xl font-extrabold text-amber-600 mt-0.5">0</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-center">
+            <div class="text-xs font-semibold text-slate-500">XP Earned</div>
+            <div id="fill-res-xp" class="text-2xl font-extrabold text-emerald-600 mt-0.5">+0</div>
+          </div>
+        </div>
+
+        <div id="fill-res-review-section" class="hidden space-y-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Review Missed Questions</h3>
+          <div id="fill-res-review-list" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button id="btn-fill-retry" type="button"
+            class="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition-colors">
+            Practice Again
+          </button>
+          <button id="btn-fill-to-learn" type="button"
+            class="flex-1 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-sm transition-colors">
+            Back to Lesson Lab
+          </button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -595,6 +816,7 @@
       learnSearch: '',
       actor: 'ball',
       exampleIdx: 0,
+      spotCat: 'all',
       spotQueue: [],
       spotIndex: 0,
       spotStreak: 0,
@@ -612,7 +834,19 @@
       quizAnswered: false,
       quizMistakes: [],
       quizTimerId: null,
-      quizTimeLeft: 15
+      quizTimeLeft: 15,
+      fTopic: 'all',
+      fCount: 10,
+      fMode: 'type',
+      fillQuestions: [],
+      fillIdx: 0,
+      fillScore: 0,
+      fillStreak: 0,
+      fillBestStreak: 0,
+      fillSessionXp: 0,
+      fillAnswered: false,
+      fillHintUsed: false,
+      fillMistakes: []
     };
 
     try {
@@ -670,101 +904,240 @@
       }, 2000);
     }
 
-    // ==================== MODULAR SVG SUBJECT LIBRARY (24 PROPS) ====================
-    function drawSubject(type, cx, cy, s) {
+    // ==================== 3D PERSPECTIVE & ISOMETRIC SVG ENGINE ====================
+    // World coords: x = left/right (0 = center), y = depth (+y = behind/farther, -y = closer/in front), z = height up (0 = floor)
+    function proj3D(x, y, z) {
+      const k = 520 / (520 + y);
+      return {
+        x: +(240 + (x + y * 0.24) * k).toFixed(1),
+        y: +(218 - (z + y * 0.56) * k).toFixed(1),
+        k: +k.toFixed(3)
+      };
+    }
+
+    function pts3D(corners) {
+      return corners.map(c => {
+        const p = proj3D(c[0], c[1], c[2]);
+        return `${p.x},${p.y}`;
+      }).join(' ');
+    }
+
+    function drawFloor3D(tint) {
+      const fl = proj3D(-270, -110, 0);
+      const fr = proj3D(270, -110, 0);
+      const br = proj3D(270, 145, 0);
+      const bl = proj3D(-270, 145, 0);
+      let grid = '';
+      for (let gx = -220; gx <= 220; gx += 55) {
+        const p1 = proj3D(gx, -110, 0);
+        const p2 = proj3D(gx, 145, 0);
+        grid += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#cbd5e1" stroke-width="1" opacity="0.6"/>`;
+      }
+      for (let gy = -90; gy <= 135; gy += 45) {
+        const p1 = proj3D(-270, gy, 0);
+        const p2 = proj3D(270, gy, 0);
+        grid += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#cbd5e1" stroke-width="1" opacity="0.6"/>`;
+      }
+      return `
+        <rect width="480" height="300" fill="${tint || '#f8fafc'}"/>
+        <rect x="0" y="0" width="480" height="${Math.round(bl.y)}" fill="#eff6ff" opacity="0.55"/>
+        <polygon points="${fl.x},${fl.y} ${fr.x},${fr.y} ${br.x},${br.y} ${bl.x},${bl.y}" fill="url(#floorGrad)"/>
+        ${grid}
+        <line x1="0" y1="${bl.y}" x2="480" y2="${br.y}" stroke="#cbd5e1" stroke-width="1.5"/>
+      `;
+    }
+
+    function drawShadow3D(wx, wy, rx, ry, opacity) {
+      const p = proj3D(wx, wy, 0);
+      return `<ellipse cx="${p.x}" cy="${p.y}" rx="${+(rx * p.k).toFixed(1)}" ry="${+(ry * p.k).toFixed(1)}" fill="#0f172a" opacity="${opacity || 0.16}"/>`;
+    }
+
+    function drawBox3D(x1, x2, y1, y2, z1, z2, c, strokeW) {
+      const sw = strokeW || 1.7;
+      const stroke = c.stroke || '#78350f';
+      const op = c.opacity !== undefined ? ` fill-opacity="${c.opacity}"` : '';
+      const pFR = proj3D(x2, y1, z1);
+      const pBR = proj3D(x2, y2, z1);
+      const pFL = proj3D(x1, y1, z1);
+      const pBL = proj3D(x1, y2, z1);
+
+      let out = '';
+      // Visible side face (right or left depending on perspective)
+      if (pBR.x > pFR.x) {
+        out += `<polygon points="${pts3D([[x2,y1,z1],[x2,y2,z1],[x2,y2,z2],[x2,y1,z2]])}" fill="${c.side}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"${op}/>`;
+      }
+      if (pBL.x < pFL.x) {
+        out += `<polygon points="${pts3D([[x1,y1,z1],[x1,y2,z1],[x1,y2,z2],[x1,y1,z2]])}" fill="${c.side}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"${op}/>`;
+      }
+      // Top face
+      out += `<polygon points="${pts3D([[x1,y1,z2],[x2,y1,z2],[x2,y2,z2],[x1,y2,z2]])}" fill="${c.top}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"${op}/>`;
+      // Front face
+      out += `<polygon points="${pts3D([[x1,y1,z1],[x2,y1,z1],[x2,y1,z2],[x1,y1,z2]])}" fill="${c.front}" stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"${op}/>`;
+      return out;
+    }
+
+    function drawOpenCrate3D(cx, cy, w, d, h, innerHtml, isGlass) {
+      const x1 = cx - w / 2, x2 = cx + w / 2;
+      const y1 = cy - d / 2, y2 = cy + d / 2;
+      const stroke = isGlass ? '#0284c7' : '#78350f';
+      const backC = isGlass ? '#bae6fd' : '#92400e';
+      const innerSideC = isGlass ? '#7dd3fc' : '#78350f';
+      const frontC = isGlass ? '#e0f2fe' : '#f59e0b';
+      const sideC = isGlass ? '#38bdf8' : '#d97706';
+
+      let out = drawShadow3D(cx, cy, w * 0.65, d * 0.52, 0.16);
+      // Interior back wall + floor + left inner wall
+      out += `<polygon points="${pts3D([[x1,y2,0],[x2,y2,0],[x2,y2,h],[x1,y2,h]])}" fill="${backC}" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/>`;
+      out += `<polygon points="${pts3D([[x1,y1,0],[x2,y1,0],[x2,y2,0],[x1,y2,0]])}" fill="${innerSideC}" opacity="0.65" stroke="${stroke}" stroke-width="1.5"/>`;
+      out += `<polygon points="${pts3D([[x1,y1,0],[x1,y2,0],[x1,y2,h],[x1,y1,h]])}" fill="${innerSideC}" opacity="0.72" stroke="${stroke}" stroke-width="1.6" stroke-linejoin="round"/>`;
+      // Interior object(s)
+      if (innerHtml) out += innerHtml;
+      // Front cutaway translucent wall & right side wall so object inside stays clearly visible in 3D
+      const pFR = proj3D(x2, y1, 0), pBR = proj3D(x2, y2, 0);
+      if (pBR.x > pFR.x) {
+        out += `<polygon points="${pts3D([[x2,y1,0],[x2,y2,0],[x2,y2,h],[x2,y1,h]])}" fill="${sideC}" fill-opacity="${isGlass ? '0.45' : '0.72'}" stroke="${stroke}" stroke-width="1.8" stroke-linejoin="round"/>`;
+      }
+      out += `<polygon points="${pts3D([[x1,y1,0],[x2,y1,0],[x2,y1,h],[x1,y1,h]])}" fill="${frontC}" fill-opacity="${isGlass ? '0.35' : '0.68'}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>`;
+      // Crisp top rim lines
+      out += `<polyline points="${pts3D([[x1,y1,h],[x1,y2,h],[x2,y2,h],[x2,y1,h],[x1,y1,h]])}" fill="none" stroke="${stroke}" stroke-width="2.4" stroke-linejoin="round"/>`;
+      return out;
+    }
+
+    function drawTable3D(cx, cy, w, d, h, underHtml, topHtml) {
+      const x1 = cx - w / 2, x2 = cx + w / 2;
+      const y1 = cy - d / 2, y2 = cy + d / 2;
+      const leg = 8;
+      const legCol = { top: '#b45309', front: '#92400e', side: '#78350f', stroke: '#451a03' };
+      const topCol = { top: '#fcd34d', front: '#f59e0b', side: '#d97706', stroke: '#78350f' };
+
+      let out = drawShadow3D(cx, cy, w * 0.56, d * 0.52, 0.16);
+      // Back legs first
+      out += drawBox3D(x1 + 4, x1 + 4 + leg, y2 - leg - 2, y2 - 2, 0, h - 10, legCol, 1.4);
+      out += drawBox3D(x2 - 4 - leg, x2 - 4, y2 - leg - 2, y2 - 2, 0, h - 10, legCol, 1.4);
+      if (underHtml) out += underHtml;
+      // Front legs + beveled 3D tabletop
+      out += drawBox3D(x1 + 4, x1 + 4 + leg, y1 + 2, y1 + 2 + leg, 0, h - 10, legCol, 1.4);
+      out += drawBox3D(x2 - 4 - leg, x2 - 4, y1 + 2, y1 + 2 + leg, 0, h - 10, legCol, 1.4);
+      out += drawBox3D(x1, x2, y1, y2, h - 10, h, topCol, 1.8);
+      if (topHtml) out += topHtml;
+      return out;
+    }
+
+    // ==================== MODULAR 3D SVG SUBJECT LIBRARY (24 PROPS) ====================
+    function drawSubject(type, cx, cy, s, ghostOutline) {
       const sc = s || 1;
       let inner = '';
       switch (type) {
         case 'cat':
-          inner = `<ellipse cx="0" cy="18" rx="15" ry="4" fill="#0f172a" opacity="0.12"/>
-            <path d="M12 10 Q23 4 19 -6" fill="none" stroke="#f97316" stroke-width="4.5" stroke-linecap="round"/>
-            <ellipse cx="0" cy="6" rx="14" ry="12" fill="#fb923c" stroke="#c2410c" stroke-width="1.8"/>
-            <circle cx="0" cy="-9" r="10.5" fill="#fb923c" stroke="#c2410c" stroke-width="1.8"/>
-            <polygon points="-9,-15 -6,-23 -1,-17" fill="#fb923c" stroke="#c2410c" stroke-width="1.5"/>
-            <polygon points="9,-15 6,-23 1,-17" fill="#fb923c" stroke="#c2410c" stroke-width="1.5"/>
-            <circle cx="-3.5" cy="-10" r="1.7" fill="#1e293b"/><circle cx="3.5" cy="-10" r="1.7" fill="#1e293b"/>
-            <polygon points="-2,-6 2,-6 0,-4" fill="#be123c"/>`;
+          inner = `<ellipse cx="2" cy="17" rx="16" ry="4.5" fill="#0f172a" opacity="0.14"/>
+            <path d="M12 10 Q24 2 20 -8" fill="none" stroke="#ea580c" stroke-width="5" stroke-linecap="round"/>
+            <ellipse cx="2" cy="6" rx="15" ry="12" fill="url(#catBody3D)" stroke="#9a3412" stroke-width="1.8"/>
+            <circle cx="-1" cy="-9" r="11" fill="url(#catBody3D)" stroke="#9a3412" stroke-width="1.8"/>
+            <polygon points="-10,-15 -7,-24 -2,-17" fill="#fb923c" stroke="#9a3412" stroke-width="1.5"/>
+            <polygon points="8,-15 5,-24 0,-17" fill="#ea580c" stroke="#9a3412" stroke-width="1.5"/>
+            <circle cx="-4.5" cy="-10" r="1.8" fill="#1e293b"/><circle cx="2.5" cy="-10" r="1.8" fill="#1e293b"/>
+            <polygon points="-3,-6 1,-6 -1,-4" fill="#be123c"/>`;
           break;
         case 'puppy':
-          inner = `<ellipse cx="0" cy="18" rx="16" ry="4" fill="#0f172a" opacity="0.12"/>
-            <ellipse cx="0" cy="7" rx="15" ry="11" fill="#d97706" stroke="#78350f" stroke-width="1.8"/>
-            <circle cx="0" cy="-8" r="11" fill="#f59e0b" stroke="#78350f" stroke-width="1.8"/>
+          inner = `<ellipse cx="2" cy="17" rx="17" ry="4.5" fill="#0f172a" opacity="0.14"/>
+            <ellipse cx="2" cy="7" rx="15" ry="11" fill="#b45309" stroke="#78350f" stroke-width="1.8"/>
+            <ellipse cx="0" cy="6" rx="13" ry="10" fill="#d97706"/>
+            <circle cx="0" cy="-8" r="11.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.8"/>
             <ellipse cx="-11" cy="-6" rx="4.5" ry="9" fill="#92400e" transform="rotate(14 -11 -6)"/>
-            <ellipse cx="11" cy="-6" rx="4.5" ry="9" fill="#92400e" transform="rotate(-14 11 -6)"/>
+            <ellipse cx="11" cy="-6" rx="4.5" ry="9" fill="#78350f" transform="rotate(-14 11 -6)"/>
             <circle cx="-3.8" cy="-9" r="1.8" fill="#0f172a"/><circle cx="3.8" cy="-9" r="1.8" fill="#0f172a"/>
             <ellipse cx="0" cy="-4.5" rx="3" ry="2" fill="#0f172a"/>`;
           break;
         case 'drone':
-          inner = `<line x1="-20" y1="-6" x2="20" y2="-6" stroke="#334155" stroke-width="3.2" stroke-linecap="round"/>
-            <ellipse cx="-20" cy="-10" rx="9" ry="2.4" fill="#38bdf8" opacity="0.88"/>
-            <ellipse cx="20" cy="-10" rx="9" ry="2.4" fill="#38bdf8" opacity="0.88"/>
-            <rect x="-13" y="-7" width="26" height="14" rx="7" fill="#6366f1" stroke="#312e81" stroke-width="1.8"/>
-            <circle cx="0" cy="0" r="4" fill="#fef08a"/><circle cx="0" cy="0" r="1.6" fill="#0f172a"/>`;
+          inner = `<line x1="-22" y1="-5" x2="22" y2="-5" stroke="#334155" stroke-width="3.4" stroke-linecap="round"/>
+            <line x1="-14" y1="-9" x2="14" y2="-1" stroke="#475569" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="-20" cy="-10" rx="10" ry="2.8" fill="#38bdf8" opacity="0.88"/>
+            <ellipse cx="20" cy="-10" rx="10" ry="2.8" fill="#38bdf8" opacity="0.88"/>
+            <ellipse cx="0" cy="2" rx="14" ry="8" fill="#4338ca"/>
+            <rect x="-14" y="-8" width="28" height="14" rx="7" fill="#6366f1" stroke="#312e81" stroke-width="1.8"/>
+            <circle cx="0" cy="-1" r="4.2" fill="#fef08a"/><circle cx="0" cy="-1" r="1.7" fill="#0f172a"/>`;
           break;
         case 'mug':
-          inner = `<path d="M12 -6 C22 -6 22 8 12 8" fill="none" stroke="#e11d48" stroke-width="4"/>
-            <rect x="-13" y="-13" width="26" height="27" rx="4" fill="#f43f5e" stroke="#9f1239" stroke-width="1.8"/>
+          inner = `<ellipse cx="0" cy="14" rx="15" ry="4.5" fill="#0f172a" opacity="0.14"/>
+            <path d="M12 -5 C23 -5 23 9 12 9" fill="none" stroke="#be123c" stroke-width="4.5"/>
+            <path d="M-13 -11 L-13 11 A13 5 0 0 0 13 11 L13 -11 Z" fill="url(#mugGrad3D)" stroke="#9f1239" stroke-width="1.8"/>
+            <ellipse cx="0" cy="-11" rx="13" ry="4.6" fill="#fda4af" stroke="#9f1239" stroke-width="1.6"/>
+            <ellipse cx="0" cy="-10.5" rx="9.5" ry="2.8" fill="#451a03"/>
             <path d="M-5 -18 Q-2 -24 -5 -28 M4 -18 Q7 -24 4 -28" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/>`;
           break;
         case 'book':
-          inner = `<rect x="-17" y="-11" width="34" height="22" rx="3" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.8"/>
-            <rect x="-14" y="-8" width="28" height="4" fill="#93c5fd" opacity="0.7"/>
-            <line x1="-17" y1="6" x2="17" y2="6" stroke="#ffffff" stroke-width="3"/>`;
+          inner = `<polygon points="-16,-8 -9,-15 21,-15 14,-8" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.6" stroke-linejoin="round"/>
+            <polygon points="14,-8 21,-15 21,5 14,12" fill="#f8fafc" stroke="#1e3a8a" stroke-width="1.6" stroke-linejoin="round"/>
+            <rect x="-16" y="-8" width="30" height="20" rx="2" fill="#2563eb" stroke="#1e3a8a" stroke-width="1.8"/>
+            <line x1="-13" y1="6" x2="11" y2="6" stroke="#ffffff" stroke-width="2.5"/>`;
           break;
         case 'apple':
-          inner = `<circle cx="0" cy="2" r="14" fill="#ef4444" stroke="#991b1b" stroke-width="1.8"/>
+          inner = `<ellipse cx="0" cy="16" rx="13" ry="4" fill="#0f172a" opacity="0.14"/>
+            <circle cx="0" cy="2" r="14.5" fill="url(#appleGrad3D)" stroke="#991b1b" stroke-width="1.8"/>
             <path d="M0 -12 Q2 -20 6 -21" fill="none" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
             <ellipse cx="7" cy="-15" rx="6" ry="3.2" fill="#22c55e" transform="rotate(-24 7 -15)"/>
-            <ellipse cx="-4" cy="-3" rx="3.5" ry="2" fill="#fff" opacity="0.45" transform="rotate(-30 -4 -3)"/>`;
+            <ellipse cx="-4.5" cy="-3.5" rx="3.8" ry="2.2" fill="#fff" opacity="0.55" transform="rotate(-30 -4.5 -3.5)"/>`;
           break;
         case 'laptop':
-          inner = `<rect x="-18" y="-14" width="36" height="22" rx="3" fill="#334155" stroke="#0f172a" stroke-width="1.8"/>
-            <rect x="-15" y="-11" width="30" height="16" fill="#38bdf8"/>
-            <polygon points="-22,12 22,12 18,8 -18,8" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>`;
+          inner = `<polygon points="-17,-14 -12,-17 20,-17 17,-14" fill="#475569"/>
+            <rect x="-17" y="-14" width="34" height="21" rx="2.5" fill="#1e293b" stroke="#0f172a" stroke-width="1.8"/>
+            <rect x="-14" y="-11" width="28" height="15" fill="#38bdf8"/>
+            <polygon points="-22,12 22,12 17,7 -17,7" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+            <polygon points="-22,12 22,12 22,15 -22,15" fill="#64748b"/>`;
           break;
         case 'trophy':
-          inner = `<path d="M-12 -14 H12 L9 2 Q0 9 -9 2 Z" fill="#facc15" stroke="#a16207" stroke-width="1.8"/>
+          inner = `<ellipse cx="0" cy="18" rx="12" ry="3.5" fill="#0f172a" opacity="0.14"/>
+            <path d="M-12 -14 H12 L9 2 Q0 9 -9 2 Z" fill="url(#goldGrad3D)" stroke="#a16207" stroke-width="1.8"/>
             <path d="M-12 -10 C-20 -10 -20 0 -10 0 M12 -10 C20 -10 20 0 10 0" fill="none" stroke="#eab308" stroke-width="2.5"/>
-            <rect x="-3" y="5" width="6" height="8" fill="#eab308"/>
-            <rect x="-11" y="13" width="22" height="5" rx="2" fill="#92400e"/>`;
+            <rect x="-3" y="5" width="6" height="8" fill="#ca8a04"/>
+            <polygon points="-11,13 11,13 14,17 -14,17" fill="#92400e" stroke="#451a03" stroke-width="1.4"/>`;
           break;
         case 'bird':
-          inner = `<ellipse cx="0" cy="0" rx="15" ry="10" fill="#38bdf8" stroke="#0369a1" stroke-width="1.8"/>
+          inner = `<ellipse cx="0" cy="1" rx="15" ry="10.5" fill="#0284c7" stroke="#0369a1" stroke-width="1.8"/>
+            <ellipse cx="-1" cy="0" rx="13" ry="9" fill="#38bdf8"/>
             <path d="M-4 -4 Q4 -18 13 -7" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.4"/>
             <polygon points="14,-2 22,1 14,4" fill="#f59e0b"/><circle cx="7" cy="-3" r="1.8" fill="#0f172a"/>`;
           break;
         case 'gift':
-          inner = `<rect x="-15" y="-12" width="30" height="26" rx="3" fill="#ec4899" stroke="#9d174d" stroke-width="1.8"/>
-            <rect x="-3.5" y="-12" width="7" height="26" fill="#fde047"/>
-            <rect x="-15" y="-2" width="30" height="6" fill="#fde047"/>
-            <circle cx="-5" cy="-15" r="4" fill="none" stroke="#eab308" stroke-width="2.5"/>
-            <circle cx="5" cy="-15" r="4" fill="none" stroke="#eab308" stroke-width="2.5"/>`;
+          inner = `<polygon points="-14,-11 -7,-18 21,-18 14,-11" fill="#f472b6" stroke="#9d174d" stroke-width="1.6" stroke-linejoin="round"/>
+            <polygon points="14,-11 21,-18 21,9 14,16" fill="#be185d" stroke="#9d174d" stroke-width="1.6" stroke-linejoin="round"/>
+            <rect x="-14" y="-11" width="28" height="27" rx="2" fill="#ec4899" stroke="#9d174d" stroke-width="1.8"/>
+            <rect x="-3.5" y="-11" width="7" height="27" fill="#fde047"/>
+            <rect x="-14" y="-1" width="28" height="6" fill="#fde047"/>
+            <polygon points="-3.5,-11 3.5,-11 10.5,-18 3.5,-18" fill="#fef08a"/>
+            <circle cx="0" cy="-16" r="4" fill="none" stroke="#eab308" stroke-width="2.5"/>`;
           break;
         case 'frog':
-          inner = `<ellipse cx="0" cy="4" rx="15" ry="11" fill="#22c55e" stroke="#15803d" stroke-width="1.8"/>
+          inner = `<ellipse cx="0" cy="15" rx="15" ry="4" fill="#0f172a" opacity="0.14"/>
+            <ellipse cx="0" cy="4" rx="15.5" ry="11.5" fill="#16a34a" stroke="#14532d" stroke-width="1.8"/>
+            <ellipse cx="-1" cy="3" rx="13" ry="9" fill="#22c55e"/>
             <circle cx="-7" cy="-8" r="5" fill="#4ade80" stroke="#15803d" stroke-width="1.6"/>
             <circle cx="7" cy="-8" r="5" fill="#4ade80" stroke="#15803d" stroke-width="1.6"/>
             <circle cx="-7" cy="-8" r="2" fill="#0f172a"/><circle cx="7" cy="-8" r="2" fill="#0f172a"/>
             <path d="M-6 5 Q0 10 6 5" fill="none" stroke="#14532d" stroke-width="1.8" stroke-linecap="round"/>`;
           break;
         case 'backpack':
-          inner = `<rect x="-14" y="-13" width="28" height="30" rx="8" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.8"/>
-            <rect x="-9" y="1" width="18" height="11" rx="3" fill="#a78bfa" stroke="#4c1d95" stroke-width="1.4"/>
+          inner = `<polygon points="10,-12 17,-16 17,12 10,17" fill="#5b21b6" stroke="#4c1d95" stroke-width="1.5"/>
+            <rect x="-14" y="-13" width="26" height="30" rx="7" fill="#7c3aed" stroke="#4c1d95" stroke-width="1.8"/>
+            <rect x="-9" y="1" width="16" height="11" rx="3" fill="#a78bfa" stroke="#4c1d95" stroke-width="1.4"/>
             <path d="M-6 -13 Q0 -21 6 -13" fill="none" stroke="#4c1d95" stroke-width="2.5"/>`;
           break;
         case 'key':
-          inner = `<circle cx="-10" cy="0" r="9" fill="none" stroke="#eab308" stroke-width="4.5"/>
-            <line x1="-1" y1="0" x2="20" y2="0" stroke="#eab308" stroke-width="4.5" stroke-linecap="round"/>
+          inner = `<circle cx="-9" cy="1" r="9" fill="none" stroke="#b45309" stroke-width="5"/>
+            <circle cx="-10" cy="0" r="9" fill="none" stroke="#facc15" stroke-width="4.2"/>
+            <line x1="-1" y1="0" x2="20" y2="0" stroke="#facc15" stroke-width="4.5" stroke-linecap="round"/>
             <line x1="12" y1="0" x2="12" y2="8" stroke="#eab308" stroke-width="3.8" stroke-linecap="round"/>
             <line x1="18" y1="0" x2="18" y2="6" stroke="#eab308" stroke-width="3.8" stroke-linecap="round"/>`;
           break;
         case 'coin':
-          inner = `<circle cx="0" cy="0" r="14" fill="#facc15" stroke="#b45309" stroke-width="2"/>
-            <circle cx="0" cy="0" r="10" fill="none" stroke="#eab308" stroke-width="1.5"/>
-            <text x="0" y="5" text-anchor="middle" font-size="13" font-weight="800" fill="#92400e">$</text>`;
+          inner = `<ellipse cx="2" cy="1" rx="14" ry="14" fill="#b45309"/>
+            <circle cx="0" cy="0" r="14" fill="url(#goldGrad3D)" stroke="#92400e" stroke-width="1.8"/>
+            <circle cx="0" cy="0" r="10" fill="none" stroke="#fef08a" stroke-width="1.5"/>
+            <text x="0" y="5" text-anchor="middle" font-size="13" font-weight="800" fill="#78350f">$</text>`;
           break;
         case 'boat':
           inner = `<polygon points="-20,6 20,6 13,16 -13,16" fill="#b45309" stroke="#78350f" stroke-width="1.8"/>
+            <polygon points="13,16 20,6 24,2 17,12" fill="#78350f"/>
             <polygon points="-2,-18 16,4 -2,4" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
             <line x1="-2" y1="-18" x2="-2" y2="6" stroke="#334155" stroke-width="2"/>`;
           break;
@@ -773,19 +1146,20 @@
             <rect x="-18" y="7" width="36" height="4.5" rx="2" fill="#ffffff" stroke="#991b1b" stroke-width="1.2"/>`;
           break;
         case 'car':
-          inner = `<rect x="-22" y="-3" width="44" height="14" rx="5" fill="#ef4444" stroke="#991b1b" stroke-width="1.8"/>
-            <path d="M-13 -3 L-8 -13 H9 L14 -3 Z" fill="#fca5a5" stroke="#991b1b" stroke-width="1.6"/>
+          inner = `<polygon points="-16,-4 -10,-15 11,-15 17,-4" fill="#fca5a5" stroke="#991b1b" stroke-width="1.6"/>
+            <rect x="-22" y="-3" width="44" height="14" rx="5" fill="#ef4444" stroke="#991b1b" stroke-width="1.8"/>
             <circle cx="-12" cy="11" r="5.5" fill="#1e293b"/><circle cx="12" cy="11" r="5.5" fill="#1e293b"/>`;
           break;
         case 'clock':
-          inner = `<circle cx="0" cy="0" r="16" fill="#ffffff" stroke="#1e293b" stroke-width="2.6"/>
+          inner = `<circle cx="3" cy="2" r="16" fill="#64748b"/>
+            <circle cx="0" cy="0" r="16" fill="#ffffff" stroke="#1e293b" stroke-width="2.6"/>
             <line x1="0" y1="0" x2="0" y2="-9" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
             <line x1="0" y1="0" x2="8" y2="0" stroke="#e11d48" stroke-width="2.2" stroke-linecap="round"/>`;
           break;
         case 'lamp':
           inner = `<line x1="0" y1="-22" x2="0" y2="-10" stroke="#334155" stroke-width="2.4"/>
             <path d="M-16 6 L-9 -10 H9 L16 6 Z" fill="#f59e0b" stroke="#b45309" stroke-width="1.8"/>
-            <circle cx="0" cy="7" r="5" fill="#fef08a" stroke="#f59e0b" stroke-width="1.4"/>`;
+            <ellipse cx="0" cy="6" rx="16" ry="4" fill="#fde047" stroke="#b45309" stroke-width="1.4"/>`;
           break;
         case 'airplane':
           inner = `<polygon points="-20,-7 22,0 -20,9 -12,0" fill="#ffffff" stroke="#334155" stroke-width="1.8" stroke-linejoin="round"/>
@@ -804,452 +1178,517 @@
             <line x1="13" y1="8" x2="8" y2="-9" stroke="#0f172a" stroke-width="2"/>`;
           break;
         case 'train':
-          inner = `<rect x="-24" y="-12" width="48" height="23" rx="6" fill="#ef4444" stroke="#991b1b" stroke-width="1.8"/>
+          inner = `<polygon points="-19,-15 27,-15 24,-11 -22,-11" fill="#dc2626"/>
+            <rect x="-24" y="-12" width="48" height="23" rx="6" fill="#ef4444" stroke="#991b1b" stroke-width="1.8"/>
             <rect x="6" y="-7" width="14" height="9" rx="2" fill="#bae6fd"/>
             <rect x="-18" y="-7" width="16" height="9" rx="2" fill="#bae6fd"/>
             <circle cx="-13" cy="12" r="4.5" fill="#1e293b"/><circle cx="13" cy="12" r="4.5" fill="#1e293b"/>`;
           break;
-        default: // ball
-          inner = `<ellipse cx="0" cy="17" rx="14" ry="4" fill="#0f172a" opacity="0.14"/>
-            <circle cx="0" cy="0" r="15" fill="url(#ballGrad)" stroke="#be123c" stroke-width="1.8"/>
-            <ellipse cx="-4.5" cy="-5.5" rx="4.5" ry="2.6" fill="#ffffff" opacity="0.55" transform="rotate(-25 -4.5 -5.5)"/>`;
+        default: // 3D glossy sphere ball
+          inner = `<circle cx="0" cy="0" r="15.5" fill="url(#ballGrad)" stroke="#9f1239" stroke-width="1.8"/>
+            <ellipse cx="-5" cy="-5.5" rx="4.8" ry="2.7" fill="#ffffff" opacity="0.6" transform="rotate(-25 -5 -5.5)"/>`;
       }
-      return `<g transform="translate(${cx},${cy}) scale(${sc})">${inner}</g>`;
+      const dashAttr = ghostOutline ? ' opacity="0.92"' : '';
+      return `<g transform="translate(${cx},${cy}) scale(${sc})"${dashAttr}>${inner}</g>`;
     }
 
-    // ==================== MODULAR SVG LANDMARK LIBRARY ====================
-    function drawLandmark(type, cx, cy, openTop, scale) {
+    function drawSubject3D(type, wx, wy, wz, baseScale) {
+      const p = proj3D(wx, wy, wz);
+      const sc = (baseScale || 1) * p.k;
+      let shadow = '';
+      if (wz > 0) {
+        const op = Math.max(0.06, 0.22 - wz * 0.0012);
+        shadow = drawShadow3D(wx, wy, 15 * (baseScale || 1), 5.5 * (baseScale || 1), op);
+      }
+      return shadow + drawSubject(type, p.x, p.y, sc);
+    }
+
+    // ==================== MODULAR 3D SVG LANDMARK LIBRARY ====================
+    function drawLandmark3D(type, wx, wy, wz, openTop, scale, innerHtml, underHtml) {
       const s = scale || 1;
+      const p = proj3D(wx, wy, wz);
+      const sc = s * p.k;
+
+      // True 3D volumetric landmarks in world coordinates
+      if (type === 'box' || type === 'crate') {
+        if (openTop) {
+          return drawOpenCrate3D(wx, wy, 76 * s, 52 * s, 46 * s, innerHtml, false);
+        }
+        let out = drawShadow3D(wx, wy, 50 * s, 26 * s, 0.16);
+        out += drawBox3D(wx - 38 * s, wx + 38 * s, wy - 25 * s, wy + 25 * s, wz, wz + 46 * s, {
+          top: '#fcd34d', front: '#f59e0b', side: '#d97706', stroke: '#92400e'
+        }, 1.8);
+        return out;
+      }
+
+      if (type === 'table' || type === 'desk') {
+        return drawTable3D(wx, wy, 108 * s, 58 * s, 56 * s, underHtml, innerHtml);
+      }
+
+      if (type === 'wall') {
+        let out = drawShadow3D(wx, wy, 36 * s, 16 * s, 0.16);
+        out += drawBox3D(wx - 14 * s, wx + 14 * s, wy - 36 * s, wy + 36 * s, wz, wz + 78 * s, {
+          top: '#fca5a5', front: '#dc2626', side: '#991b1b', stroke: '#7f1d1d'
+        }, 1.8);
+        return out;
+      }
+
+      if (type === 'jar') {
+        return drawOpenCrate3D(wx, wy, 64 * s, 46 * s, 56 * s, innerHtml, true);
+      }
+
+      if (type === 'stairs') {
+        const stCol = { top: '#e2e8f0', front: '#cbd5e1', side: '#94a3b8', stroke: '#475569' };
+        let out = drawShadow3D(wx, wy, 74 * s, 28 * s, 0.14);
+        out += drawBox3D(wx - 64 * s, wx - 22 * s, wy - 24 * s, wy + 24 * s, 0, 22 * s, stCol, 1.6);
+        out += drawBox3D(wx - 22 * s, wx + 20 * s, wy - 24 * s, wy + 24 * s, 0, 44 * s, stCol, 1.6);
+        out += drawBox3D(wx + 20 * s, wx + 64 * s, wy - 24 * s, wy + 24 * s, 0, 68 * s, stCol, 1.6);
+        return out;
+      }
+
+      if (type === 'shelf') {
+        const shCol = { top: '#fbbf24', front: '#d97706', side: '#b45309', stroke: '#78350f' };
+        let out = drawShadow3D(wx, wy, 56 * s, 24 * s, 0.16);
+        out += drawBox3D(wx - 46 * s, wx + 46 * s, wy - 18 * s, wy + 18 * s, wz, wz + 56 * s, shCol, 1.8);
+        return out;
+      }
+
+      if (type === 'building') {
+        const bCol = { top: '#cbd5e1', front: '#94a3b8', side: '#64748b', stroke: '#334155' };
+        let out = drawShadow3D(wx, wy, 48 * s, 24 * s, 0.16);
+        out += drawBox3D(wx - 34 * s, wx + 34 * s, wy - 22 * s, wy + 22 * s, wz, wz + 82 * s, bCol, 1.8);
+        const w1 = proj3D(wx - 18 * s, wy - 22 * s, wz + 56 * s);
+        const w2 = proj3D(wx + 6 * s, wy - 22 * s, wz + 56 * s);
+        out += `<rect x="${w1.x}" y="${w1.y}" width="${12*sc}" height="${12*sc}" rx="2" fill="#bae6fd"/>`;
+        out += `<rect x="${w2.x}" y="${w2.y}" width="${12*sc}" height="${12*sc}" rx="2" fill="#bae6fd"/>`;
+        return out;
+      }
+
+      if (type === 'pool') {
+        const pCol = { top: '#38bdf8', front: '#0284c7', side: '#0369a1', stroke: '#075985' };
+        return drawBox3D(wx - 64 * s, wx + 64 * s, wy - 26 * s, wy + 26 * s, 0, 14 * s, pCol, 1.8);
+      }
+
+      if (type === 'sofa') {
+        const sfCol = { top: '#2dd4bf', front: '#14b8a6', side: '#0f766e', stroke: '#115e59' };
+        let out = drawShadow3D(wx, wy, 64 * s, 28 * s, 0.16);
+        out += drawBox3D(wx - 50 * s, wx + 50 * s, wy + 4 * s, wy + 24 * s, 0, 44 * s, sfCol, 1.7);
+        out += drawBox3D(wx - 50 * s, wx + 50 * s, wy - 22 * s, wy + 6 * s, 0, 22 * s, sfCol, 1.7);
+        return out;
+      }
+
+      if (type === 'chair') {
+        const chCol = { top: '#fbbf24', front: '#d97706', side: '#b45309', stroke: '#78350f' };
+        let out = drawShadow3D(wx, wy, 36 * s, 22 * s, 0.16);
+        out += drawBox3D(wx - 24 * s, wx + 24 * s, wy + 10 * s, wy + 20 * s, 0, 56 * s, chCol, 1.6);
+        out += drawBox3D(wx - 24 * s, wx + 24 * s, wy - 18 * s, wy + 12 * s, 0, 24 * s, chCol, 1.6);
+        return out;
+      }
+
+      if (type === 'bed') {
+        const bdCol = { top: '#93c5fd', front: '#60a5fa', side: '#3b82f6', stroke: '#1d4ed8' };
+        const hdCol = { top: '#b45309', front: '#92400e', side: '#78350f', stroke: '#451a03' };
+        let out = drawShadow3D(wx, wy, 70 * s, 30 * s, 0.16);
+        out += drawBox3D(wx - 58 * s, wx - 48 * s, wy - 26 * s, wy + 26 * s, 0, 48 * s, hdCol, 1.6);
+        out += drawBox3D(wx - 48 * s, wx + 54 * s, wy - 26 * s, wy + 26 * s, 0, 24 * s, bdCol, 1.7);
+        return out;
+      }
+
+      if (type === 'fence') {
+        const fnCol = { top: '#fcd34d', front: '#f59e0b', side: '#d97706', stroke: '#92400e' };
+        let out = drawShadow3D(wx, wy, 60 * s, 14 * s, 0.14);
+        [-42, -14, 14, 42].forEach(px => {
+          out += drawBox3D(wx + (px - 6) * s, wx + (px + 6) * s, wy - 6 * s, wy + 6 * s, 0, 46 * s, fnCol, 1.5);
+        });
+        out += drawBox3D(wx - 50 * s, wx + 50 * s, wy - 5 * s, wy + 5 * s, 18 * s, 26 * s, fnCol, 1.4);
+        return out;
+      }
+
+      if (type === 'bridge') {
+        let out = drawBox3D(wx - 110 * s, wx + 110 * s, wy - 32 * s, wy + 32 * s, 0, 6 * s, {
+          top: '#7dd3fc', front: '#38bdf8', side: '#0284c7', stroke: '#0369a1'
+        }, 1.5);
+        out += drawBox3D(wx - 76 * s, wx + 76 * s, wy - 20 * s, wy + 20 * s, 6 * s, 22 * s, {
+          top: '#e2e8f0', front: '#cbd5e1', side: '#94a3b8', stroke: '#475569'
+        }, 1.8);
+        return out;
+      }
+
+      if (type === 'tunnel') {
+        let out = drawShadow3D(wx, wy, 66 * s, 30 * s, 0.16);
+        out += drawBox3D(wx - 56 * s, wx + 56 * s, wy - 26 * s, wy + 26 * s, 0, 60 * s, {
+          top: '#94a3b8', front: '#64748b', side: '#475569', stroke: '#334155'
+        }, 1.8);
+        const hole = proj3D(wx, wy - 26 * s, 0);
+        out += `<path d="M${hole.x - 28*sc} ${hole.y} L${hole.x - 28*sc} ${hole.y - 26*sc} A${28*sc} ${24*sc} 0 0 1 ${hole.x + 28*sc} ${hole.y - 26*sc} L${hole.x + 28*sc} ${hole.y} Z" fill="#0f172a"/>`;
+        return out;
+      }
+
+      // Remaining 2D-enhanced 3D landmarks (door, cage, tree, cones, hill) projected at 3D anchor
       let inner = '';
       switch (type) {
-        case 'table':
-        case 'desk':
-          inner = `<rect x="-56" y="-22" width="112" height="12" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
-            <rect x="-46" y="-10" width="9" height="46" rx="2" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>
-            <rect x="37" y="-10" width="9" height="46" rx="2" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>`;
-          break;
-        case 'chair':
-          inner = `<rect x="-32" y="-44" width="10" height="80" rx="3" fill="#b45309" stroke="#78350f" stroke-width="1.8"/>
-            <rect x="-22" y="-36" width="46" height="12" rx="3" fill="#d97706" stroke="#78350f" stroke-width="1.6"/>
-            <rect x="-32" y="-4" width="66" height="11" rx="3" fill="#f59e0b" stroke="#78350f" stroke-width="1.8"/>
-            <rect x="24" y="7" width="9" height="29" rx="2" fill="#b45309" stroke="#78350f" stroke-width="1.6"/>`;
-          break;
-        case 'sofa':
-          inner = `<rect x="-52" y="-24" width="104" height="44" rx="12" fill="#0d9488" stroke="#115e59" stroke-width="2"/>
-            <rect x="-60" y="-6" width="16" height="34" rx="6" fill="#0f766e" stroke="#115e59" stroke-width="1.8"/>
-            <rect x="44" y="-6" width="16" height="34" rx="6" fill="#0f766e" stroke="#115e59" stroke-width="1.8"/>
-            <rect x="-44" y="4" width="88" height="24" rx="5" fill="#14b8a6" stroke="#115e59" stroke-width="1.6"/>`;
-          break;
-        case 'bed':
-          inner = `<rect x="-62" y="-26" width="10" height="62" rx="3" fill="#78350f"/>
-            <rect x="52" y="-8" width="10" height="44" rx="3" fill="#78350f"/>
-            <rect x="-52" y="-6" width="104" height="18" rx="4" fill="#60a5fa" stroke="#1d4ed8" stroke-width="1.8"/>
-            <rect x="-48" y="-17" width="26" height="11" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.4"/>
-            <rect x="-62" y="12" width="124" height="9" fill="#92400e"/>`;
-          break;
-        case 'shelf':
-          inner = `<rect x="-48" y="-24" width="96" height="58" rx="4" fill="#d97706" stroke="#78350f" stroke-width="2"/>
-            <rect x="-40" y="-16" width="80" height="18" fill="#78350f" opacity="0.25"/>
-            <rect x="-36" y="-14" width="9" height="16" fill="#ef4444"/>
-            <rect x="-25" y="-12" width="8" height="14" fill="#3b82f6"/>
-            <rect x="-15" y="-15" width="9" height="17" fill="#22c55e"/>`;
-          break;
         case 'door':
-          inner = `<rect x="-34" y="-48" width="68" height="84" rx="4" fill="#475569" stroke="#1e293b" stroke-width="2.2"/>
-            <rect x="-24" y="-38" width="48" height="26" rx="2" fill="#64748b"/>
-            <rect x="-24" y="-2" width="48" height="26" rx="2" fill="#64748b"/>
-            <circle cx="22" cy="-5" r="3.5" fill="#facc15"/>`;
-          break;
-        case 'fence':
-          inner = [-36, -16, 4, 24].map(x =>
-            `<polygon points="${x},-18 ${x+6},-28 ${x+12},-18 ${x+12},34 ${x},34" fill="#f59e0b" stroke="#92400e" stroke-width="1.6"/>`
-          ).join('') + `<rect x="-42" y="-4" width="84" height="7" fill="#d97706" stroke="#92400e" stroke-width="1.4"/>
-            <rect x="-42" y="16" width="84" height="7" fill="#d97706" stroke="#92400e" stroke-width="1.4"/>`;
-          break;
-        case 'bridge':
-          inner = `<rect x="-95" y="16" width="190" height="28" fill="#7dd3fc" opacity="0.7" rx="4"/>
-            <path d="M-85 18 L-62 -8 H62 L85 18 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
-            <path d="M-40 18 A20 15 0 0 1 0 18 M8 18 A20 15 0 0 1 48 18" fill="#7dd3fc" stroke="#475569" stroke-width="1.8"/>`;
-          break;
-        case 'tunnel':
-          inner = `<path d="M-64 36 L-64 -24 A64 46 0 0 1 64 -24 L64 36 Z" fill="#64748b" stroke="#334155" stroke-width="2"/>
-            <path d="M-32 36 L-32 -2 A32 28 0 0 1 32 -2 L32 36 Z" fill="#1e293b"/>`;
-          break;
-        case 'jar':
-          inner = `<rect x="-24" y="-36" width="48" height="10" rx="3" fill="#cbd5e1" stroke="#64748b" stroke-width="1.8"/>
-            <rect x="-34" y="-26" width="68" height="62" rx="12" fill="#e0f2fe" fill-opacity="${openTop ? '0.55' : '0.8'}" stroke="#0284c7" stroke-width="2.2"/>`;
+          inner = `<polygon points="34,-48 40,-53 40,31 34,36" fill="#334155"/><rect x="-34" y="-48" width="68" height="84" rx="4" fill="#475569" stroke="#1e293b" stroke-width="2.2"/><rect x="-24" y="-38" width="48" height="26" rx="2" fill="#64748b"/><rect x="-24" y="-2" width="48" height="26" rx="2" fill="#64748b"/><circle cx="22" cy="-5" r="3.5" fill="#facc15"/>`;
           break;
         case 'cage':
-          inner = `<path d="M-36 34 L-36 -18 A36 30 0 0 1 36 -18 L36 34 Z" fill="#fef3c7" fill-opacity="0.65" stroke="#b45309" stroke-width="2.2"/>
+          inner = `<path d="M-36 34 L-36 -18 A36 30 0 0 1 36 -18 L36 34 Z" fill="#fef3c7" fill-opacity="0.55" stroke="#b45309" stroke-width="2.2"/>
+            ${innerHtml || ''}
             <line x1="-18" y1="-44" x2="-18" y2="34" stroke="#b45309" stroke-width="1.6"/>
             <line x1="0" y1="-48" x2="0" y2="34" stroke="#b45309" stroke-width="1.6"/>
             <line x1="18" y1="-44" x2="18" y2="34" stroke="#b45309" stroke-width="1.6"/>`;
           break;
         case 'tree':
-          inner = `<rect x="-8" y="-6" width="16" height="42" fill="#92400e"/>
-            <circle cx="0" cy="-24" r="30" fill="#16a34a" stroke="#14532d" stroke-width="2"/>`;
+          inner = `<ellipse cx="0" cy="36" rx="26" ry="8" fill="#0f172a" opacity="0.14"/><rect x="-8" y="-6" width="16" height="42" fill="#92400e"/><circle cx="3" cy="-22" r="30" fill="#15803d"/><circle cx="0" cy="-24" r="28" fill="#16a34a" stroke="#14532d" stroke-width="2"/>`;
           break;
         case 'cones':
-          inner = `<polygon points="0,-24 -16,32 16,32" fill="#f97316" stroke="#c2410c" stroke-width="1.8"/>
-            <polygon points="-7,2 7,2 10,12 -10,12" fill="#ffffff"/>
-            <rect x="-20" y="30" width="40" height="6" rx="2" fill="#ea580c"/>`;
+          inner = `<ellipse cx="0" cy="34" rx="22" ry="6" fill="#0f172a" opacity="0.14"/><polygon points="0,-24 -16,32 16,32" fill="#f97316" stroke="#c2410c" stroke-width="1.8"/><polygon points="-7,2 7,2 10,12 -10,12" fill="#ffffff"/><ellipse cx="0" cy="33" rx="20" ry="5" fill="#ea580c"/>`;
           break;
-        case 'wall':
-          inner = `<rect x="-14" y="-44" width="28" height="80" rx="3" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/>
-            <line x1="-14" y1="-22" x2="14" y2="-22" stroke="#fca5a5" stroke-width="1.5"/>
-            <line x1="-14" y1="0" x2="14" y2="0" stroke="#fca5a5" stroke-width="1.5"/>
-            <line x1="-14" y1="22" x2="14" y2="22" stroke="#fca5a5" stroke-width="1.5"/>`;
-          break;
-        case 'stairs':
-          inner = `<polygon points="-64,34 -64,14 -32,14 -32,-6 0,-6 0,-26 32,-26 32,-44 64,-44 64,34" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>`;
-          break;
-        case 'hill':
+        default: // hill
           inner = `<path d="M-85 36 Q0 -58 85 36 Z" fill="#4ade80" stroke="#15803d" stroke-width="2"/>`;
-          break;
-        case 'building':
-          inner = `<rect x="-34" y="-48" width="68" height="84" rx="4" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
-            <rect x="-22" y="-36" width="14" height="14" rx="2" fill="#bae6fd"/>
-            <rect x="8" y="-36" width="14" height="14" rx="2" fill="#bae6fd"/>
-            <rect x="-22" y="-12" width="14" height="14" rx="2" fill="#bae6fd"/>
-            <rect x="8" y="-12" width="14" height="14" rx="2" fill="#bae6fd"/>
-            <rect x="-10" y="14" width="20" height="22" rx="2" fill="#475569"/>`;
-          break;
-        case 'pool':
-          inner = `<rect x="-66" y="4" width="132" height="32" rx="8" fill="#38bdf8" stroke="#0284c7" stroke-width="2.2"/>
-            <path d="M-56 16 Q-36 10 -16 16 T24 16 T56 16" fill="none" stroke="#e0f2fe" stroke-width="2.2"/>`;
-          break;
-        default: // wooden box
-          if (openTop) {
-            inner = `<rect x="-42" y="-28" width="84" height="64" rx="5" fill="#b45309" stroke="#78350f" stroke-width="2"/>
-              <rect x="-36" y="-22" width="72" height="52" rx="3" fill="#78350f" opacity="0.5"/>`;
-          } else {
-            inner = `<polygon points="-42,-28 -32,-40 52,-40 42,-28" fill="#fcd34d" stroke="#92400e" stroke-width="2" stroke-linejoin="round"/>
-              <polygon points="42,-28 52,-40 52,24 42,36" fill="#d97706" stroke="#92400e" stroke-width="2" stroke-linejoin="round"/>
-              <rect x="-42" y="-28" width="84" height="64" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="2"/>
-              <line x1="-38" y1="4" x2="38" y2="4" stroke="#b45309" stroke-width="1.5" opacity="0.5"/>`;
-          }
       }
-      return `<g transform="translate(${cx},${cy}) scale(${s})">${inner}</g>`;
+      return `<g transform="translate(${p.x},${p.y - 24 * sc}) scale(${sc})">${inner}</g>`;
     }
 
-    // ==================== UNIFIED VISUAL AID COMPOSER ====================
+    // ==================== UNIFIED 3D VISUAL AID COMPOSER ====================
     function renderVisualAidSVG(visual, width, height, interactiveHotspots) {
-      const W = width || 480;
-      const H = height || 300;
       const defs = `
         <defs>
           <radialGradient id="ballGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fda4af"/>
+            <stop offset="50%" stop-color="#e11d48"/>
+            <stop offset="100%" stop-color="#881337"/>
+          </radialGradient>
+          <radialGradient id="catBody3D" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fdba74"/>
+            <stop offset="60%" stop-color="#fb923c"/>
+            <stop offset="100%" stop-color="#c2410c"/>
+          </radialGradient>
+          <radialGradient id="appleGrad3D" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fca5a5"/>
+            <stop offset="55%" stop-color="#ef4444"/>
+            <stop offset="100%" stop-color="#991b1b"/>
+          </radialGradient>
+          <linearGradient id="mugGrad3D" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stop-color="#fb7185"/>
             <stop offset="55%" stop-color="#e11d48"/>
             <stop offset="100%" stop-color="#9f1239"/>
-          </radialGradient>
+          </linearGradient>
+          <linearGradient id="goldGrad3D" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fef08a"/>
+            <stop offset="55%" stop-color="#facc15"/>
+            <stop offset="100%" stop-color="#ca8a04"/>
+          </linearGradient>
           <marker id="arrowHead" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4f46e5"/>
           </marker>
           <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.55"/>
-            <stop offset="100%" stop-color="#f8fafc" stop-opacity="0.1"/>
+            <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#f8fafc" stop-opacity="0.18"/>
           </linearGradient>
         </defs>
       `;
 
-      // MODE 1: TIME VISUAL AID (Clock / Calendar / Timeline)
+      // MODE 1: 3D TIME VISUAL AID (3D Clock / 3D Desk Calendar / 3D Timeline)
       if (visual.mode === 'time') {
         const p = visual.prep;
         const main = visual.main || 'TIME';
         const sub = visual.sub || 'Timeline';
-        let body = `<rect width="480" height="300" fill="#f8fafc"/>`;
+        let body = drawFloor3D('#f8fafc');
 
         if (p === 'at_time') {
           body += `
-            <circle cx="240" cy="130" r="78" fill="#ffffff" stroke="#4f46e5" stroke-width="4"/>
-            <circle cx="240" cy="130" r="68" fill="none" stroke="#e0e7ff" stroke-width="2" stroke-dasharray="4 6"/>
-            <line x1="240" y1="130" x2="240" y2="82" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
-            <line x1="240" y1="130" x2="278" y2="145" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round"/>
-            <circle cx="240" cy="130" r="6" fill="#4f46e5"/>
-            <rect x="160" y="224" width="160" height="36" rx="12" fill="#4f46e5"/>
-            <text x="240" y="247" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">${main}</text>
-            <text x="240" y="278" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">${sub}</text>
+            <ellipse cx="244" cy="212" rx="78" ry="16" fill="#0f172a" opacity="0.15"/>
+            <circle cx="248" cy="128" r="76" fill="#312e81"/>
+            <circle cx="240" cy="126" r="76" fill="#ffffff" stroke="#4f46e5" stroke-width="4.5"/>
+            <circle cx="240" cy="126" r="66" fill="none" stroke="#e0e7ff" stroke-width="2" stroke-dasharray="4 6"/>
+            <line x1="240" y1="126" x2="240" y2="80" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round"/>
+            <line x1="240" y1="126" x2="278" y2="142" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="240" cy="126" r="6" fill="#4f46e5"/>
+            ${drawBox3D(-82, 82, -16, 16, 0, 28, { top: '#6366f1', front: '#4f46e5', side: '#3730a3', stroke: '#312e81' }, 1.6)}
+            <text x="236" y="216" text-anchor="middle" font-size="16" font-weight="800" fill="#ffffff">${main}</text>
+            <text x="240" y="266" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569">${sub}</text>
           `;
         } else if (p === 'on_time' || p === 'in_time') {
-          const accent = p === 'on_time' ? '#4f46e5' : '#0d9488';
+          const isDay = p === 'on_time';
+          const col = isDay
+            ? { top: '#818cf8', front: '#4f46e5', side: '#3730a3', stroke: '#312e81' }
+            : { top: '#2dd4bf', front: '#0d9488', side: '#115e59', stroke: '#134e4a' };
+          body += drawShadow3D(0, 0, 95, 28, 0.16);
+          body += drawBox3D(-85, 85, -22, 22, 0, 125, { top: '#ffffff', front: '#ffffff', side: '#cbd5e1', stroke: col.stroke }, 2);
+          body += drawBox3D(-85, 85, -22, 22, 92, 125, col, 1.8);
           body += `
-            <rect x="135" y="42" width="210" height="178" rx="18" fill="#ffffff" stroke="${accent}" stroke-width="3.5"/>
-            <rect x="135" y="42" width="210" height="46" rx="14" fill="${accent}"/>
-            <rect x="135" y="72" width="210" height="16" fill="${accent}"/>
-            <circle cx="176" cy="42" r="7" fill="#ffffff" stroke="${accent}" stroke-width="3"/>
-            <circle cx="304" cy="42" r="7" fill="#ffffff" stroke="${accent}" stroke-width="3"/>
-            <text x="240" y="71" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">${p === 'on_time' ? 'SPECIFIC DAY / DATE' : 'LONG PERIOD'}</text>
-            <text x="240" y="156" text-anchor="middle" font-size="34" font-weight="800" fill="#0f172a">${main}</text>
-            <text x="240" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${sub}</text>
+            <circle cx="195" cy="96" r="6" fill="#ffffff" stroke="${col.stroke}" stroke-width="2.5"/>
+            <circle cx="285" cy="96" r="6" fill="#ffffff" stroke="${col.stroke}" stroke-width="2.5"/>
+            <text x="240" y="121" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">${isDay ? 'SPECIFIC DAY / DATE' : 'LONG PERIOD'}</text>
+            <text x="240" y="185" text-anchor="middle" font-size="30" font-weight="800" fill="#0f172a">${main}</text>
+            <text x="240" y="264" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">${sub}</text>
           `;
         } else {
-          // Timeline diagram for before, after, during, until, since, for_time, by_time
-          body += `
-            <line x1="48" y1="158" x2="432" y2="158" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
-            <polygon points="432,150 448,158 432,166" fill="#94a3b8"/>
-            <text x="54" y="182" font-size="10" font-weight="700" fill="#94a3b8">EARLIER</text>
-            <text x="424" y="182" text-anchor="end" font-size="10" font-weight="700" fill="#94a3b8">LATER</text>
-          `;
+          // 3D Extruded Timeline Bar for before, after, during, until, since, for_time, by_time
+          body += drawShadow3D(0, 0, 195, 20, 0.12);
+          body += drawBox3D(-180, 180, -14, 14, 10, 24, { top: '#e2e8f0', front: '#cbd5e1', side: '#94a3b8', stroke: '#64748b' }, 1.4);
+          body += `<text x="54" y="232" font-size="10" font-weight="800" fill="#64748b">EARLIER</text><text x="424" y="232" text-anchor="end" font-size="10" font-weight="800" fill="#64748b">LATER</text>`;
+
           if (p === 'before') {
-            body += `<rect x="76" y="144" width="150" height="28" rx="14" fill="#6366f1" opacity="0.22"/>
-              <circle cx="145" cy="158" r="12" fill="#4f46e5"/>
-              <line x1="255" y1="112" x2="255" y2="200" stroke="#0f172a" stroke-width="3" stroke-dasharray="5 4"/>
-              <rect x="200" y="74" width="110" height="32" rx="10" fill="#0f172a"/>
-              <text x="255" y="95" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">${main}</text>
-              <text x="145" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="#4f46e5">★ HERE</text>`;
+            body += drawBox3D(-10, 18, -18, 18, 24, 96, { top: '#334155', front: '#1e293b', side: '#0f172a', stroke: '#0f172a' }, 1.5);
+            body += `<text x="245" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">${main}</text>`;
+            body += drawSubject3D('ball', -105, -2, 42, 0.95);
           } else if (p === 'after') {
-            body += `<line x1="210" y1="112" x2="210" y2="200" stroke="#0f172a" stroke-width="3" stroke-dasharray="5 4"/>
-              <rect x="155" y="74" width="110" height="32" rx="10" fill="#0f172a"/>
-              <text x="210" y="95" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">${main}</text>
-              <rect x="230" y="144" width="155" height="28" rx="14" fill="#6366f1" opacity="0.22"/>
-              <circle cx="310" cy="158" r="12" fill="#4f46e5"/>
-              <text x="310" y="128" text-anchor="middle" font-size="12" font-weight="800" fill="#4f46e5">★ HERE</text>`;
+            body += drawBox3D(-42, -14, -18, 18, 24, 96, { top: '#334155', front: '#1e293b', side: '#0f172a', stroke: '#0f172a' }, 1.5);
+            body += `<text x="212" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">${main}</text>`;
+            body += drawSubject3D('ball', 95, -2, 42, 0.95);
           } else if (p === 'during') {
-            body += `<rect x="115" y="126" width="250" height="64" rx="14" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2.5"/>
-              <text x="240" y="114" text-anchor="middle" font-size="13" font-weight="800" fill="#312e81">${main}</text>
-              <circle cx="240" cy="158" r="13" fill="#4f46e5"/>
-              <text x="240" y="162" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff">★</text>`;
+            body += drawOpenCrate3D(0, 0, 200, 38, 62, drawSubject3D('ball', 0, 0, 36, 0.95), true);
+            body += `<text x="240" y="126" text-anchor="middle" font-size="12" font-weight="800" fill="#312e81">${main}</text>`;
           } else if (p === 'until') {
-            body += `<line x1="76" y1="158" x2="322" y2="158" stroke="#4f46e5" stroke-width="10" stroke-linecap="round"/>
-              <rect x="322" y="114" width="8" height="86" rx="4" fill="#e11d48"/>
-              <rect x="270" y="74" width="112" height="32" rx="10" fill="#e11d48"/>
-              <text x="326" y="95" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">STOP: ${main}</text>`;
+            body += drawBox3D(-165, 76, -10, 10, 24, 42, { top: '#818cf8', front: '#4f46e5', side: '#3730a3', stroke: '#312e81' }, 1.5);
+            body += drawBox3D(76, 94, -18, 18, 24, 98, { top: '#fb7185', front: '#e11d48', side: '#9f1239', stroke: '#881337' }, 1.6);
+            body += `<text x="328" y="114" text-anchor="middle" font-size="12" font-weight="800" fill="#be123c">STOP: ${main}</text>`;
           } else if (p === 'since') {
-            body += `<circle cx="122" cy="158" r="12" fill="#0d9488"/>
-              <path d="M134 158 L372 158" stroke="#0d9488" stroke-width="6" class="anim-dash" marker-end="url(#arrowHead)"/>
-              <rect x="148" y="84" width="184" height="36" rx="12" fill="#0d9488"/>
-              <text x="240" y="107" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">${main}</text>`;
+            body += drawSubject3D('ball', -120, 0, 36, 0.88);
+            const p1 = proj3D(-100, 0, 36), p2 = proj3D(145, 0, 36);
+            body += `<path d="M${p1.x} ${p1.y} L${p2.x} ${p2.y}" stroke="#0d9488" stroke-width="5.5" class="anim-dash" marker-end="url(#arrowHead)"/>`;
+            body += `<rect x="140" y="96" width="200" height="32" rx="12" fill="#0d9488"/><text x="240" y="117" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">${main}</text>`;
           } else if (p === 'for_time') {
-            body += `<rect x="115" y="142" width="250" height="32" rx="16" fill="#4f46e5"/>
-              <text x="240" y="163" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">◄── ${main} ──►</text>`;
-          } else { // by_time
-            body += `<rect x="82" y="146" width="246" height="24" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
-              <line x1="330" y1="100" x2="330" y2="196" stroke="#e11d48" stroke-width="4"/>
-              <polygon points="330,100 398,116 330,132" fill="#e11d48"/>
-              <text x="205" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">ANYTIME UP TO ${main}</text>`;
+            body += drawBox3D(-125, 125, -14, 14, 24, 58, { top: '#818cf8', front: '#4f46e5', side: '#3730a3', stroke: '#312e81' }, 1.6);
+            body += `<text x="236" y="180" text-anchor="middle" font-size="14" font-weight="800" fill="#ffffff">◄── ${main} ──►</text>`;
+          } else {
+            body += drawBox3D(-155, 86, -12, 12, 24, 44, { top: '#86efac', front: '#22c55e', side: '#15803d', stroke: '#166534' }, 1.5);
+            body += drawBox3D(86, 98, -14, 14, 24, 98, { top: '#fb7185', front: '#e11d48', side: '#9f1239', stroke: '#881337' }, 1.5);
+            body += `<text x="200" y="182" text-anchor="middle" font-size="11.5" font-weight="800" fill="#ffffff">UP TO ${main}</text>`;
           }
-          body += `<text x="240" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">${sub}</text>`;
+          body += `<text x="240" y="264" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">${sub}</text>`;
         }
         return `<svg viewBox="0 0 480 300" class="w-full h-full block">${defs}${body}</svg>`;
       }
 
-      // MODE 2: LOGIC / INSTRUMENT / AGENT DIAGRAM
+      // MODE 2: 3D LOGIC / INSTRUMENT / AGENT DIAGRAM
       if (visual.mode === 'logic') {
         const p = visual.prep;
         const a = visual.a || 'Item A';
         const b = visual.b || 'Item B';
-        let symbol = '+';
-        let badge = 'RELATION';
-        let color = '#4f46e5';
-        if (p === 'with') { symbol = '+'; badge = 'TOOL / TOGETHER'; color = '#4f46e5'; }
-        else if (p === 'without') { symbol = '✕'; badge = 'ABSENT / MISSING'; color = '#e11d48'; }
-        else if (p === 'by_agent') { symbol = '←'; badge = 'DONE BY / VIA'; color = '#0284c7'; }
-        else if (p === 'about') { symbol = '💬'; badge = 'TOPIC / SUBJECT'; color = '#7c3aed'; }
-        else if (p === 'for_purpose') { symbol = '→'; badge = 'INTENDED FOR'; color = '#059669'; }
-        else if (p === 'of') { symbol = '⊂'; badge = 'PART OF WHOLE'; color = '#d97706'; }
-        else if (p === 'like') { symbol = '≈'; badge = 'SIMILAR TO'; color = '#2563eb'; }
-        else if (p === 'except') { symbol = '−'; badge = 'EXCLUDING ONE'; color = '#dc2626'; }
-        else if (p === 'despite') { symbol = '⚡'; badge = 'DESPITE OBSTACLE'; color = '#ea580c'; }
-        else if (p === 'instead of') { symbol = '⇄'; badge = 'SWAP / REPLACE'; color = '#4f46e5'; }
+        let symbol = '+', badge = 'RELATION', color = '#4f46e5', topC = '#818cf8', sideC = '#3730a3';
+        if (p === 'with') { symbol = '+'; badge = 'TOOL / TOGETHER'; }
+        else if (p === 'without') { symbol = '✕'; badge = 'ABSENT / MISSING'; color = '#e11d48'; topC = '#fb7185'; sideC = '#9f1239'; }
+        else if (p === 'by_agent') { symbol = '←'; badge = 'DONE BY / VIA'; color = '#0284c7'; topC = '#38bdf8'; sideC = '#0369a1'; }
+        else if (p === 'about') { symbol = '💬'; badge = 'TOPIC / SUBJECT'; color = '#7c3aed'; topC = '#a78bfa'; sideC = '#5b21b6'; }
+        else if (p === 'for_purpose') { symbol = '→'; badge = 'INTENDED FOR'; color = '#059669'; topC = '#34d399'; sideC = '#047857'; }
+        else if (p === 'of') { symbol = '⊂'; badge = 'PART OF WHOLE'; color = '#d97706'; topC = '#fbbf24'; sideC = '#b45309'; }
+        else if (p === 'like') { symbol = '≈'; badge = 'SIMILAR TO'; color = '#2563eb'; topC = '#60a5fa'; sideC = '#1d4ed8'; }
+        else if (p === 'except') { symbol = '−'; badge = 'EXCLUDING ONE'; color = '#dc2626'; topC = '#f87171'; sideC = '#991b1b'; }
+        else if (p === 'despite') { symbol = '⚡'; badge = 'DESPITE OBSTACLE'; color = '#ea580c'; topC = '#fb923c'; sideC = '#9a3412'; }
+        else if (p === 'instead of') { symbol = '⇄'; badge = 'SWAP / REPLACE'; }
 
-        const body = `
-          <rect width="480" height="300" fill="#f8fafc"/>
-          <rect x="148" y="34" width="184" height="30" rx="15" fill="${color}" opacity="0.12"/>
-          <text x="240" y="53" text-anchor="middle" font-size="11.5" font-weight="800" fill="${color}">${badge}</text>
-
-          <rect x="42" y="102" width="150" height="96" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
-          <text x="117" y="156" text-anchor="middle" font-size="17" font-weight="800" fill="#0f172a">${a}</text>
-
-          <circle cx="240" cy="150" r="30" fill="${color}"/>
-          <text x="240" y="159" text-anchor="middle" font-size="24" font-weight="800" fill="#ffffff">${symbol}</text>
-
-          <rect x="288" y="102" width="150" height="96" rx="18" fill="${p === 'without' || p === 'except' ? '#fff1f2' : '#eef2ff'}" stroke="${color}" stroke-width="2.5" stroke-dasharray="${p === 'without' || p === 'except' ? '6 4' : '0'}"/>
-          <text x="363" y="156" text-anchor="middle" font-size="17" font-weight="800" fill="${p === 'without' || p === 'except' ? '#be123c' : '#1e1b4b'}">${b}</text>
-          ${p === 'without' || p === 'except' ? '<line x1="304" y1="118" x2="422" y2="182" stroke="#e11d48" stroke-width="3" opacity="0.55"/>' : ''}
-
-          <text x="240" y="250" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b">Visual Relationship Cue</text>
-        `;
+        let body = drawFloor3D('#f8fafc');
+        body += `<rect x="148" y="28" width="184" height="28" rx="14" fill="${color}" opacity="0.14"/>
+          <text x="240" y="46" text-anchor="middle" font-size="11" font-weight="800" fill="${color}">${badge}</text>`;
+        body += drawShadow3D(-115, 0, 72, 22, 0.14) + drawShadow3D(115, 0, 72, 22, 0.14);
+        body += drawBox3D(-180, -50, -18, 18, 0, 82, { top: '#ffffff', front: '#f8fafc', side: '#cbd5e1', stroke: '#94a3b8' }, 1.8);
+        body += drawBox3D(50, 180, -18, 18, 0, 82, { top: topC, front: color, side: sideC, stroke: sideC, opacity: 0.18 }, 1.8);
+        const pA = proj3D(-115, -18, 41), pB = proj3D(115, -18, 41);
+        body += `<text x="${pA.x}" y="${pA.y + 5}" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">${a}</text>`;
+        body += `<text x="${pB.x}" y="${pB.y + 5}" text-anchor="middle" font-size="16" font-weight="800" fill="${color}">${b}</text>`;
+        body += `<circle cx="243" cy="176" r="28" fill="${sideC}"/><circle cx="240" cy="173" r="28" fill="${color}"/>
+          <text x="240" y="182" text-anchor="middle" font-size="22" font-weight="800" fill="#ffffff">${symbol}</text>`;
         return `<svg viewBox="0 0 480 300" class="w-full h-full block">${defs}${body}</svg>`;
       }
 
-      // MODE 3: SPATIAL & MOVEMENT VISUAL AID (36 PREPOSITIONS)
+      // MODE 3: 3D SPATIAL & MOVEMENT VISUAL AID (36 PREPOSITIONS IN 3D)
       const prep = visual.prep;
       const subj = visual.subj || 'ball';
       const land = visual.land || 'box';
+      let body = drawFloor3D('#f8fafc');
 
-      let body = `
-        <rect width="480" height="300" fill="#f8fafc"/>
-        <rect x="0" y="212" width="480" height="88" fill="url(#floorGrad)"/>
-        <line x1="0" y1="212" x2="480" y2="212" stroke="#cbd5e1" stroke-width="1.5"/>
-      `;
-
-      // Spatial Place Layouts
       if (prep === 'on') {
-        body += drawLandmark(land, 240, 182, false, 1);
-        body += drawSubject(subj, 240, 128, 1);
+        const zTop = (land === 'table' || land === 'desk') ? 56 : (land === 'building' ? 82 : 46);
+        body += drawLandmark3D(land, 0, 0, 0, false, 1);
+        body += drawSubject3D(subj, 0, 0, zTop + 13, 1);
       } else if (prep === 'on top of') {
-        body += drawLandmark(land, 240, 188, false, 1);
-        body += `<line x1="240" y1="90" x2="240" y2="112" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrowHead)"/>`;
-        body += drawSubject(subj, 240, 132, 1);
+        const zTop = (land === 'table' || land === 'desk') ? 56 : (land === 'building' ? 82 : 46);
+        body += drawLandmark3D(land, 0, 0, 0, false, 1);
+        const topP = proj3D(0, 0, zTop + 56), landP = proj3D(0, 0, zTop + 26);
+        body += `<line x1="${topP.x}" y1="${topP.y}" x2="${landP.x}" y2="${landP.y}" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrowHead)"/>`;
+        body += drawSubject3D(subj, 0, 0, zTop + 14, 1);
       } else if (prep === 'in' || prep === 'inside') {
-        body += drawLandmark(land, 240, 182, true, 1.05);
-        body += `<g class="anim-float">${drawSubject(subj, 240, 174, 0.92)}</g>`;
-        if (land === 'box') {
-          body += `<rect x="196" y="182" width="88" height="38" rx="4" fill="#f59e0b" fill-opacity="0.86" stroke="#92400e" stroke-width="2"/>`;
-        }
+        const innerObj = drawSubject3D(subj, 0, 0, 18, 0.92);
+        body += drawLandmark3D(land, 0, 0, 0, true, 1.05, innerObj);
       } else if (prep === 'outside') {
-        body += drawLandmark(land, 186, 182, false, 1);
-        body += `<line x1="252" y1="184" x2="294" y2="184" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 326, 194, 1)}</g>`;
+        body += drawLandmark3D(land, -48, 6, 0, false, 1);
+        const p1 = proj3D(10, 0, 16), p2 = proj3D(58, 0, 16);
+        body += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="4 4"/>`;
+        body += drawSubject3D(subj, 84, -8, 16, 1);
       } else if (prep === 'under' || prep === 'underneath') {
         const useLand = land === 'box' ? 'table' : land;
-        body += drawLandmark(useLand, 240, 174, false, 1.1);
-        body += `<g class="anim-float">${drawSubject(subj, 240, 206, 0.96)}</g>`;
+        const innerUnder = drawSubject3D(subj, 0, 0, 15, 0.96);
+        body += drawLandmark3D(useLand, 0, 0, 0, false, 1.05, null, innerUnder);
       } else if (prep === 'below') {
-        body += drawLandmark(land, 240, 96, false, 0.9);
-        body += `<line x1="240" y1="138" x2="240" y2="180" stroke="#6366f1" stroke-width="2" stroke-dasharray="4 4"/>`;
-        body += `<text x="256" y="164" font-size="10" font-weight="700" fill="#6366f1">LOWER</text>`;
-        body += `<g class="anim-float">${drawSubject(subj, 240, 212, 0.98)}</g>`;
+        body += drawLandmark3D('shelf', 0, 16, 68, false, 0.92);
+        const p1 = proj3D(0, 6, 64), p2 = proj3D(0, 0, 26);
+        body += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#6366f1" stroke-width="2" stroke-dasharray="4 4"/>`;
+        body += `<text x="${p1.x + 12}" y="${(p1.y + p2.y)/2}" font-size="10" font-weight="800" fill="#6366f1">LOWER</text>`;
+        body += drawSubject3D(subj, 0, -8, 16, 0.98);
       } else if (prep === 'above') {
-        body += drawLandmark(land, 240, 192, false, 0.96);
-        body += `<line x1="240" y1="102" x2="240" y2="140" stroke="#6366f1" stroke-width="2" stroke-dasharray="4 4"/>`;
-        body += `<text x="256" y="125" font-size="10" font-weight="700" fill="#6366f1">GAP</text>`;
-        body += `<g class="anim-float">${drawSubject(subj, 240, 74, 0.98)}</g>`;
+        body += drawLandmark3D(land, 0, 0, 0, false, 0.96);
+        const p1 = proj3D(0, 0, 52), p2 = proj3D(0, 0, 96);
+        body += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#6366f1" stroke-width="2" stroke-dasharray="4 4"/>`;
+        body += `<text x="${p1.x + 12}" y="${(p1.y + p2.y)/2}" font-size="10" font-weight="800" fill="#6366f1">GAP</text>`;
+        body += `<g class="anim-float">${drawSubject3D(subj, 0, 0, 108, 0.98)}</g>`;
       } else if (prep === 'next to' || prep === 'beside') {
-        body += drawLandmark(land, 196, 182, false, 0.98);
-        body += `<g class="anim-float">${drawSubject(subj, 294, 198, 1)}</g>`;
+        body += drawLandmark3D(land, -34, 4, 0, false, 0.98);
+        body += drawSubject3D(subj, 58, -4, 16, 1);
       } else if (prep === 'near') {
-        body += drawLandmark(land, 172, 182, false, 0.95);
-        body += `<line x1="234" y1="196" x2="288" y2="196" stroke="#6366f1" stroke-width="2" stroke-dasharray="4 3"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 318, 196, 0.98)}</g>`;
+        body += drawLandmark3D(land, -58, 10, 0, false, 0.95);
+        const p1 = proj3D(-8, 4, 14), p2 = proj3D(52, -4, 14);
+        body += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#6366f1" stroke-width="2" stroke-dasharray="4 3"/>`;
+        body += drawSubject3D(subj, 78, -6, 16, 0.98);
       } else if (prep === 'far from') {
-        body += drawLandmark(land, 98, 184, false, 0.85);
-        body += `<line x1="156" y1="192" x2="354" y2="192" stroke="#6366f1" stroke-width="2.2" stroke-dasharray="6 5"/>`;
-        body += `<text x="255" y="182" text-anchor="middle" font-size="10" font-weight="800" fill="#6366f1">LONG DISTANCE</text>`;
-        body += `<g class="anim-float">${drawSubject(subj, 392, 192, 0.95)}</g>`;
+        body += drawLandmark3D(land, -125, -20, 0, false, 0.85);
+        const p1 = proj3D(-72, -10, 12), p2 = proj3D(135, 86, 12);
+        body += `<line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#6366f1" stroke-width="2.2" stroke-dasharray="6 5"/>`;
+        body += `<text x="${(p1.x + p2.x)/2}" y="${(p1.y + p2.y)/2 - 10}" text-anchor="middle" font-size="10" font-weight="800" fill="#6366f1">FAR</text>`;
+        body += drawSubject3D(subj, 162, 92, 16, 0.95);
       } else if (prep === 'between') {
-        body += drawLandmark(land, 128, 182, false, 0.86);
-        body += drawLandmark(land, 352, 182, false, 0.86);
-        body += `<g class="anim-float">${drawSubject(subj, 240, 192, 1.04)}</g>`;
+        body += drawLandmark3D(land, -98, 6, 0, false, 0.82);
+        body += drawLandmark3D(land, 98, 6, 0, false, 0.82);
+        body += drawSubject3D(subj, 0, 2, 16, 1.02);
       } else if (prep === 'among') {
-        body += drawLandmark(land, 134, 152, false, 0.68);
-        body += drawLandmark(land, 344, 152, false, 0.68);
-        body += drawLandmark(land, 240, 118, false, 0.68);
-        body += `<g class="anim-float">${drawSubject(subj, 240, 192, 1.02)}</g>`;
-        body += drawLandmark(land, 152, 224, false, 0.68);
-        body += drawLandmark(land, 328, 224, false, 0.68);
+        body += drawLandmark3D(land, -85, 58, 0, false, 0.65);
+        body += drawLandmark3D(land, 85, 58, 0, false, 0.65);
+        body += drawLandmark3D(land, 0, 72, 0, false, 0.65);
+        body += drawSubject3D(subj, 0, 10, 16, 1.02);
+        body += drawLandmark3D(land, -74, -42, 0, false, 0.65);
+        body += drawLandmark3D(land, 74, -42, 0, false, 0.65);
       } else if (prep === 'behind') {
-        body += `<g class="anim-float">${drawSubject(subj, 276, 146, 0.96)}</g>`;
-        body += drawLandmark(land, 232, 182, false, 1.02);
+        // True 3D Z-order: draw subject behind at y=74 FIRST, then draw 3D landmark in front!
+        body += drawSubject3D(subj, 20, 74, 18, 0.98);
+        body += drawLandmark3D(land, -8, -4, 0, false, 1.0);
       } else if (prep === 'in front of') {
-        body += drawLandmark(land, 240, 166, false, 0.98);
-        body += `<g class="anim-float">${drawSubject(subj, 234, 228, 1.06)}</g>`;
+        // True 3D Z-order: draw 3D landmark FIRST, then subject closer & larger in front at y=-72!
+        body += drawLandmark3D(land, 0, 14, 0, false, 0.98);
+        body += drawSubject3D(subj, -8, -72, 16, 1.04);
       } else if (prep === 'opposite') {
-        body += drawLandmark(land, 344, 182, false, 0.92);
-        body += `<path d="M180 184 L282 184" stroke="#6366f1" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#arrowHead)" marker-start="url(#arrowHead)"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 136, 184, 1.04)}</g>`;
+        body += drawLandmark3D(land, 100, 16, 0, false, 0.9);
+        const p1 = proj3D(-64, -10, 18), p2 = proj3D(42, 12, 18);
+        body += `<path d="M${p1.x} ${p1.y} L${p2.x} ${p2.y}" stroke="#6366f1" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#arrowHead)" marker-start="url(#arrowHead)"/>`;
+        body += drawSubject3D(subj, -100, -14, 16, 1.02);
       } else if (prep === 'against') {
-        body += drawLandmark(land, 278, 178, false, 1.02);
-        body += `<g transform="rotate(14 238 190)">${drawSubject(subj, 238, 190, 1)}</g>`;
+        body += drawLandmark3D('wall', 42, 6, 0, false, 1);
+        body += drawSubject3D(subj, 12, -2, 16, 1);
       } else if (prep === 'at') {
-        body += drawLandmark(land, 256, 180, false, 0.96);
-        body += `<path d="M188 118 C176 118 168 128 168 140 C168 156 188 176 188 176 C188 176 208 156 208 140 C208 128 200 118 188 118 Z" fill="#e11d48" opacity="0.2"/>`;
-        body += `<circle cx="188" cy="140" r="6" fill="#e11d48"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 188, 198, 0.96)}</g>`;
+        body += drawLandmark3D(land, 26, 12, 0, false, 0.96);
+        const mp = proj3D(-56, -8, 16);
+        body += `<path d="M${mp.x} ${mp.y - 68} C${mp.x - 12} ${mp.y - 68} ${mp.x - 20} ${mp.y - 58} ${mp.x - 20} ${mp.y - 46} C${mp.x - 20} ${mp.y - 30} ${mp.x} ${mp.y - 12} ${mp.x} ${mp.y - 12} C${mp.x} ${mp.y - 12} ${mp.x + 20} ${mp.y - 30} ${mp.x + 20} ${mp.y - 46} C${mp.x + 20} ${mp.y - 58} ${mp.x + 12} ${mp.y - 68} ${mp.x} ${mp.y - 68} Z" fill="#e11d48" opacity="0.22"/><circle cx="${mp.x}" cy="${mp.y - 46}" r="5.5" fill="#e11d48"/>`;
+        body += drawSubject3D(subj, -56, -8, 16, 0.96);
       }
-      // Movement Layouts
+      // 3D Movement Layouts
       else if (prep === 'into') {
-        body += drawLandmark(land, 278, 184, true, 1.04);
-        body += `<path d="M124 92 Q204 68 274 166" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 128, 94, 0.94)}</g>`;
-        if (land === 'box') body += `<rect x="234" y="184" width="88" height="36" rx="4" fill="#f59e0b" fill-opacity="0.86" stroke="#92400e" stroke-width="2"/>`;
+        const pStart = proj3D(-105, -10, 88), pCtrl = proj3D(-25, 0, 120), pEnd = proj3D(34, 0, 26);
+        body += drawLandmark3D(land, 38, 0, 0, true, 1.04, `<path d="M${pStart.x} ${pStart.y} Q${pCtrl.x} ${pCtrl.y} ${pEnd.x} ${pEnd.y}" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`);
+        body += drawSubject3D(subj, -105, -10, 88, 0.94);
       } else if (prep === 'out of') {
-        body += drawLandmark(land, 192, 184, true, 1.04);
-        body += `<path d="M196 168 Q254 74 348 96" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
-        if (land === 'box') body += `<rect x="148" y="184" width="88" height="36" rx="4" fill="#f59e0b" fill-opacity="0.86" stroke="#92400e" stroke-width="2"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 350, 96, 0.94)}</g>`;
+        const pStart = proj3D(-40, 0, 26), pCtrl = proj3D(25, 0, 120), pEnd = proj3D(105, -8, 86);
+        body += drawLandmark3D(land, -44, 0, 0, true, 1.04, `<path d="M${pStart.x} ${pStart.y} Q${pCtrl.x} ${pCtrl.y} ${pEnd.x} ${pEnd.y}" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`);
+        body += drawSubject3D(subj, 105, -8, 86, 0.94);
       } else if (prep === 'onto') {
-        body += drawLandmark(land, 278, 186, false, 1);
-        body += `<path d="M116 202 Q190 76 276 136" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 118, 196, 0.94)}</g>`;
+        body += drawLandmark3D(land, 42, 0, 0, false, 1);
+        const p1 = proj3D(-110, -10, 16), pc = proj3D(-35, 0, 120), p2 = proj3D(42, 0, 58);
+        body += `<path d="M${p1.x} ${p1.y} Q${pc.x} ${pc.y} ${p2.x} ${p2.y}" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
+        body += drawSubject3D(subj, -110, -10, 16, 0.94);
       } else if (prep === 'off') {
-        body += drawLandmark(land, 184, 186, false, 1);
-        body += `<path d="M194 140 Q288 106 352 204" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 348, 200, 0.94)}</g>`;
+        body += drawLandmark3D(land, -46, 0, 0, false, 1);
+        const p1 = proj3D(-46, 0, 58), pc = proj3D(35, 0, 110), p2 = proj3D(108, -10, 16);
+        body += `<path d="M${p1.x} ${p1.y} Q${pc.x} ${pc.y} ${p2.x} ${p2.y}" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
+        body += drawSubject3D(subj, 108, -10, 16, 0.94);
       } else if (prep === 'over') {
-        body += drawLandmark(land, 240, 186, false, 0.96);
-        body += `<path d="M88 206 Q240 36 392 202" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 240, 96, 0.95)}</g>`;
+        body += drawLandmark3D(land, 0, 0, 0, false, 0.96);
+        const p1 = proj3D(-135, 0, 16), pc = proj3D(0, 0, 155), p2 = proj3D(135, 0, 16);
+        body += `<path d="M${p1.x} ${p1.y} Q${pc.x} ${pc.y} ${p2.x} ${p2.y}" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
+        body += drawSubject3D(subj, 0, 0, 96, 0.95);
       } else if (prep === 'through') {
-        body += drawLandmark('tunnel', 240, 186, false, 1.08);
-        body += `<path d="M62 194 L196 194" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash"/>`;
-        body += `<path d="M280 194 L416 194" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 382, 194, 0.94)}</g>`;
+        const p1 = proj3D(-155, -2, 18), p2 = proj3D(-46, -2, 18), p3 = proj3D(46, -2, 18), p4 = proj3D(155, -2, 18);
+        body += `<path d="M${p1.x} ${p1.y} L${p2.x} ${p2.y}" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash"/>`;
+        body += drawLandmark3D('tunnel', 0, 0, 0, false, 1.04);
+        body += `<path d="M${p3.x} ${p3.y} L${p4.x} ${p4.y}" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
+        body += drawSubject3D(subj, 130, -2, 18, 0.94);
       } else if (prep === 'across') {
-        body += drawLandmark(land === 'box' ? 'bridge' : land, 240, 190, false, 1.15);
-        body += `<path d="M84 152 L396 152" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 240, 150, 0.94)}</g>`;
+        body += drawLandmark3D(land === 'box' ? 'bridge' : land, 0, 0, 0, false, 1.05);
+        const p1 = proj3D(-125, -4, 34), p2 = proj3D(125, -4, 34);
+        body += `<path d="M${p1.x} ${p1.y} L${p2.x} ${p2.y}" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
+        body += drawSubject3D(subj, 0, -4, 34, 0.94);
       } else if (prep === 'along') {
-        body += drawLandmark(land === 'box' ? 'fence' : land, 240, 196, false, 1.3);
-        body += `<path d="M74 146 L404 146" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 178, 144, 0.94)}</g>`;
+        body += drawLandmark3D(land === 'box' ? 'fence' : land, 0, 14, 0, false, 1.12);
+        const p1 = proj3D(-135, -36, 16), p2 = proj3D(135, -36, 16);
+        body += `<path d="M${p1.x} ${p1.y} L${p2.x} ${p2.y}" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
+        body += drawSubject3D(subj, -42, -36, 16, 0.94);
       } else if (prep === 'around') {
-        body += `<ellipse cx="240" cy="176" rx="136" ry="62" fill="none" stroke="#4f46e5" stroke-width="3.2" class="anim-dash" marker-end="url(#arrowHead)"/>`;
-        body += drawLandmark(land, 240, 178, false, 0.88);
-        body += `<g class="anim-float">${drawSubject(subj, 368, 166, 0.92)}</g>`;
+        // Back arc -> 3D landmark -> front arc!
+        const pL = proj3D(-115, 0, 18), pR = proj3D(115, 0, 18), pBack = proj3D(0, 62, 18), pFront = proj3D(0, -62, 18);
+        body += `<path d="M${pL.x} ${pL.y} Q${pBack.x} ${pBack.y - 18} ${pR.x} ${pR.y}" fill="none" stroke="#4f46e5" stroke-width="3.2" class="anim-dash"/>`;
+        body += drawLandmark3D(land, 0, 0, 0, false, 0.88);
+        body += `<path d="M${pR.x} ${pR.y} Q${pFront.x} ${pFront.y + 18} ${pL.x} ${pL.y}" fill="none" stroke="#4f46e5" stroke-width="3.2" class="anim-dash" marker-end="url(#arrowHead)"/>`;
+        body += drawSubject3D(subj, 112, -10, 18, 0.92);
       } else if (prep === 'past') {
-        body += drawLandmark(land, 224, 152, false, 0.86);
-        body += `<path d="M68 220 L414 220" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 356, 218, 0.95)}</g>`;
+        body += drawLandmark3D(land, -10, 32, 0, false, 0.86);
+        const p1 = proj3D(-145, -38, 16), p2 = proj3D(145, -38, 16);
+        body += `<path d="M${p1.x} ${p1.y} L${p2.x} ${p2.y}" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
+        body += drawSubject3D(subj, 95, -38, 16, 0.95);
       } else if (prep === 'up') {
-        body += drawLandmark(land === 'box' ? 'stairs' : land, 240, 188, false, 1.12);
-        body += `<path d="M126 218 L342 104" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 232, 148, 0.92)}</g>`;
+        body += drawLandmark3D(land === 'box' ? 'stairs' : land, 0, 0, 0, false, 1.04);
+        const p1 = proj3D(-100, -14, 18), p2 = proj3D(86, -14, 86);
+        body += `<path d="M${p1.x} ${p1.y} L${p2.x} ${p2.y}" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
+        body += drawSubject3D(subj, 0, -14, 58, 0.92);
       } else if (prep === 'down') {
-        body += drawLandmark(land === 'box' ? 'stairs' : land, 240, 188, false, 1.12);
-        body += `<path d="M342 104 L126 218" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 232, 148, 0.92)}</g>`;
+        body += drawLandmark3D(land === 'box' ? 'stairs' : land, 0, 0, 0, false, 1.04);
+        const p1 = proj3D(86, -14, 86), p2 = proj3D(-100, -14, 18);
+        body += `<path d="M${p1.x} ${p1.y} L${p2.x} ${p2.y}" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
+        body += drawSubject3D(subj, 0, -14, 58, 0.92);
       } else if (prep === 'toward') {
-        body += drawLandmark(land, 354, 184, false, 0.94);
-        body += `<path d="M112 186 L286 186" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 114, 186, 0.96)}</g>`;
+        body += drawLandmark3D(land, 108, 0, 0, false, 0.94);
+        const p1 = proj3D(-115, 0, 18), p2 = proj3D(45, 0, 18);
+        body += `<path d="M${p1.x} ${p1.y} L${p2.x} ${p2.y}" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
+        body += drawSubject3D(subj, -115, 0, 18, 0.96);
       } else if (prep === 'away from') {
-        body += drawLandmark(land, 122, 184, false, 0.94);
-        body += `<path d="M192 186 L378 186" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 366, 186, 0.96)}</g>`;
+        body += drawLandmark3D(land, -108, 0, 0, false, 0.94);
+        const p1 = proj3D(-45, 0, 18), p2 = proj3D(125, 0, 18);
+        body += `<path d="M${p1.x} ${p1.y} L${p2.x} ${p2.y}" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
+        body += drawSubject3D(subj, 115, 0, 18, 0.96);
       } else if (prep === 'to') {
-        body += drawLandmark(land, 358, 182, false, 0.92);
-        body += `<circle cx="358" cy="116" r="10" fill="#16a34a"/>`;
-        body += `<path d="M104 188 L302 188" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 108, 188, 0.95)}</g>`;
+        body += drawLandmark3D(land, 112, 0, 0, false, 0.92);
+        const gp = proj3D(112, 0, 74);
+        body += `<circle cx="${gp.x}" cy="${gp.y}" r="10" fill="#16a34a"/>`;
+        const p1 = proj3D(-118, 0, 18), p2 = proj3D(54, 0, 18);
+        body += `<path d="M${p1.x} ${p1.y} L${p2.x} ${p2.y}" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
+        body += drawSubject3D(subj, -115, 0, 18, 0.95);
       } else if (prep === 'from') {
-        body += drawLandmark(land, 118, 182, false, 0.92);
-        body += `<circle cx="118" cy="116" r="10" fill="#e11d48"/>`;
-        body += `<path d="M180 188 L382 188" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
-        body += `<g class="anim-float">${drawSubject(subj, 376, 188, 0.95)}</g>`;
+        body += drawLandmark3D(land, -112, 0, 0, false, 0.92);
+        const gp = proj3D(-112, 0, 74);
+        body += `<circle cx="${gp.x}" cy="${gp.y}" r="10" fill="#e11d48"/>`;
+        const p1 = proj3D(-54, 0, 18), p2 = proj3D(125, 0, 18);
+        body += `<path d="M${p1.x} ${p1.y} L${p2.x} ${p2.y}" fill="none" stroke="#4f46e5" stroke-width="3.4" class="anim-dash" marker-end="url(#arrowHead)"/>`;
+        body += drawSubject3D(subj, 118, 0, 18, 0.95);
       }
 
       // Optional interactive hotspots in Lesson Lab for Place mode
       if (interactiveHotspots) {
-        const spots = [
-          { id: 'above', x: 240, y: 40, label: 'above' },
-          { id: 'on', x: 180, y: 112, label: 'on' },
-          { id: 'in', x: 240, y: 184, label: 'in' },
-          { id: 'next to', x: 344, y: 196, label: 'next to' },
-          { id: 'behind', x: 314, y: 118, label: 'behind' },
-          { id: 'in front of', x: 240, y: 262, label: 'in front of' },
-          { id: 'under', x: 118, y: 215, label: 'under' },
-          { id: 'between', x: 84, y: 118, label: 'between' }
+        const spots3D = [
+          { id: 'above', wx: 0, wy: 0, wz: 118, label: 'above' },
+          { id: 'on', wx: -56, wy: 0, wz: 64, label: 'on' },
+          { id: 'in', wx: 0, wy: 0, wz: 16, label: 'in' },
+          { id: 'next to', wx: 86, wy: -4, wz: 16, label: 'next to' },
+          { id: 'behind', wx: 44, wy: 76, wz: 22, label: 'behind' },
+          { id: 'in front of', wx: -10, wy: -78, wz: 10, label: 'in front of' },
+          { id: 'under', wx: -115, wy: -10, wz: 12, label: 'under' },
+          { id: 'between', wx: -145, wy: 56, wz: 18, label: 'between' }
         ];
-        spots.forEach(h => {
+        spots3D.forEach(h => {
+          const sp = proj3D(h.wx, h.wy, h.wz);
           const active = h.id === prep;
           body += `
-            <g class="hotspot-btn" data-hotspot="${h.id}" opacity="${active ? '1' : '0.68'}">
-              <circle cx="${h.x}" cy="${h.y}" r="${active ? 10 : 7.5}" fill="${active ? '#4f46e5' : '#ffffff'}" stroke="#4f46e5" stroke-width="2"/>
-              <circle cx="${h.x}" cy="${h.y}" r="2.8" fill="${active ? '#ffffff' : '#4f46e5'}"/>
-              <rect x="${h.x - 32}" y="${h.y + 12}" width="64" height="16" rx="8" fill="${active ? '#4f46e5' : '#ffffff'}" fill-opacity="0.92" stroke="${active ? '#4f46e5' : '#cbd5e1'}" stroke-width="1"/>
-              <text x="${h.x}" y="${h.y + 23}" text-anchor="middle" font-size="9.2" font-weight="700" fill="${active ? '#ffffff' : '#334155'}">${h.label}</text>
+            <g class="hotspot-btn" data-hotspot="${h.id}" opacity="${active ? '1' : '0.72'}">
+              <circle cx="${sp.x}" cy="${sp.y}" r="${active ? 10 : 7.5}" fill="${active ? '#4f46e5' : '#ffffff'}" stroke="#4f46e5" stroke-width="2"/>
+              <circle cx="${sp.x}" cy="${sp.y}" r="2.8" fill="${active ? '#ffffff' : '#4f46e5'}"/>
+              <rect x="${sp.x - 32}" y="${sp.y + 12}" width="64" height="16" rx="8" fill="${active ? '#4f46e5' : '#ffffff'}" fill-opacity="0.94" stroke="${active ? '#4f46e5' : '#cbd5e1'}" stroke-width="1"/>
+              <text x="${sp.x}" y="${sp.y + 23}" text-anchor="middle" font-size="9.2" font-weight="700" fill="${active ? '#ffffff' : '#334155'}">${h.label}</text>
             </g>
           `;
         });
@@ -1365,22 +1804,54 @@
       document.getElementById('prep-index-label').textContent = idx >= 0 ? `${idx + 1} of ${filteredPreps.length}` : `${PREPOSITIONS.indexOf(current) + 1} of ${PREPOSITIONS.length}`;
     }
 
-    // ==================== TAB 2: PLACE THE OBJECT GAME ====================
-    const SPOT_ZONES = [
-      { id: 'on', x: 240, y: 122 },
-      { id: 'above', x: 240, y: 48 },
-      { id: 'in', x: 240, y: 178 },
-      { id: 'next to', x: 326, y: 196 },
-      { id: 'behind', x: 298, y: 128 },
-      { id: 'in front of', x: 240, y: 254 },
-      { id: 'under', x: 118, y: 212 },
-      { id: 'between', x: 96, y: 120 },
-      { id: 'far from', x: 422, y: 196 },
-      { id: 'outside', x: 374, y: 120 }
+    // ==================== TAB 2: 3D PLACE, MOVEMENT & TIME CHALLENGE ====================
+    const SPOT_ROUNDS_POOL = [
+      // PLACE (10 rounds on unified 3D Perspective Room)
+      { id: 'on', cat: 'place', stage: 'place3d', prompt: 'Place the 3D ball <b>on</b> the wooden crate.', wx: 0, wy: 0, wz: 59, note: 'resting directly on the 3D crate\'s top surface' },
+      { id: 'above', cat: 'place', stage: 'place3d', prompt: 'Place the 3D ball <b>above</b> the wooden crate (floating higher).', wx: 0, wy: 0, wz: 118, note: 'hovering in 3D space above the crate' },
+      { id: 'in', cat: 'place', stage: 'place3d', prompt: 'Place the 3D ball <b>in</b> the open 3D container.', wx: 145, wy: -18, wz: 18, note: 'sitting inside the open 3D container' },
+      { id: 'behind', cat: 'place', stage: 'place3d', prompt: 'Place the 3D ball <b>behind</b> the wooden crate.', wx: 22, wy: 76, wz: 18, note: 'tucked behind the 3D crate' },
+      { id: 'in front of', cat: 'place', stage: 'place3d', prompt: 'Place the 3D ball <b>in front of</b> the wooden crate.', wx: -10, wy: -72, wz: 15, note: 'closer to you in front of the 3D crate' },
+      { id: 'next to', cat: 'place', stage: 'place3d', prompt: 'Place the 3D ball <b>next to</b> the wooden crate.', wx: 68, wy: 0, wz: 15, note: 'immediately beside the 3D crate' },
+      { id: 'under', cat: 'place', stage: 'place3d', prompt: 'Place the 3D ball <b>under</b> the 3D table.', wx: -145, wy: -8, wz: 15, note: 'tucked underneath the 3D tabletop' },
+      { id: 'between', cat: 'place', stage: 'place3d', prompt: 'Place the 3D ball <b>between</b> the two back crates.', wx: -125, wy: 84, wz: 16, note: 'centered in the gap between the two 3D crates' },
+      { id: 'against', cat: 'place', stage: 'place3d', prompt: 'Place the 3D ball <b>against</b> the 3D brick wall.', wx: 108, wy: 74, wz: 16, note: 'pressing right up against the 3D wall' },
+      { id: 'far from', cat: 'place', stage: 'place3d', prompt: 'Place the 3D ball <b>far from</b> the center crate (back-right corner).', wx: 185, wy: 96, wz: 16, note: 'placed far away in the back corner of the 3D room' },
+
+      // MOVEMENT (12 rounds across 2 crisp 3D Movement Stages)
+      { id: 'into', cat: 'movement', stage: 'move_a', prompt: 'Tap the 3D path where the ball drops <b>into</b> the open crate.', note: 'entering from outside to the inside of the 3D crate' },
+      { id: 'out of', cat: 'movement', stage: 'move_a', prompt: 'Tap the 3D path where the ball bounces <b>out of</b> the open crate.', note: 'exiting from inside to outside the 3D crate' },
+      { id: 'over', cat: 'movement', stage: 'move_a', prompt: 'Tap the 3D path where the ball leaps <b>over</b> the 3D fence.', note: 'arcing up and clearing the top of the 3D fence' },
+      { id: 'through', cat: 'movement', stage: 'move_a', prompt: 'Tap the 3D path where the ball rolls <b>through</b> the 3D tunnel.', note: 'entering one end of the 3D tunnel and exiting the other' },
+      { id: 'across', cat: 'movement', stage: 'move_a', prompt: 'Tap the 3D path where the ball travels <b>across</b> the 3D bridge.', note: 'crossing from one side of the 3D bridge to the other' },
+      { id: 'around', cat: 'movement', stage: 'move_a', prompt: 'Tap the 3D path where the ball loops <b>around</b> the 3D box.', note: 'curving in a loop around the outside of the 3D box' },
+
+      { id: 'up', cat: 'movement', stage: 'move_b', prompt: 'Tap the 3D path where the ball climbs <b>up</b> the 3D stairs.', note: 'moving upward to higher steps on the 3D staircase' },
+      { id: 'down', cat: 'movement', stage: 'move_b', prompt: 'Tap the 3D path where the ball rolls <b>down</b> the 3D stairs.', note: 'moving downward to lower steps on the 3D staircase' },
+      { id: 'onto', cat: 'movement', stage: 'move_b', prompt: 'Tap the 3D path where the ball hops <b>onto</b> the 3D crate.', note: 'landing directly on top of the 3D crate surface' },
+      { id: 'off', cat: 'movement', stage: 'move_b', prompt: 'Tap the 3D path where the ball rolls <b>off</b> the 3D crate.', note: 'leaving and dropping off the top of the 3D crate' },
+      { id: 'toward', cat: 'movement', stage: 'move_b', prompt: 'Tap the 3D path where the ball moves <b>toward</b> the 3D wall.', note: 'moving closer in the direction of the 3D wall' },
+      { id: 'away from', cat: 'movement', stage: 'move_b', prompt: 'Tap the 3D path where the ball rolls <b>away from</b> the 3D wall.', note: 'moving farther in the opposite direction of the 3D wall' },
+
+      // TIME (10 rounds across 2 crisp 3D Time Stages)
+      { id: 'before', cat: 'time', stage: 'time_line', prompt: 'Tap the 3D timeline spot that happens <b>before</b> 3:00 PM.', note: 'to the left (earlier) than the 3:00 PM pillar' },
+      { id: 'after', cat: 'time', stage: 'time_line', prompt: 'Tap the 3D timeline spot that happens <b>after</b> 3:00 PM.', note: 'to the right (later) than the 3:00 PM pillar' },
+      { id: 'during', cat: 'time', stage: 'time_line', prompt: 'Tap the 3D zone that happens <b>during</b> the 3:00–5:00 Class.', note: 'inside the active Class block on the 3D timeline' },
+      { id: 'until', cat: 'time', stage: 'time_line', prompt: 'Tap the 3D marker showing continuing <b>until</b> 5:00 PM (stop point).', note: 'the continuous bar ending right at the 5:00 PM stop barrier' },
+      { id: 'since', cat: 'time', stage: 'time_line', prompt: 'Tap the 3D arrow starting <b>since</b> 1:00 PM and continuing forward.', note: 'originating at 1:00 PM and extending forward' },
+      { id: 'for', cat: 'time', stage: 'time_line', prompt: 'Tap the 3D block measuring duration (<b>for</b> 2 hours).', note: 'the measured 2-hour length span' },
+      { id: 'by', cat: 'time', stage: 'time_line', prompt: 'Tap the 3D deadline flag meaning anytime <b>by</b> 5:00 PM.', note: 'the deadline gate at 5:00 PM' },
+
+      { id: 'at', cat: 'time', stage: 'time_desk', prompt: 'Tap the 3D item you pair with <b>at</b> (exact clock time).', note: 'exact clock times like 7:30 AM use "at"' },
+      { id: 'on', cat: 'time', stage: 'time_desk', prompt: 'Tap the 3D item you pair with <b>on</b> (specific day/date).', note: 'specific days like Monday use "on"' },
+      { id: 'in', cat: 'time', stage: 'time_desk', prompt: 'Tap the 3D item you pair with <b>in</b> (month/year/season).', note: 'months and longer periods like December use "in"' }
     ];
 
     function initSpotGame() {
-      state.spotQueue = shuffleArray(SPOT_ZONES.map(z => z.id));
+      let pool = state.spotCat === 'all'
+        ? shuffleArray(SPOT_ROUNDS_POOL).slice(0, 15)
+        : shuffleArray(SPOT_ROUNDS_POOL.filter(r => r.cat === state.spotCat));
+      state.spotQueue = pool;
       state.spotIndex = 0;
       state.spotStreak = 0;
       state.spotAnswered = false;
@@ -1389,60 +1860,234 @@
     }
 
     function renderSpotGame() {
-      const targetId = state.spotQueue[state.spotIndex];
+      const round = state.spotQueue[state.spotIndex];
       document.getElementById('spot-round').textContent = state.spotIndex + 1;
+      document.getElementById('spot-total').textContent = state.spotQueue.length;
       document.getElementById('spot-streak').textContent = state.spotStreak;
 
-      const targetObj = targetId === 'under' ? 'the table' : targetId === 'between' ? 'the two boxes' : 'the box';
-      document.getElementById('spot-prompt').innerHTML =
-        `Tap the right spot: Place the ball <span class="px-2 py-0.5 rounded-lg bg-indigo-600 text-white font-extrabold">${targetId}</span> ${targetObj}.`;
+      document.querySelectorAll('.spot-cat-btn').forEach(btn => {
+        const active = btn.dataset.spotcat === state.spotCat;
+        btn.className = active
+          ? 'spot-cat-btn px-3 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white shadow-xs transition'
+          : 'spot-cat-btn px-3 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition';
+      });
 
-      let svg = `
+      const badgeLabels = { place: '3D Place Mission', movement: '3D Movement Mission', time: '3D Time Mission' };
+      document.getElementById('spot-mode-badge').textContent = badgeLabels[round.cat] || 'Mission';
+      document.getElementById('spot-prompt').innerHTML = round.prompt;
+
+      const defs = `
         <defs>
           <radialGradient id="spotBallGrad" cx="35%" cy="30%" r="70%">
-            <stop offset="0%" stop-color="#fb7185"/><stop offset="55%" stop-color="#e11d48"/><stop offset="100%" stop-color="#9f1239"/>
+            <stop offset="0%" stop-color="#fda4af"/><stop offset="50%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/>
           </radialGradient>
+          <radialGradient id="ballGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fda4af"/><stop offset="50%" stop-color="#e11d48"/><stop offset="100%" stop-color="#881337"/>
+          </radialGradient>
+          <marker id="spotArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4f46e5"/>
+          </marker>
+          <marker id="spotArrowOk" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#16a34a"/>
+          </marker>
+          <marker id="spotArrowBad" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#e11d48"/>
+          </marker>
+          <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.72"/><stop offset="100%" stop-color="#f8fafc" stop-opacity="0.18"/>
+          </linearGradient>
         </defs>
-        <rect width="480" height="300" fill="#f8fafc"/>
-        <rect x="0" y="212" width="480" height="88" fill="#e2e8f0" opacity="0.45"/>
-        <line x1="0" y1="212" x2="480" y2="212" stroke="#cbd5e1" stroke-width="1.5"/>
-        <g opacity="0.92">
-          <rect x="78" y="176" width="80" height="10" rx="3" fill="#d97706" stroke="#92400e" stroke-width="1.5"/>
-          <rect x="86" y="186" width="7" height="44" fill="#b45309"/>
-          <rect x="143" y="186" width="7" height="44" fill="#b45309"/>
-          <text x="118" y="168" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">TABLE</text>
-        </g>
-        <g opacity="0.92">
-          <rect x="44" y="102" width="32" height="34" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="1.6"/>
-          <rect x="116" y="102" width="32" height="34" rx="4" fill="#f59e0b" stroke="#92400e" stroke-width="1.6"/>
-          <text x="96" y="94" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">TWO BOXES</text>
-        </g>
-        ${drawLandmark('box', 240, 178, true, 1.05)}
       `;
 
-      SPOT_ZONES.forEach(z => {
-        let fill = '#ffffff';
-        let stroke = '#6366f1';
+      let svg = drawFloor3D('#f8fafc');
+      let zones = [];
+
+      if (round.stage === 'place3d') {
+        const placeZones = SPOT_ROUNDS_POOL.filter(r => r.stage === 'place3d');
+        const clickedZoneObj = state.spotAnswered ? placeZones.find(z => z.id === state.spotClickedZone) : null;
+        const ballHtml = clickedZoneObj ? drawSubject3D('ball', clickedZoneObj.wx, clickedZoneObj.wy, clickedZoneObj.wz, 0.92) : '';
+
+        // 1. Back-row 3D landmarks (Twin Boxes for BETWEEN, Brick Wall for AGAINST)
+        svg += drawLandmark3D('box', -164, 84, 0, false, 0.62);
+        if (clickedZoneObj && clickedZoneObj.id === 'between') svg += ballHtml;
+        svg += drawLandmark3D('box', -86, 84, 0, false, 0.62);
+        svg += `<text x="${proj3D(-125, 84, 42).x}" y="${proj3D(-125, 84, 42).y}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#64748b">TWO BOXES</text>`;
+
+        if (clickedZoneObj && clickedZoneObj.id === 'far from') svg += ballHtml;
+        svg += drawLandmark3D('wall', 132, 74, 0, false, 0.78);
+        if (clickedZoneObj && clickedZoneObj.id === 'against') svg += ballHtml;
+
+        // 2. Center-back ball if BEHIND is selected (drawn BEFORE center 3D box!)
+        if (clickedZoneObj && clickedZoneObj.id === 'behind') svg += ballHtml;
+
+        // 3. Mid-row 3D landmarks: Table (left) + Center Closed Crate + Open Container (right)
+        svg += drawTable3D(-145, -8, 92, 50, 52, (clickedZoneObj && clickedZoneObj.id === 'under') ? ballHtml : '');
+        svg += `<text x="${proj3D(-145, -8, 62).x}" y="${proj3D(-145, -8, 62).y}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#64748b">3D TABLE</text>`;
+
+        svg += drawLandmark3D('box', 0, 0, 0, false, 0.96);
+        svg += drawOpenCrate3D(145, -18, 56, 42, 40, (clickedZoneObj && clickedZoneObj.id === 'in') ? ballHtml : '', true);
+
+        // 4. Front/top/side balls (drawn AFTER center crate for accurate 3D occlusion!)
+        if (clickedZoneObj && ['on', 'above', 'in front of', 'next to'].includes(clickedZoneObj.id)) {
+          svg += ballHtml;
+        }
+
+        zones = placeZones.map(z => {
+          const sp = proj3D(z.wx, z.wy, z.wz);
+          return { id: z.id, x: sp.x, y: sp.y };
+        });
+      } else if (round.stage === 'move_a') {
+        // 3D Movement Arena A: Open Crate (left), Tunnel (back-center), Fence (center-front), Bridge (right)
+        const pInto1 = proj3D(-178, -22, 78), pIntoC = proj3D(-146, -20, 108), pInto2 = proj3D(-122, -14, 24);
+        const pOut1 = proj3D(-116, -14, 24), pOutC = proj3D(-72, -14, 104), pOut2 = proj3D(-42, -18, 72);
+        const pOver1 = proj3D(-48, -32, 16), pOverC = proj3D(0, -32, 114), pOver2 = proj3D(48, -32, 16);
+        const pThr1 = proj3D(-72, 78, 22), pThr2 = proj3D(72, 78, 22);
+        const pAcr1 = proj3D(88, -14, 26), pAcr2 = proj3D(188, -14, 26);
+        const pArnL = proj3D(-44, 24, 14), pArnR = proj3D(44, 24, 14), pArnB = proj3D(0, 56, 14), pArnF = proj3D(0, -2, 14);
+
+        svg += drawLandmark3D('tunnel', 0, 78, 0, false, 0.72);
+        svg += drawLandmark3D('bridge', 138, -14, 0, false, 0.56);
+        svg += drawOpenCrate3D(-122, -14, 60, 44, 42, '', false);
+        svg += drawLandmark3D('fence', 0, -32, 0, false, 0.7);
+
+        const paths = [
+          { id: 'into', d: `M${pInto1.x} ${pInto1.y} Q${pIntoC.x} ${pIntoC.y} ${pInto2.x} ${pInto2.y}`, hx: pInto1.x, hy: pInto1.y, bx: -146, by: -20, bz: 82 },
+          { id: 'out of', d: `M${pOut1.x} ${pOut1.y} Q${pOutC.x} ${pOutC.y} ${pOut2.x} ${pOut2.y}`, hx: pOut2.x, hy: pOut2.y, bx: -54, by: -16, bz: 74 },
+          { id: 'over', d: `M${pOver1.x} ${pOver1.y} Q${pOverC.x} ${pOverC.y} ${pOver2.x} ${pOver2.y}`, hx: pOverC.x, hy: pOverC.y + 24, bx: 0, by: -32, bz: 72 },
+          { id: 'through', d: `M${pThr1.x} ${pThr1.y} L${pThr2.x} ${pThr2.y}`, hx: pThr2.x, hy: pThr2.y, bx: 68, by: 78, bz: 22 },
+          { id: 'across', d: `M${pAcr1.x} ${pAcr1.y} L${pAcr2.x} ${pAcr2.y}`, hx: (pAcr1.x + pAcr2.x) / 2, hy: pAcr1.y, bx: 138, by: -14, bz: 26 },
+          { id: 'around', d: `M${pArnL.x} ${pArnL.y} Q${pArnB.x} ${pArnB.y - 12} ${pArnR.x} ${pArnR.y} Q${pArnF.x} ${pArnF.y + 14} ${pArnL.x} ${pArnL.y}`, hx: pArnR.x + 6, hy: pArnR.y, bx: 48, by: 24, bz: 16 }
+        ];
+        paths.forEach(pt => {
+          let stroke = '#6366f1', marker = 'url(#spotArrow)', sw = 3;
+          if (state.spotAnswered) {
+            if (pt.id === round.id) { stroke = '#16a34a'; marker = 'url(#spotArrowOk)'; sw = 4; }
+            else if (pt.id === state.spotClickedZone) { stroke = '#e11d48'; marker = 'url(#spotArrowBad)'; sw = 3.5; }
+          }
+          svg += `<path d="${pt.d}" fill="none" stroke="${stroke}" stroke-width="${sw}" class="anim-dash" marker-end="${marker}"/>`;
+          if (state.spotAnswered && pt.id === state.spotClickedZone) {
+            svg += drawSubject3D('ball', pt.bx, pt.by, pt.bz, 0.84);
+          }
+        });
+        zones = paths.map(pt => ({ id: pt.id, x: pt.hx, y: pt.hy }));
+      } else if (round.stage === 'move_b') {
+        // 3D Movement Arena B: Stairs (left), Crate (center), Wall (right)
+        svg += drawLandmark3D('stairs', -115, 0, 0, false, 0.78);
+        svg += drawLandmark3D('box', 28, 0, 0, false, 0.82);
+        svg += drawLandmark3D('wall', 165, 16, 0, false, 0.85);
+
+        const pUp1 = proj3D(-165, -24, 16), pUp2 = proj3D(-68, -24, 66);
+        const pDn1 = proj3D(-68, 22, 66), pDn2 = proj3D(-165, 22, 16);
+        const pOnto1 = proj3D(-30, -34, 18), pOntoC = proj3D(0, -34, 92), pOnto2 = proj3D(28, -4, 44);
+        const pOff1 = proj3D(34, 2, 44), pOffC = proj3D(68, -10, 74), pOff2 = proj3D(94, -24, 14);
+        const pTow1 = proj3D(88, 36, 16), pTow2 = proj3D(142, 22, 16);
+        const pAwy1 = proj3D(146, -24, 16), pAwy2 = proj3D(82, -62, 16);
+
+        const paths = [
+          { id: 'up', d: `M${pUp1.x} ${pUp1.y} L${pUp2.x} ${pUp2.y}`, hx: pUp2.x, hy: pUp2.y, bx: -115, by: -24, bz: 44 },
+          { id: 'down', d: `M${pDn1.x} ${pDn1.y} L${pDn2.x} ${pDn2.y}`, hx: pDn2.x, hy: pDn2.y, bx: -115, by: 22, bz: 44 },
+          { id: 'onto', d: `M${pOnto1.x} ${pOnto1.y} Q${pOntoC.x} ${pOntoC.y} ${pOnto2.x} ${pOnto2.y}`, hx: pOnto2.x, hy: pOnto2.y - 6, bx: 28, by: -4, bz: 48 },
+          { id: 'off', d: `M${pOff1.x} ${pOff1.y} Q${pOffC.x} ${pOffC.y} ${pOff2.x} ${pOff2.y}`, hx: pOff2.x, hy: pOff2.y, bx: 94, by: -24, bz: 15 },
+          { id: 'toward', d: `M${pTow1.x} ${pTow1.y} L${pTow2.x} ${pTow2.y}`, hx: pTow2.x, hy: pTow2.y, bx: 112, by: 28, bz: 16 },
+          { id: 'away from', d: `M${pAwy1.x} ${pAwy1.y} L${pAwy2.x} ${pAwy2.y}`, hx: pAwy2.x, hy: pAwy2.y, bx: 84, by: -60, bz: 16 }
+        ];
+        paths.forEach(pt => {
+          let stroke = '#6366f1', marker = 'url(#spotArrow)', sw = 3;
+          if (state.spotAnswered) {
+            if (pt.id === round.id) { stroke = '#16a34a'; marker = 'url(#spotArrowOk)'; sw = 4; }
+            else if (pt.id === state.spotClickedZone) { stroke = '#e11d48'; marker = 'url(#spotArrowBad)'; sw = 3.5; }
+          }
+          svg += `<path d="${pt.d}" fill="none" stroke="${stroke}" stroke-width="${sw}" class="anim-dash" marker-end="${marker}"/>`;
+          if (state.spotAnswered && pt.id === state.spotClickedZone) {
+            svg += drawSubject3D('ball', pt.bx, pt.by, pt.bz, 0.84);
+          }
+        });
+        zones = paths.map(pt => ({ id: pt.id, x: pt.hx, y: pt.hy }));
+      } else if (round.stage === 'time_line') {
+        // 3D Extruded Timeline Stage for before, after, during, until, since, for, by
+        svg += drawShadow3D(0, 0, 200, 22, 0.12);
+        svg += drawBox3D(-190, 190, -12, 12, 8, 22, { top: '#e2e8f0', front: '#cbd5e1', side: '#94a3b8', stroke: '#64748b' }, 1.4);
+        svg += `<text x="50" y="242" font-size="9.5" font-weight="800" fill="#64748b">1:00 PM (EARLIER)</text>`;
+        svg += `<text x="430" y="242" text-anchor="end" font-size="9.5" font-weight="800" fill="#64748b">5:00 PM (LATER)</text>`;
+
+        // Since arrow starting from -150
+        const pS1 = proj3D(-150, 18, 28), pS2 = proj3D(-30, 18, 28);
+        svg += `<path d="M${pS1.x} ${pS1.y} L${pS2.x} ${pS2.y}" stroke="#0d9488" stroke-width="4" class="anim-dash" marker-end="url(#spotArrow)"/>`;
+        svg += `<text x="${pS1.x}" y="${pS1.y - 12}" text-anchor="middle" font-size="9" font-weight="800" fill="#0f766e">1 PM →</text>`;
+
+        // Central 3:00 PM Pillar
+        svg += drawBox3D(-22, 6, -16, 16, 22, 86, { top: '#334155', front: '#1e293b', side: '#0f172a', stroke: '#0f172a' }, 1.5);
+        svg += `<text x="${proj3D(-8, 0, 96).x}" y="${proj3D(-8, 0, 96).y}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">3:00 PM</text>`;
+
+        // Class 3D Block (3:00 - 5:00) for DURING & FOR
+        svg += drawOpenCrate3D(72, 0, 96, 32, 46, '', true);
+        svg += `<text x="${proj3D(72, 0, 56).x}" y="${proj3D(72, 0, 56).y}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#0369a1">CLASS (2 HRS)</text>`;
+
+        // Stop Barrier / Deadline Flag at 5:00 PM (+148)
+        svg += drawBox3D(142, 156, -16, 16, 22, 92, { top: '#fb7185', front: '#e11d48', side: '#9f1239', stroke: '#881337' }, 1.5);
+        svg += `<text x="${proj3D(149, 0, 102).x}" y="${proj3D(149, 0, 102).y}" text-anchor="middle" font-size="10" font-weight="800" fill="#be123c">5:00 PM</text>`;
+
+        const tZones = [
+          { id: 'since', wx: -150, wy: 18, wz: 28 },
+          { id: 'before', wx: -85, wy: -10, wz: 34 },
+          { id: 'during', wx: 72, wy: 0, wz: 26 },
+          { id: 'for', wx: 72, wy: -24, wz: 12 },
+          { id: 'until', wx: 128, wy: -14, wz: 36 },
+          { id: 'by', wx: 149, wy: 0, wz: 74 },
+          { id: 'after', wx: 182, wy: -8, wz: 32 }
+        ];
+        zones = tZones.map(z => {
+          const sp = proj3D(z.wx, z.wy, z.wz);
+          return { id: z.id, x: sp.x, y: sp.y };
+        });
+      } else if (round.stage === 'time_desk') {
+        // 3D Desk Objects Stage: Clock (at), Calendar Day (on), Month Cube (in)
+        // Left: 3D Clock
+        const cP = proj3D(-138, 0, 56);
+        svg += drawShadow3D(-138, 0, 44, 14, 0.14);
+        svg += `<circle cx="${cP.x + 6}" cy="${cP.y}" r="40" fill="#312e81"/>
+          <circle cx="${cP.x}" cy="${cP.y}" r="40" fill="#ffffff" stroke="#4f46e5" stroke-width="3.5"/>
+          <line x1="${cP.x}" y1="${cP.y}" x2="${cP.x}" y2="${cP.y - 22}" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+          <line x1="${cP.x}" y1="${cP.y}" x2="${cP.x + 18}" y2="${cP.y + 8}" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="${cP.x}" y="${cP.y + 58}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e293b">7:30 AM</text>`;
+
+        // Center: 3D Day Card
+        svg += drawShadow3D(0, 0, 52, 16, 0.14);
+        svg += drawBox3D(-46, 46, -14, 14, 0, 82, { top: '#ffffff', front: '#ffffff', side: '#cbd5e1', stroke: '#312e81' }, 1.8);
+        svg += drawBox3D(-46, 46, -14, 14, 58, 82, { top: '#818cf8', front: '#4f46e5', side: '#3730a3', stroke: '#312e81' }, 1.6);
+        svg += `<text x="${proj3D(0, -14, 70).x}" y="${proj3D(0, -14, 70).y + 4}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">DAY</text>`;
+        svg += `<text x="${proj3D(0, -14, 30).x}" y="${proj3D(0, -14, 30).y + 6}" text-anchor="middle" font-size="15" font-weight="800" fill="#0f172a">Monday</text>`;
+
+        // Right: 3D Month Block
+        svg += drawShadow3D(138, 0, 54, 16, 0.14);
+        svg += drawBox3D(92, 184, -14, 14, 0, 82, { top: '#ffffff', front: '#ffffff', side: '#cbd5e1', stroke: '#134e4a' }, 1.8);
+        svg += drawBox3D(92, 184, -14, 14, 58, 82, { top: '#2dd4bf', front: '#0d9488', side: '#115e59', stroke: '#134e4a' }, 1.6);
+        svg += `<text x="${proj3D(138, -14, 70).x}" y="${proj3D(138, -14, 70).y + 4}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#ffffff">MONTH</text>`;
+        svg += `<text x="${proj3D(138, -14, 30).x}" y="${proj3D(138, -14, 30).y + 6}" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">December</text>`;
+
+        zones = [
+          { id: 'at', x: proj3D(-138, -14, 96).x, y: proj3D(-138, -14, 96).y },
+          { id: 'on', x: proj3D(0, -14, 102).x, y: proj3D(0, -14, 102).y },
+          { id: 'in', x: proj3D(138, -14, 102).x, y: proj3D(138, -14, 102).y }
+        ];
+      }
+
+      // Draw clickable 3D target hotspots
+      zones.forEach(z => {
+        let fill = '#ffffff', stroke = '#6366f1';
         if (state.spotAnswered) {
-          if (z.id === targetId) { fill = '#dcfce7'; stroke = '#16a34a'; }
+          if (z.id === round.id) { fill = '#dcfce7'; stroke = '#16a34a'; }
           else if (z.id === state.spotClickedZone) { fill = '#ffe4e6'; stroke = '#e11d48'; }
         }
         svg += `
           <g class="spot-zone cursor-pointer" data-zone="${z.id}">
-            <circle cx="${z.x}" cy="${z.y}" r="16" fill="${fill}" fill-opacity="0.92" stroke="${stroke}" stroke-width="2.4" stroke-dasharray="${state.spotAnswered ? '0' : '4 3'}"/>
-            <circle cx="${z.x}" cy="${z.y}" r="3.8" fill="${stroke}"/>
+            <circle cx="${z.x}" cy="${z.y}" r="14.5" fill="${fill}" fill-opacity="0.9" stroke="${stroke}" stroke-width="2.4" stroke-dasharray="${state.spotAnswered ? '0' : '4 3'}"/>
+            <circle cx="${z.x}" cy="${z.y}" r="4" fill="${stroke}"/>
           </g>
         `;
       });
 
-      if (state.spotAnswered && state.spotClickedZone) {
-        const z = SPOT_ZONES.find(item => item.id === state.spotClickedZone);
-        if (z) {
-          svg += `<g transform="translate(${z.x},${z.y})"><circle cx="0" cy="0" r="13.5" fill="url(#spotBallGrad)" stroke="#9f1239" stroke-width="1.8"/></g>`;
-        }
-      }
-
-      document.getElementById('spot-svg-container').innerHTML = `<svg viewBox="0 0 480 300" class="w-full h-full block">${svg}</svg>`;
+      document.getElementById('spot-svg-container').innerHTML = `<svg viewBox="0 0 480 300" class="w-full h-full block">${defs}${svg}</svg>`;
       if (!state.spotAnswered) document.getElementById('spot-feedback').classList.add('hidden');
     }
 
@@ -1450,8 +2095,8 @@
       if (state.spotAnswered) return;
       state.spotAnswered = true;
       state.spotClickedZone = zoneId;
-      const targetId = state.spotQueue[state.spotIndex];
-      const isRight = zoneId === targetId;
+      const round = state.spotQueue[state.spotIndex];
+      const isRight = zoneId === round.id;
 
       const fb = document.getElementById('spot-feedback');
       const fbText = document.getElementById('spot-feedback-text');
@@ -1460,14 +2105,14 @@
       if (isRight) {
         state.spotStreak += 1;
         sfxCorrect();
-        addXp(15, `Placed "${targetId}" correctly!`);
+        addXp(15, `Mastered "${round.id}" in 3D!`);
         fb.className = 'max-w-2xl mx-auto mt-4 rounded-xl p-3.5 text-sm font-medium flex items-center justify-between gap-3 bg-emerald-50 border border-emerald-200 text-emerald-900 anim-pop';
-        fbText.innerHTML = `<b>Spot on!</b> That position shows <b>"${targetId}"</b>.`;
+        fbText.innerHTML = `<b>Spot on!</b> That shows <b>"${round.id}"</b> (${round.note}).`;
       } else {
         state.spotStreak = 0;
         sfxWrong();
         fb.className = 'max-w-2xl mx-auto mt-4 rounded-xl p-3.5 text-sm font-medium flex items-center justify-between gap-3 bg-rose-50 border border-rose-200 text-rose-900 anim-pop';
-        fbText.innerHTML = `<b>Not quite!</b> You tapped <b>"${zoneId}"</b>. Look at the green ring for <b>"${targetId}"</b>.`;
+        fbText.innerHTML = `<b>Not quite!</b> You tapped <b>"${zoneId}"</b>. Look at the green ring for <b>"${round.id}"</b> (${round.note}).`;
       }
 
       nextBtn.textContent = state.spotIndex + 1 >= state.spotQueue.length ? 'Finish & Play Again' : 'Next Round →';
@@ -1679,16 +2324,221 @@
       }
     }
 
+    // ==================== TAB 4: FILL IN THE BLANKS ENGINE (3D PICTURES) ====================
+    const FILL_EQUIV = {
+      'next to': ['beside'],
+      'beside': ['next to'],
+      'under': ['underneath'],
+      'underneath': ['under'],
+      'toward': ['towards'],
+      'towards': ['toward'],
+      'until': ['till'],
+      'till': ['until']
+    };
+
+    function normalizeFillInput(str) {
+      return (str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function isFillAnswerAccepted(userVal, q) {
+      const norm = normalizeFillInput(userVal);
+      const target = normalizeFillInput(q.answer);
+      if (norm === target) return { ok: true, exact: true };
+      const syns = FILL_EQUIV[target] || [];
+      if (syns.includes(norm)) return { ok: true, exact: false };
+      if ((target === 'in' || target === 'inside') && q.category === 'place' && (norm === 'in' || norm === 'inside')) {
+        return { ok: true, exact: false };
+      }
+      return { ok: false, exact: false };
+    }
+
+    function startFillGame() {
+      let pool = QUIZ_QUESTIONS.filter(q => state.fTopic === 'all' || q.category === state.fTopic);
+      pool = shuffleArray(pool);
+      const count = Math.min(state.fCount, pool.length);
+      state.fillQuestions = pool.slice(0, count);
+      state.fillIdx = 0;
+      state.fillScore = 0;
+      state.fillStreak = 0;
+      state.fillBestStreak = 0;
+      state.fillSessionXp = 0;
+      state.fillMistakes = [];
+      state.fillAnswered = false;
+      state.fillHintUsed = false;
+
+      document.getElementById('fill-setup').classList.add('hidden');
+      document.getElementById('fill-results').classList.add('hidden');
+      document.getElementById('fill-active').classList.remove('hidden');
+      renderFillQuestion();
+    }
+
+    function renderFillQuestion() {
+      const q = state.fillQuestions[state.fillIdx];
+      state.fillAnswered = false;
+      state.fillHintUsed = false;
+
+      document.getElementById('fill-counter').textContent = `Q ${state.fillIdx + 1} / ${state.fillQuestions.length}`;
+      document.getElementById('fill-progress-bar').style.width = `${(state.fillIdx / state.fillQuestions.length) * 100}%`;
+      document.getElementById('fill-streak').textContent = state.fillStreak;
+      document.getElementById('fill-score').textContent = state.fillScore;
+
+      const catNames = { place: '3D Place Scene', movement: '3D Movement Scene', time: '3D Time Scene', logic: '3D Logic Scene' };
+      document.getElementById('fill-q-cat').textContent = catNames[q.category] || '3D Scene';
+      document.getElementById('fill-svg-container').innerHTML = renderVisualAidSVG(q.visual, 480, 300, false);
+
+      document.getElementById('fill-sentence').innerHTML = q.sentence.replace(
+        '___',
+        '<span id="fill-blank" class="inline-block min-w-[84px] text-center px-2.5 py-0.5 mx-1 rounded-lg bg-indigo-50 border-2 border-dashed border-indigo-400 text-indigo-700">_____</span>'
+      );
+
+      const hintBox = document.getElementById('fill-hint-box');
+      hintBox.classList.add('hidden');
+      hintBox.textContent = '';
+
+      const inp = document.getElementById('fill-input');
+      inp.value = '';
+      inp.disabled = false;
+      document.getElementById('btn-fill-check').disabled = false;
+      document.getElementById('btn-fill-hint').disabled = false;
+      document.getElementById('fill-feedback').classList.add('hidden');
+
+      const bankEl = document.getElementById('fill-word-bank');
+      if (state.fMode === 'bank') {
+        const extraOpts = shuffleArray(
+          PREPOSITIONS.filter(p => p.category === q.category && p.id !== q.prepId)
+            .map(p => p.word.replace(/\s*\([^)]*\)/g, ''))
+        ).slice(0, 2);
+        const chips = shuffleArray(Array.from(new Set([...q.options, ...extraOpts])).slice(0, 6));
+        bankEl.innerHTML = chips.map(w => `
+          <button type="button" data-fillchip="${w}"
+            class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 text-slate-700 hover:text-indigo-800 border border-slate-200 text-xs font-bold transition">
+            ${w}
+          </button>
+        `).join('');
+        bankEl.classList.remove('hidden');
+      } else {
+        bankEl.classList.add('hidden');
+        bankEl.innerHTML = '';
+      }
+
+      setTimeout(() => inp.focus(), 40);
+    }
+
+    function submitFillAnswer(rawVal) {
+      if (state.fillAnswered) return;
+      const val = (rawVal || '').trim();
+      if (!val) return;
+      state.fillAnswered = true;
+
+      const q = state.fillQuestions[state.fillIdx];
+      const check = isFillAnswerAccepted(val, q);
+
+      const blank = document.getElementById('fill-blank');
+      if (blank) {
+        blank.textContent = check.ok ? normalizeFillInput(val) : q.answer;
+        blank.className = check.ok
+          ? 'inline-block px-2.5 py-0.5 mx-1 rounded-lg bg-emerald-100 border-2 border-emerald-500 text-emerald-800 font-extrabold'
+          : 'inline-block px-2.5 py-0.5 mx-1 rounded-lg bg-amber-100 border-2 border-amber-500 text-amber-900 font-extrabold';
+      }
+
+      document.getElementById('fill-input').disabled = true;
+      document.getElementById('btn-fill-check').disabled = true;
+      document.getElementById('btn-fill-hint').disabled = true;
+
+      const fb = document.getElementById('fill-feedback');
+      const fbIcon = document.getElementById('fill-fb-icon');
+      const fbTitle = document.getElementById('fill-fb-title');
+      const fbDesc = document.getElementById('fill-fb-desc');
+
+      if (check.ok) {
+        state.fillScore += 1;
+        state.fillStreak += 1;
+        state.fillBestStreak = Math.max(state.fillBestStreak, state.fillStreak);
+        const base = state.fillHintUsed ? 15 : 25;
+        const earned = base + (state.fillStreak > 1 ? 5 * Math.min(state.fillStreak, 4) : 0);
+        state.fillSessionXp += earned;
+        addXp(earned);
+        sfxCorrect();
+        fb.className = 'rounded-xl p-3.5 text-xs sm:text-sm space-y-2.5 bg-emerald-50 border border-emerald-200 text-emerald-900 anim-pop';
+        fbIcon.textContent = '✅';
+        fbTitle.textContent = check.exact ? `Correct! +${earned} XP` : `Correct! ("${val}" matches "${q.answer}") +${earned} XP`;
+        fbDesc.textContent = q.explanation;
+      } else {
+        state.fillStreak = 0;
+        state.fillMistakes.push({
+          sentence: q.sentence.replace('___', `"${q.answer}"`),
+          yourChoice: val,
+          prepId: q.prepId,
+          answer: q.answer,
+          category: q.category
+        });
+        sfxWrong();
+        fb.className = 'rounded-xl p-3.5 text-xs sm:text-sm space-y-2.5 bg-rose-50 border border-rose-200 text-rose-900 anim-pop';
+        fbIcon.textContent = '❌';
+        fbTitle.textContent = `Not quite — expected "${q.answer}"`;
+        fbDesc.textContent = q.explanation;
+      }
+
+      document.getElementById('fill-streak').textContent = state.fillStreak;
+      document.getElementById('fill-score').textContent = state.fillScore;
+      document.getElementById('btn-fill-next').textContent =
+        state.fillIdx + 1 >= state.fillQuestions.length ? 'View Results →' : 'Next Question →';
+      fb.classList.remove('hidden');
+    }
+
+    function showFillResults() {
+      document.getElementById('fill-active').classList.add('hidden');
+      document.getElementById('fill-results').classList.remove('hidden');
+
+      const total = state.fillQuestions.length;
+      const pct = total > 0 ? Math.round((state.fillScore / total) * 100) : 0;
+
+      document.getElementById('fill-res-accuracy').textContent = pct + '%';
+      document.getElementById('fill-res-streak').textContent = state.fillBestStreak;
+      document.getElementById('fill-res-xp').textContent = '+' + state.fillSessionXp;
+
+      document.getElementById('fill-res-stars').textContent = pct >= 90 ? '⭐⭐⭐' : pct >= 65 ? '⭐⭐' : '⭐';
+      document.getElementById('fill-res-title').textContent =
+        pct >= 90 ? 'Fill-in-the-Blanks Master!' : pct >= 65 ? 'Great Progress!' : 'Keep Practicing!';
+      document.getElementById('fill-res-subtitle').textContent =
+        `You filled in ${state.fillScore} out of ${total} 3D picture prompts correctly.`;
+
+      if (pct >= 70) {
+        sfxWin();
+        if (typeof confetti === 'function') confetti({ particleCount: 70, spread: 65, origin: { y: 0.65 } });
+      }
+
+      const revSec = document.getElementById('fill-res-review-section');
+      const revList = document.getElementById('fill-res-review-list');
+      if (state.fillMistakes.length > 0) {
+        revSec.classList.remove('hidden');
+        revList.innerHTML = state.fillMistakes.map(m => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-3">
+            <div class="text-xs text-slate-700">
+              <div class="font-bold text-slate-900">${m.sentence}</div>
+              <div class="text-rose-600 mt-0.5">Your answer: "${m.yourChoice}"</div>
+            </div>
+            <button type="button" data-review-prep="${m.prepId}" data-review-cat="${m.category}"
+              class="shrink-0 px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-bold">
+              Study "${m.answer}"
+            </button>
+          </div>
+        `).join('');
+      } else {
+        revSec.classList.add('hidden');
+      }
+    }
+
     // ==================== TAB NAVIGATION ====================
     function switchTab(tab) {
       stopQuizTimer();
       state.activeTab = tab;
-      ['learn', 'spot', 'quiz'].forEach(t => {
+      ['learn', 'spot', 'quiz', 'fill'].forEach(t => {
         document.getElementById('view-' + t).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById('tab-' + t);
         btn.className = t === tab
-          ? 'nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm'
-          : 'nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900';
+          ? 'nav-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-white text-indigo-700 shadow-sm'
+          : 'nav-tab px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-slate-600 hover:text-slate-900';
       });
       if (tab === 'learn') renderLesson();
       else if (tab === 'spot') {
@@ -1698,6 +2548,10 @@
         document.getElementById('quiz-setup').classList.remove('hidden');
         document.getElementById('quiz-active').classList.add('hidden');
         document.getElementById('quiz-results').classList.add('hidden');
+      } else if (tab === 'fill') {
+        document.getElementById('fill-setup').classList.remove('hidden');
+        document.getElementById('fill-active').classList.add('hidden');
+        document.getElementById('fill-results').classList.add('hidden');
       }
     }
 
@@ -1809,7 +2663,7 @@
       sfxPop();
       if (state.spotIndex + 1 >= state.spotQueue.length) {
         if (typeof confetti === 'function') confetti({ particleCount: 55, spread: 60, origin: { y: 0.65 } });
-        showToast('Completed all 10 placement rounds! Starting fresh.', 'emerald');
+        showToast(`Completed all ${state.spotQueue.length} 3D rounds! Starting fresh.`, 'emerald');
         initSpotGame();
       } else {
         state.spotIndex += 1;
@@ -1820,6 +2674,112 @@
     });
 
     document.getElementById('btn-spot-restart').addEventListener('click', () => { sfxPop(); initSpotGame(); });
+
+    document.querySelectorAll('.spot-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxPop();
+        state.spotCat = btn.dataset.spotcat;
+        initSpotGame();
+      });
+    });
+
+    // Fill in the Blanks Event Listeners
+    document.querySelectorAll('.ftopic-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxPop();
+        state.fTopic = btn.dataset.ftopic;
+        document.querySelectorAll('.ftopic-btn').forEach(b => {
+          const active = b.dataset.ftopic === state.fTopic;
+          b.className = active
+            ? 'ftopic-btn py-2 px-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 text-xs font-bold transition-all'
+            : 'ftopic-btn py-2 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 text-xs font-bold transition-all';
+        });
+      });
+    });
+
+    document.querySelectorAll('.fcount-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxPop();
+        state.fCount = parseInt(btn.dataset.fcount, 10);
+        document.querySelectorAll('.fcount-btn').forEach(b => {
+          const active = parseInt(b.dataset.fcount, 10) === state.fCount;
+          b.className = active
+            ? 'fcount-btn py-2 px-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 text-xs font-bold transition-all'
+            : 'fcount-btn py-2 px-2 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 text-xs font-bold transition-all';
+        });
+      });
+    });
+
+    document.querySelectorAll('.fmode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sfxPop();
+        state.fMode = btn.dataset.fmode;
+        document.querySelectorAll('.fmode-btn').forEach(b => {
+          const active = b.dataset.fmode === state.fMode;
+          b.className = active
+            ? 'fmode-btn py-2.5 px-3 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 text-xs sm:text-sm font-bold transition-all'
+            : 'fmode-btn py-2.5 px-3 rounded-xl border-2 border-slate-200 bg-white text-slate-600 hover:border-slate-300 text-xs sm:text-sm font-bold transition-all';
+        });
+      });
+    });
+
+    document.getElementById('btn-start-fill').addEventListener('click', () => { sfxPop(); startFillGame(); });
+
+    document.getElementById('fill-form').addEventListener('submit', e => {
+      e.preventDefault();
+      submitFillAnswer(document.getElementById('fill-input').value);
+    });
+
+    document.getElementById('fill-word-bank').addEventListener('click', e => {
+      const chip = e.target.closest('[data-fillchip]');
+      if (!chip || state.fillAnswered) return;
+      sfxPop();
+      document.getElementById('fill-input').value = chip.dataset.fillchip;
+      submitFillAnswer(chip.dataset.fillchip);
+    });
+
+    document.getElementById('btn-fill-hint').addEventListener('click', () => {
+      if (state.fillAnswered) return;
+      sfxPop();
+      state.fillHintUsed = true;
+      const q = state.fillQuestions[state.fillIdx];
+      const pattern = q.answer.split(' ').map(w => w[0] + ' ' + '_ '.repeat(Math.max(0, w.length - 1)).trim()).join('   ');
+      const box = document.getElementById('fill-hint-box');
+      box.textContent = `Hint: ${pattern} (${q.answer.length} characters)`;
+      box.classList.remove('hidden');
+      document.getElementById('fill-input').focus();
+    });
+
+    document.getElementById('btn-fill-next').addEventListener('click', () => {
+      sfxPop();
+      if (state.fillIdx + 1 >= state.fillQuestions.length) showFillResults();
+      else { state.fillIdx += 1; renderFillQuestion(); }
+    });
+
+    document.getElementById('btn-quit-fill').addEventListener('click', () => {
+      document.getElementById('fill-active').classList.add('hidden');
+      document.getElementById('fill-setup').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-fill-retry').addEventListener('click', () => {
+      sfxPop();
+      document.getElementById('fill-results').classList.add('hidden');
+      document.getElementById('fill-setup').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-fill-to-learn').addEventListener('click', () => { sfxPop(); switchTab('learn'); });
+
+    document.getElementById('fill-res-review-list').addEventListener('click', e => {
+      const btn = e.target.closest('[data-review-prep]');
+      if (!btn) return;
+      sfxPop();
+      state.learnSearch = '';
+      document.getElementById('prep-search-input').value = '';
+      state.learnCat = btn.dataset.reviewCat;
+      state.learnPrepId = btn.dataset.reviewPrep;
+      state.exampleIdx = 0;
+      switchTab('learn');
+    });
 
     document.querySelectorAll('.qtopic-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1901,6 +2861,12 @@
     });
 
     document.addEventListener('keydown', e => {
+      if (state.activeTab === 'fill' && !document.getElementById('fill-active').classList.contains('hidden')) {
+        if (state.fillAnswered && e.key === 'Enter') {
+          document.getElementById('btn-fill-next').click();
+        }
+        return;
+      }
       if (state.activeTab !== 'quiz') return;
       if (document.getElementById('quiz-active').classList.contains('hidden')) return;
       if (!state.quizAnswered && ['1', '2', '3', '4'].includes(e.key)) {

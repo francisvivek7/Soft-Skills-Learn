@@ -96,15 +96,15 @@ window.SOFT_SKILLS_GAMES = [
   {
     id: "prepquest-prepositions-lab",
     title: "PrepQuest: Prepositions Lab",
-    subtitle: "56 Prepositions & 336-Question Visual Quiz",
+    subtitle: "56 Prepositions • 3D Place It! • MCQs & Fill Blanks",
     description:
-      "Master 56 English prepositions of place, time, and movement through an interactive Lesson Lab, a visual Place It! hotspot game, and a 336-question MCQ quiz with XP and mastery tracking.",
+      "Master 56 English prepositions of place, time, and movement through a 3D Lesson Lab, a 3D Place/Move/Time hotspot challenge, a 336-question 3D MCQ quiz, and 3D Fill in the Blanks.",
     category: "Grammar & Language",
     format: "html",
     path: "./games/prepquest-prepositions-lab.html",
     icon: "fa-cube",
     accent: "from-indigo-500 to-violet-500",
-    tags: ["336 Questions", "56 Prepositions", "Visual Lab", "XP & Mastery"],
+    tags: ["3D Scenes", "Place / Move / Time", "Fill in the Blanks", "336 Questions"],
     players: "Solo / Classroom"
   }
 ];
