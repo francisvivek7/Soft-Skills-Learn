@@ -7,7 +7,9 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
@@ -15,22 +17,40 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Fredoka', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                        display: ['Fredoka', 'system-ui', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
     <style>
+        :root {
+            --paper: #fbf9f4;
+            --ink: #1e293b;
+        }
         body {
-            font-family: 'Inter', sans-serif;
-            background: #0f172a;
-            color: #f8fafc;
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--paper);
+            background-image:
+                radial-gradient(#cbd5e1 1px, transparent 1px),
+                radial-gradient(circle at 8% 6%, rgba(251, 191, 36, 0.16), transparent 36%),
+                radial-gradient(circle at 92% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
+                radial-gradient(circle at 85% 88%, rgba(244, 114, 182, 0.12), transparent 40%);
+            background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+            color: var(--ink);
             overflow-x: hidden;
         }
-        .font-display {
-            font-family: 'Fredoka', sans-serif;
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', system-ui, sans-serif;
+        }
+        .font-hand {
+            font-family: 'Caveat', cursive;
+        }
+        .paper-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 6px 0 #e2e8f0, 0 14px 30px -12px rgba(15, 23, 42, 0.08);
         }
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
@@ -38,32 +58,32 @@
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #1e293b;
+            background: #f1f5f9;
         }
         ::-webkit-scrollbar-thumb {
-            background: #475569;
+            background: #cbd5e1;
             border-radius: 9999px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #64748b;
+            background: #94a3b8;
         }
         .sentence-card {
             transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
             user-select: none;
         }
         .sentence-card.dragging {
-            opacity: 0.55;
+            opacity: 0.6;
             transform: scale(0.985);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
-            border-color: #38bdf8 !important;
+            box-shadow: 0 16px 24px -8px rgba(79, 70, 229, 0.2);
+            border-color: #6366f1 !important;
         }
         .sentence-card.drag-over {
-            border-top: 3px solid #38bdf8 !important;
+            border-top: 4px solid #6366f1 !important;
             transform: translateY(3px);
         }
         @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
-            50% { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.35); }
+            50% { box-shadow: 0 0 0 8px rgba(99, 102, 241, 0); }
         }
         .active-team-ring {
             animation: pulse-glow 2s infinite;
@@ -80,44 +100,44 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col zoom-normal selection:bg-sky-500 selection:text-white">
+<body class="min-h-screen flex flex-col zoom-normal selection:bg-amber-200 selection:text-slate-900">
 
     <!-- Confetti Overlay -->
     <canvas id="confetti-canvas"></canvas>
 
     <!-- TOP NAVIGATION & CLASSROOM BAR -->
-    <header class="bg-slate-900/95 backdrop-blur-md border-b border-slate-800 sticky top-0 z-30 px-3 sm:px-6 py-2.5 shadow-lg">
+    <header class="bg-white/90 backdrop-blur-md border-b-2 border-slate-200/80 sticky top-0 z-30 px-3 sm:px-6 py-3">
         <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
             <!-- Brand & Title -->
             <div class="flex items-center gap-3">
-                <a href="../index.html" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm flex items-center gap-2 transition" title="Back to Main Page">
-                    <i class="fa-solid fa-arrow-left text-sky-400"></i>
-                    <span class="hidden sm:inline">Back</span>
+                <a href="../index.html" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition" title="Back to Soft Skills Games Hub">
+                    <i class="fa-solid fa-arrow-left text-indigo-600"></i>
+                    <span class="hidden sm:inline">All Games</span>
                 </a>
-                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 via-sky-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-sky-500/20">
-                    <i class="fa-solid fa-layer-group text-white text-xl"></i>
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-sky-500 to-emerald-400 flex items-center justify-center shadow-md shadow-sky-200 text-white">
+                    <i class="fa-solid fa-layer-group text-xl"></i>
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <h1 class="font-display text-xl sm:text-2xl font-bold tracking-tight bg-gradient-to-r from-white via-sky-200 to-indigo-200 bg-clip-text text-transparent">
+                        <h1 class="font-display text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
                             ParaJumble Arena
                         </h1>
-                        <span class="hidden md:inline-block text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
-                            120 Questions
+                        <span class="hidden md:inline-block font-hand text-lg text-sky-700 -rotate-2 bg-sky-100 px-2 py-0.5 rounded-lg border border-sky-200">
+                            120 Questions!
                         </span>
                     </div>
-                    <p class="text-xs text-slate-400 hidden sm:block">Interactive Classroom Sentence Sequencing Challenge</p>
+                    <p class="text-xs font-medium text-slate-500 hidden sm:block">Interactive Classroom Sentence Sequencing Challenge</p>
                 </div>
             </div>
 
             <!-- Difficulty Level Tabs -->
-            <div class="flex items-center bg-slate-800/90 p-1 rounded-xl border border-slate-700/80 shadow-inner">
+            <div class="flex items-center bg-slate-100 p-1 rounded-xl border-2 border-slate-200">
                 <button onclick="setDifficulty('easy')" id="tab-easy" class="px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
                     Easy <span class="text-xs opacity-75 font-normal" id="solved-count-easy">(0/40)</span>
                 </button>
                 <button onclick="setDifficulty('medium')" id="tab-medium" class="px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all flex items-center gap-1.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
                     Medium <span class="text-xs opacity-75 font-normal" id="solved-count-medium">(0/40)</span>
                 </button>
                 <button onclick="setDifficulty('hard')" id="tab-hard" class="px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all flex items-center gap-1.5">
@@ -129,13 +149,13 @@
             <!-- Right Classroom Utilities -->
             <div class="flex items-center gap-2">
                 <!-- Timer Control -->
-                <div class="flex items-center bg-slate-800 border border-slate-700 rounded-xl px-2.5 py-1.5 gap-2">
-                    <i class="fa-regular fa-clock text-sky-400 text-sm"></i>
-                    <span id="timer-display" class="font-mono font-bold text-sm sm:text-base text-white min-w-[46px] text-center">OFF</span>
-                    <button onclick="toggleTimerPause()" id="timer-play-btn" title="Start / Pause Timer" class="hidden text-xs px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 hover:bg-sky-500/30">
+                <div class="flex items-center bg-slate-100 border-2 border-slate-200 rounded-xl px-2.5 py-1.5 gap-2">
+                    <i class="fa-regular fa-clock text-indigo-600 text-sm"></i>
+                    <span id="timer-display" class="font-mono font-bold text-sm sm:text-base text-slate-800 min-w-[46px] text-center">OFF</span>
+                    <button onclick="toggleTimerPause()" id="timer-play-btn" title="Start / Pause Timer" class="hidden text-xs px-2 py-0.5 rounded bg-indigo-100 text-indigo-700 hover:bg-indigo-200">
                         <i class="fa-solid fa-play" id="timer-play-icon"></i>
                     </button>
-                    <select id="timer-preset" onchange="setTimerPreset(this.value)" aria-label="Timer Duration" class="bg-slate-900 text-xs text-slate-300 rounded-lg px-2 py-1 border border-slate-700 focus:outline-none">
+                    <select id="timer-preset" onchange="setTimerPreset(this.value)" aria-label="Timer Duration" class="bg-white text-xs font-semibold text-slate-700 rounded-lg px-2 py-1 border border-slate-200 focus:outline-none">
                         <option value="0">Timer: Off</option>
                         <option value="30">30s</option>
                         <option value="60">60s</option>
@@ -145,24 +165,24 @@
                 </div>
 
                 <!-- Projector Text Size Zoom -->
-                <button onclick="cycleFontSize()" id="zoom-btn" title="Toggle Projector Text Size" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
-                    <i class="fa-solid fa-magnifying-glass-plus text-sky-400"></i>
+                <button onclick="cycleFontSize()" id="zoom-btn" title="Toggle Projector Text Size" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 text-xs font-bold flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-magnifying-glass-plus text-indigo-600"></i>
                     <span class="hidden lg:inline" id="zoom-label">100%</span>
                 </button>
 
                 <!-- Sound Toggle -->
-                <button onclick="toggleSound()" id="sound-btn" title="Mute / Unmute Sound Effects" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center justify-center transition">
-                    <i class="fa-solid fa-volume-high text-emerald-400" id="sound-icon"></i>
+                <button onclick="toggleSound()" id="sound-btn" title="Mute / Unmute Sound Effects" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 flex items-center justify-center transition">
+                    <i class="fa-solid fa-volume-high text-emerald-600" id="sound-icon"></i>
                 </button>
 
                 <!-- Podium / Leaderboard Modal Trigger -->
-                <button onclick="openLeaderboardModal()" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
-                    <i class="fa-solid fa-trophy text-amber-400"></i>
+                <button onclick="openLeaderboardModal()" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-trophy text-amber-600"></i>
                     <span class="hidden sm:inline">Podium</span>
                 </button>
 
                 <!-- Toggle Sidebar on Mobile/Projector -->
-                <button onclick="toggleSidebar()" class="xl:hidden px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow">
+                <button onclick="toggleSidebar()" class="xl:hidden px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow">
                     <i class="fa-solid fa-users"></i>
                     <span>Teams</span>
                 </button>
@@ -171,29 +191,29 @@
     </header>
 
     <!-- MAIN CONTENT LAYOUT -->
-    <div class="flex-1 max-w-[1600px] w-full mx-auto flex flex-col xl:flex-row gap-5 p-3 sm:p-5">
+    <div class="flex-1 max-w-[1600px] w-full mx-auto flex flex-col xl:flex-row gap-5 p-3 sm:p-6">
 
         <!-- LEFT / MAIN WORKSPACE -->
         <main class="flex-1 flex flex-col gap-4 min-w-0">
 
             <!-- Question Navigation & Status Bar -->
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-4 shadow-md flex flex-wrap items-center justify-between gap-3">
+            <div class="paper-card rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-                    <button onclick="prevQuestion()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm font-semibold flex items-center gap-1.5 transition">
+                    <button onclick="prevQuestion()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 text-sm font-bold flex items-center gap-1.5 transition">
                         <i class="fa-solid fa-chevron-left text-xs"></i> Prev
                     </button>
 
                     <!-- Question Picker Modal Button -->
-                    <button onclick="openQuestionGridModal()" class="px-4 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-indigo-200 font-bold text-sm sm:text-base flex items-center gap-2 transition">
+                    <button onclick="openQuestionGridModal()" class="px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border-2 border-indigo-200 text-indigo-800 font-bold text-sm sm:text-base flex items-center gap-2 transition">
                         <span id="current-q-badge">Question 1 / 40</span>
-                        <i class="fa-solid fa-table-cells text-xs text-indigo-400"></i>
+                        <i class="fa-solid fa-table-cells text-xs text-indigo-600"></i>
                     </button>
 
-                    <button onclick="nextQuestion()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm font-semibold flex items-center gap-1.5 transition">
+                    <button onclick="nextQuestion()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 text-sm font-bold flex items-center gap-1.5 transition">
                         Next <i class="fa-solid fa-chevron-right text-xs"></i>
                     </button>
 
-                    <button onclick="randomUnsolvedQuestion()" title="Pick a random unsolved question in this level" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 text-sm font-semibold flex items-center gap-1.5 transition">
+                    <button onclick="randomUnsolvedQuestion()" title="Pick a random unsolved question in this level" class="px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border-2 border-amber-200 text-sm font-bold flex items-center gap-1.5 transition">
                         <i class="fa-solid fa-shuffle"></i>
                         <span class="hidden sm:inline">Random</span>
                     </button>
@@ -201,28 +221,28 @@
 
                 <!-- Topic Badge & Points Badge -->
                 <div class="flex items-center gap-2.5 flex-wrap">
-                    <span id="question-topic-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-800 text-sky-300 border border-slate-700">
+                    <span id="question-topic-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">
                         Topic: Nature
                     </span>
-                    <span id="question-points-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                    <span id="question-points-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200">
                         +10 PTS
                     </span>
-                    <span id="question-solved-pill" class="hidden px-3 py-1 rounded-full text-xs font-bold bg-emerald-500 text-slate-950 flex items-center gap-1">
+                    <span id="question-solved-pill" class="hidden px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500 text-white flex items-center gap-1">
                         <i class="fa-solid fa-check-double"></i> Solved
                     </span>
                 </div>
             </div>
 
             <!-- Active Turn Banner & Quick Callout Sequence Bar -->
-            <div class="bg-gradient-to-r from-slate-900 via-indigo-950/60 to-slate-900 border border-indigo-500/30 rounded-2xl p-3.5 sm:p-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
+            <div class="paper-card rounded-2xl p-3.5 sm:p-4 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 bg-gradient-to-r from-white via-indigo-50/50 to-white">
                 <!-- Active Team Indicator -->
                 <div class="flex items-center gap-3">
-                    <div id="active-turn-dot" class="w-3.5 h-3.5 rounded-full bg-sky-400 shadow-lg shadow-sky-400/50"></div>
+                    <div id="active-turn-dot" class="w-3.5 h-3.5 rounded-full bg-sky-500 shadow-sm"></div>
                     <div>
-                        <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Current Active Turn</div>
+                        <div class="text-xs uppercase tracking-wider text-slate-400 font-bold">Current Active Turn</div>
                         <div class="flex items-center gap-2">
-                            <span id="active-team-banner-name" class="font-display text-lg sm:text-xl font-bold text-white">Team 1</span>
-                            <button onclick="nextTurn()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 font-semibold transition">
+                            <span id="active-team-banner-name" class="font-display text-lg sm:text-xl font-bold text-slate-900">Team 1</span>
+                            <button onclick="nextTurn()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-indigo-700 border border-slate-200 font-bold transition">
                                 Next Turn <i class="fa-solid fa-forward-step ml-1"></i>
                             </button>
                         </div>
@@ -230,40 +250,40 @@
                 </div>
 
                 <!-- Seat Callout / Quick Sequence Builder -->
-                <div class="w-full lg:w-auto flex flex-wrap items-center gap-2 bg-slate-950/70 p-2 rounded-xl border border-slate-800">
-                    <span class="text-xs font-semibold text-slate-400 px-1.5">
-                        <i class="fa-solid fa-bullhorn text-amber-400 mr-1"></i>Callout Order:
+                <div class="w-full lg:w-auto flex flex-wrap items-center gap-2 bg-slate-50 p-2 rounded-xl border-2 border-slate-200">
+                    <span class="text-xs font-bold text-slate-600 px-1.5">
+                        <i class="fa-solid fa-bullhorn text-amber-500 mr-1"></i>Callout Order:
                     </span>
                     <div id="callout-buttons-container" class="flex items-center gap-1.5">
                         <!-- Populated dynamically with A, B, C, D (E) buttons -->
                     </div>
-                    <div class="h-5 w-[1px] bg-slate-800 mx-1"></div>
-                    <div id="callout-sequence-preview" class="text-xs font-mono font-bold text-sky-300 min-w-[75px] px-2 py-1 rounded bg-slate-900 border border-slate-800 text-center">
+                    <div class="h-5 w-[2px] bg-slate-200 mx-1"></div>
+                    <div id="callout-sequence-preview" class="text-xs font-mono font-bold text-indigo-700 min-w-[75px] px-2 py-1 rounded bg-white border border-slate-200 text-center">
                         Click A-D
                     </div>
-                    <button onclick="clearCalloutSequence()" title="Clear sequence" class="text-xs px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white">
+                    <button onclick="clearCalloutSequence()" title="Clear sequence" class="text-xs px-2 py-1 rounded-lg bg-white hover:bg-slate-200 text-slate-500 hover:text-slate-800 border border-slate-200">
                         <i class="fa-solid fa-rotate-left"></i>
                     </button>
                 </div>
             </div>
 
             <!-- Feedback Banner (Hidden unless checked/hinted) -->
-            <div id="feedback-banner" class="hidden rounded-2xl p-4 border transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div id="feedback-banner" class="hidden rounded-2xl p-4 border-2 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div class="flex items-start gap-3">
                     <div id="feedback-icon" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-lg"></div>
                     <div>
                         <h3 id="feedback-title" class="font-bold text-base sm:text-lg"></h3>
-                        <p id="feedback-subtitle" class="text-xs sm:text-sm text-slate-300 mt-0.5"></p>
+                        <p id="feedback-subtitle" class="text-xs sm:text-sm text-slate-700 mt-0.5"></p>
                     </div>
                 </div>
                 <div id="feedback-actions" class="flex items-center gap-2 self-end sm:self-center"></div>
             </div>
 
             <!-- SENTENCE CARDS CONTAINER -->
-            <div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-3.5 sm:p-5 shadow-xl flex-1 flex flex-col justify-between gap-4">
-                <div class="flex items-center justify-between text-xs text-slate-400 px-1">
-                    <span><i class="fa-solid fa-arrows-up-down-left-right text-sky-400 mr-1.5"></i>Drag & drop cards, use the <b>Up/Down arrows</b>, or tap <b>Callout Letters</b> above to arrange the paragraph in logical order.</span>
-                    <span id="sentence-count-label" class="font-semibold text-slate-300 shrink-0 ml-2">4 Sentences</span>
+            <div class="paper-card rounded-3xl p-4 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+                    <span><i class="fa-solid fa-arrows-up-down-left-right text-indigo-500 mr-1.5"></i>Drag & drop cards, use the <b>Up/Down arrows</b>, or tap <b>Callout Letters</b> above to arrange the paragraph in logical order.</span>
+                    <span id="sentence-count-label" class="font-bold text-slate-700 shrink-0 ml-2">4 Sentences</span>
                 </div>
 
                 <!-- Dynamic List of Jumbled Sentences -->
@@ -272,37 +292,37 @@
                 </div>
 
                 <!-- Explanation Box (Shown when Solution is revealed or Solved) -->
-                <div id="explanation-box" class="hidden bg-indigo-950/50 border border-indigo-500/40 rounded-xl p-4 text-sm text-indigo-100">
-                    <div class="flex items-center gap-2 font-bold text-indigo-300 mb-1">
-                        <i class="fa-solid fa-lightbulb text-amber-400"></i>
-                        <span>Logical Flow & Explanation</span>
+                <div id="explanation-box" class="hidden bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 text-sm text-indigo-950">
+                    <div class="flex items-center gap-2 font-bold text-indigo-800 mb-1">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                        <span>Logical Flow &amp; Explanation</span>
                     </div>
-                    <p id="explanation-text" class="text-slate-200 leading-relaxed"></p>
+                    <p id="explanation-text" class="text-slate-700 leading-relaxed"></p>
                 </div>
 
                 <!-- Bottom Action Control Bar -->
-                <div class="pt-3 border-t border-slate-800/90 flex flex-wrap items-center justify-between gap-3">
+                <div class="pt-3 border-t-2 border-slate-100 flex flex-wrap items-center justify-between gap-3">
                     <div class="flex flex-wrap items-center gap-2">
-                        <button onclick="useHint()" id="hint-btn" class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-semibold text-sm flex items-center gap-2 transition">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <button onclick="useHint()" id="hint-btn" class="px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 font-bold text-sm flex items-center gap-2 transition">
+                            <i class="fa-solid fa-wand-magic-sparkles text-amber-600"></i>
                             <span>Hint (Lock 1st)</span>
                         </button>
-                        <button onclick="reshuffleCurrent()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-sm flex items-center gap-2 transition">
-                            <i class="fa-solid fa-shuffle text-sky-400"></i>
+                        <button onclick="reshuffleCurrent()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 font-bold text-sm flex items-center gap-2 transition">
+                            <i class="fa-solid fa-shuffle text-sky-600"></i>
                             <span>Reshuffle</span>
                         </button>
-                        <button onclick="revealSolution()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+                        <button onclick="revealSolution()" class="px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border-2 border-rose-200 font-bold text-sm flex items-center gap-2 transition">
                             <i class="fa-solid fa-eye"></i>
                             <span>Show Solution</span>
                         </button>
                     </div>
 
                     <div class="flex items-center gap-2.5 w-full sm:w-auto justify-end">
-                        <button onclick="checkPositionsPartial()" class="px-4 py-2.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 font-bold text-sm flex items-center gap-2 transition">
+                        <button onclick="checkPositionsPartial()" class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border-2 border-sky-200 font-bold text-sm flex items-center gap-2 transition">
                             <i class="fa-solid fa-magnifying-glass-check"></i>
                             <span>Spot Check</span>
                         </button>
-                        <button onclick="verifyFullAnswer()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-display font-bold text-base shadow-lg shadow-emerald-500/25 flex items-center gap-2 transition transform active:scale-95">
+                        <button onclick="verifyFullAnswer()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-emerald-500 hover:opacity-95 text-white font-display font-bold text-base shadow-md flex items-center gap-2 transition transform active:scale-95">
                             <i class="fa-solid fa-circle-check"></i>
                             <span>Check Answer</span>
                         </button>
@@ -312,35 +332,35 @@
         </main>
 
         <!-- RIGHT SIDEBAR: TEAMS & SCOREBOARD (Up to 12 Teams) -->
-        <aside id="teams-sidebar" class="w-full xl:w-96 shrink-0 bg-slate-900/95 border border-slate-800 rounded-2xl p-4 flex flex-col gap-4 shadow-xl">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <aside id="teams-sidebar" class="w-full xl:w-96 shrink-0 paper-card rounded-3xl p-4 sm:p-5 flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/40 flex items-center justify-center text-indigo-400">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-100 border border-indigo-200 flex items-center justify-center text-indigo-700">
                         <i class="fa-solid fa-users"></i>
                     </div>
                     <div>
-                        <h2 class="font-display font-bold text-lg text-white leading-none">Team Scoreboard</h2>
-                        <span id="teams-count-subtitle" class="text-xs text-slate-400">4 / 12 Teams Active</span>
+                        <h2 class="font-display font-bold text-lg text-slate-900 leading-none">Team Scoreboard</h2>
+                        <span id="teams-count-subtitle" class="text-xs font-medium text-slate-500">4 / 12 Teams Active</span>
                     </div>
                 </div>
 
                 <div class="flex items-center gap-1.5">
-                    <button onclick="openTeamSettingsModal()" title="Configure Teams & Points" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1 transition">
-                        <i class="fa-solid fa-sliders text-sky-400"></i> Setup
+                    <button onclick="openTeamSettingsModal()" title="Configure Teams & Points" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-bold flex items-center gap-1 transition">
+                        <i class="fa-solid fa-sliders text-indigo-600"></i> Setup
                     </button>
-                    <button onclick="addNewTeamQuick()" id="quick-add-team-btn" title="Quick Add Team (Max 12)" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 text-xs font-bold transition">
+                    <button onclick="addNewTeamQuick()" id="quick-add-team-btn" title="Quick Add Team (Max 12)" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">
                         <i class="fa-solid fa-plus"></i> Add
                     </button>
                 </div>
             </div>
 
             <!-- Auto-Rotate Turn Toggle -->
-            <div class="flex items-center justify-between bg-slate-950/60 px-3 py-2 rounded-xl border border-slate-800/80 text-xs">
-                <label for="auto-rotate-toggle" class="text-slate-300 font-medium cursor-pointer flex items-center gap-2">
-                    <i class="fa-solid fa-arrows-spin text-sky-400"></i>
+            <div class="flex items-center justify-between bg-slate-50 px-3 py-2 rounded-xl border border-slate-200 text-xs">
+                <label for="auto-rotate-toggle" class="text-slate-700 font-semibold cursor-pointer flex items-center gap-2">
+                    <i class="fa-solid fa-arrows-spin text-indigo-600"></i>
                     Auto-advance turn after solve
                 </label>
-                <input type="checkbox" id="auto-rotate-toggle" checked onchange="toggleAutoRotate(this.checked)" class="w-4 h-4 accent-sky-500 rounded cursor-pointer">
+                <input type="checkbox" id="auto-rotate-toggle" checked onchange="toggleAutoRotate(this.checked)" class="w-4 h-4 accent-indigo-600 rounded cursor-pointer">
             </div>
 
             <!-- Teams List Grid -->
@@ -349,11 +369,11 @@
             </div>
 
             <!-- Bottom Scoreboard Controls -->
-            <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2 text-xs">
-                <button onclick="awardActiveTeamBonus()" class="flex-1 py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 font-bold flex items-center justify-center gap-1.5 transition">
-                    <i class="fa-solid fa-bolt"></i> Award Active Team
+            <div class="pt-2 border-t-2 border-slate-100 flex items-center justify-between gap-2 text-xs">
+                <button onclick="awardActiveTeamBonus()" class="flex-1 py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-2 border-emerald-200 font-bold flex items-center justify-center gap-1.5 transition">
+                    <i class="fa-solid fa-bolt text-emerald-600"></i> Award Active Team
                 </button>
-                <button onclick="resetAllScores()" class="py-2 px-3 rounded-xl bg-slate-800 hover:bg-rose-950/60 text-slate-400 hover:text-rose-300 border border-slate-700 font-semibold transition">
+                <button onclick="resetAllScores()" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-700 border-2 border-slate-200 font-bold transition">
                     <i class="fa-solid fa-rotate-left mr-1"></i>Reset Scores
                 </button>
             </div>
@@ -361,14 +381,14 @@
     </div>
 
     <!-- MODAL 1: QUESTION SELECTOR GRID (1 - 40) -->
-    <div id="question-grid-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-5 shadow-2xl flex flex-col gap-4">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+    <div id="question-grid-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="paper-card rounded-3xl max-w-2xl w-full p-5 sm:p-6 flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
                 <div>
-                    <h3 class="font-display text-xl font-bold text-white" id="modal-grid-title">Select Question — Easy Level</h3>
-                    <p class="text-xs text-slate-400">Green checkmarks indicate puzzles already solved in this session.</p>
+                    <h3 class="font-display text-xl font-bold text-slate-900" id="modal-grid-title">Select Question — Easy Level</h3>
+                    <p class="text-xs text-slate-500">Green checkmarks indicate puzzles already solved in this session.</p>
                 </div>
-                <button onclick="closeQuestionGridModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center">
+                <button onclick="closeQuestionGridModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -377,56 +397,56 @@
                 <!-- 40 buttons populated via JS -->
             </div>
 
-            <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-xs text-slate-400">
-                <div class="flex items-center gap-4">
+            <div class="flex items-center justify-between pt-3 border-t-2 border-slate-100 text-xs text-slate-500">
+                <div class="flex items-center gap-4 font-semibold">
                     <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> Solved</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-500 inline-block"></span> Current</span>
-                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-800 border border-slate-700 inline-block"></span> Unsolved</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Current</span>
+                    <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Unsolved</span>
                 </div>
-                <button onclick="closeQuestionGridModal()" class="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold">Close</button>
+                <button onclick="closeQuestionGridModal()" class="px-4 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold">Close</button>
             </div>
         </div>
     </div>
 
     <!-- MODAL 2: TEAM & POINTS SETUP MODAL (Up to 12 Teams) -->
-    <div id="team-settings-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-5 shadow-2xl flex flex-col gap-4 max-h-[90vh]">
-            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+    <div id="team-settings-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="paper-card rounded-3xl max-w-2xl w-full p-5 sm:p-6 flex flex-col gap-4 max-h-[90vh]">
+            <div class="flex items-center justify-between border-b-2 border-slate-100 pb-3">
                 <div>
-                    <h3 class="font-display text-xl font-bold text-white">Classroom Team & Scoring Setup</h3>
-                    <p class="text-xs text-slate-400">Customize up to 12 teams and configure points per difficulty level.</p>
+                    <h3 class="font-display text-xl font-bold text-slate-900">Classroom Team &amp; Scoring Setup</h3>
+                    <p class="text-xs text-slate-500">Customize up to 12 teams and configure points per difficulty level.</p>
                 </div>
-                <button onclick="closeTeamSettingsModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center">
+                <button onclick="closeTeamSettingsModal()" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
             <!-- Point Value Settings -->
-            <div class="grid grid-cols-3 gap-3 bg-slate-950/70 p-3.5 rounded-xl border border-slate-800">
+            <div class="grid grid-cols-3 gap-3 bg-slate-50 p-3.5 rounded-2xl border-2 border-slate-200">
                 <div>
-                    <label class="text-xs text-emerald-400 font-bold block mb-1">Easy Points</label>
-                    <input type="number" id="pts-easy-input" value="10" min="1" max="500" onchange="updatePointSettings()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-bold text-white">
+                    <label class="text-xs text-emerald-700 font-bold block mb-1">Easy Points</label>
+                    <input type="number" id="pts-easy-input" value="10" min="1" max="500" onchange="updatePointSettings()" class="w-full bg-white border-2 border-slate-200 rounded-xl px-3 py-1.5 text-sm font-bold text-slate-900">
                 </div>
                 <div>
-                    <label class="text-xs text-amber-400 font-bold block mb-1">Medium Points</label>
-                    <input type="number" id="pts-medium-input" value="20" min="1" max="500" onchange="updatePointSettings()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-bold text-white">
+                    <label class="text-xs text-amber-700 font-bold block mb-1">Medium Points</label>
+                    <input type="number" id="pts-medium-input" value="20" min="1" max="500" onchange="updatePointSettings()" class="w-full bg-white border-2 border-slate-200 rounded-xl px-3 py-1.5 text-sm font-bold text-slate-900">
                 </div>
                 <div>
-                    <label class="text-xs text-rose-400 font-bold block mb-1">Hard Points</label>
-                    <input type="number" id="pts-hard-input" value="30" min="1" max="500" onchange="updatePointSettings()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-bold text-white">
+                    <label class="text-xs text-rose-700 font-bold block mb-1">Hard Points</label>
+                    <input type="number" id="pts-hard-input" value="30" min="1" max="500" onchange="updatePointSettings()" class="w-full bg-white border-2 border-slate-200 rounded-xl px-3 py-1.5 text-sm font-bold text-slate-900">
                 </div>
             </div>
 
             <!-- Quick Team Count Presets -->
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-slate-300">Quick Team Count Preset:</span>
+                <span class="text-xs font-bold text-slate-600">Quick Team Count Preset:</span>
                 <div class="flex flex-wrap gap-1.5">
-                    <button onclick="setTeamCountPreset(2)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">2 Teams</button>
-                    <button onclick="setTeamCountPreset(4)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">4 Teams</button>
-                    <button onclick="setTeamCountPreset(6)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">6 Teams</button>
-                    <button onclick="setTeamCountPreset(8)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">8 Teams</button>
-                    <button onclick="setTeamCountPreset(10)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">10 Teams</button>
-                    <button onclick="setTeamCountPreset(12)" class="px-2.5 py-1 rounded bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-200 border border-indigo-500/30 text-xs font-bold">12 Teams</button>
+                    <button onclick="setTeamCountPreset(2)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-700">2 Teams</button>
+                    <button onclick="setTeamCountPreset(4)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-700">4 Teams</button>
+                    <button onclick="setTeamCountPreset(6)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-700">6 Teams</button>
+                    <button onclick="setTeamCountPreset(8)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-700">8 Teams</button>
+                    <button onclick="setTeamCountPreset(10)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs font-bold text-slate-700">10 Teams</button>
+                    <button onclick="setTeamCountPreset(12)" class="px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold">12 Teams</button>
                 </div>
             </div>
 
@@ -435,37 +455,37 @@
                 <!-- Populated via JS -->
             </div>
 
-            <div class="flex items-center justify-between pt-3 border-t border-slate-800">
-                <button onclick="addNewTeamQuick(); renderTeamEditorModal();" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 text-xs font-bold flex items-center gap-1.5">
+            <div class="flex items-center justify-between pt-3 border-t-2 border-slate-100">
+                <button onclick="addNewTeamQuick(); renderTeamEditorModal();" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-2 border-emerald-200 text-xs font-bold flex items-center gap-1.5">
                     <i class="fa-solid fa-plus"></i> Add Team (Max 12)
                 </button>
-                <button onclick="closeTeamSettingsModal()" class="px-5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm">
-                    Save & Done
+                <button onclick="closeTeamSettingsModal()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">
+                    Save &amp; Done
                 </button>
             </div>
         </div>
     </div>
 
     <!-- MODAL 3: LEADERBOARD / WINNER PODIUM -->
-    <div id="leaderboard-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-2xl w-full p-6 shadow-2xl flex flex-col gap-5">
+    <div id="leaderboard-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="paper-card rounded-3xl max-w-2xl w-full p-6 flex flex-col gap-5">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 text-xl">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-100 border-2 border-amber-200 flex items-center justify-center text-amber-600 text-xl">
                         <i class="fa-solid fa-trophy"></i>
                     </div>
                     <div>
-                        <h3 class="font-display text-2xl font-bold text-white">Classroom Leaderboard</h3>
-                        <p class="text-xs text-slate-400">Live Standings & Winner Podium</p>
+                        <h3 class="font-display text-2xl font-bold text-slate-900">Classroom Leaderboard</h3>
+                        <p class="text-xs font-medium text-slate-500">Live Standings &amp; Winner Podium</p>
                     </div>
                 </div>
-                <button onclick="closeLeaderboardModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center">
+                <button onclick="closeLeaderboardModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
             <!-- Top 3 Podium -->
-            <div id="podium-container" class="grid grid-cols-3 gap-3 items-end pt-4 pb-2 px-2 bg-slate-950/60 rounded-2xl border border-slate-800">
+            <div id="podium-container" class="grid grid-cols-3 gap-3 items-end pt-4 pb-2 px-3 bg-slate-50 rounded-2xl border-2 border-slate-200">
                 <!-- Populated dynamically -->
             </div>
 
@@ -474,11 +494,11 @@
                 <!-- Populated dynamically -->
             </div>
 
-            <div class="flex justify-end gap-2 pt-2 border-t border-slate-800">
-                <button onclick="triggerConfetti()" class="px-4 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-sm font-bold flex items-center gap-2">
-                    <i class="fa-solid fa-wand-sparkles"></i> Celebrate Leaders
+            <div class="flex justify-end gap-2 pt-2 border-t-2 border-slate-100">
+                <button onclick="triggerConfetti()" class="px-4 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-300 text-sm font-bold flex items-center gap-2">
+                    <i class="fa-solid fa-wand-sparkles text-amber-600"></i> Celebrate Leaders
                 </button>
-                <button onclick="closeLeaderboardModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-bold">
+                <button onclick="closeLeaderboardModal()" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold">
                     Back to Game
                 </button>
             </div>
@@ -1745,18 +1765,18 @@
          * 2. TEAM PALETTES & APPLICATION STATE
          ********************************************************************/
         const TEAM_COLORS = [
-            { name: "Sky Hawks", bg: "bg-sky-500/15", border: "border-sky-500/40", text: "text-sky-300", dot: "bg-sky-400" },
-            { name: "Emerald Titans", bg: "bg-emerald-500/15", border: "border-emerald-500/40", text: "text-emerald-300", dot: "bg-emerald-400" },
-            { name: "Amber Blazers", bg: "bg-amber-500/15", border: "border-amber-500/40", text: "text-amber-300", dot: "bg-amber-400" },
-            { name: "Rose Phoenix", bg: "bg-rose-500/15", border: "border-rose-500/40", text: "text-rose-300", dot: "bg-rose-400" },
-            { name: "Violet Novas", bg: "bg-violet-500/15", border: "border-violet-500/40", text: "text-violet-300", dot: "bg-violet-400" },
-            { name: "Cyan Voyagers", bg: "bg-cyan-500/15", border: "border-cyan-500/40", text: "text-cyan-300", dot: "bg-cyan-400" },
-            { name: "Fuchsia Sparks", bg: "bg-fuchsia-500/15", border: "border-fuchsia-500/40", text: "text-fuchsia-300", dot: "bg-fuchsia-400" },
-            { name: "Lime Rangers", bg: "bg-lime-500/15", border: "border-lime-500/40", text: "text-lime-300", dot: "bg-lime-400" },
-            { name: "Orange Comets", bg: "bg-orange-500/15", border: "border-orange-500/40", text: "text-orange-300", dot: "bg-orange-400" },
-            { name: "Teal Guardians", bg: "bg-teal-500/15", border: "border-teal-500/40", text: "text-teal-300", dot: "bg-teal-400" },
-            { name: "Indigo Knights", bg: "bg-indigo-500/15", border: "border-indigo-500/40", text: "text-indigo-300", dot: "bg-indigo-400" },
-            { name: "Pink Falcons", bg: "bg-pink-500/15", border: "border-pink-500/40", text: "text-pink-300", dot: "bg-pink-400" }
+            { name: "Sky Hawks", bg: "bg-sky-50", border: "border-sky-200", text: "text-sky-700", dot: "bg-sky-500" },
+            { name: "Emerald Titans", bg: "bg-emerald-50", border: "border-emerald-200", text: "text-emerald-700", dot: "bg-emerald-500" },
+            { name: "Amber Blazers", bg: "bg-amber-50", border: "border-amber-200", text: "text-amber-800", dot: "bg-amber-500" },
+            { name: "Rose Phoenix", bg: "bg-rose-50", border: "border-rose-200", text: "text-rose-700", dot: "bg-rose-500" },
+            { name: "Violet Novas", bg: "bg-violet-50", border: "border-violet-200", text: "text-violet-700", dot: "bg-violet-500" },
+            { name: "Cyan Voyagers", bg: "bg-cyan-50", border: "border-cyan-200", text: "text-cyan-700", dot: "bg-cyan-500" },
+            { name: "Fuchsia Sparks", bg: "bg-fuchsia-50", border: "border-fuchsia-200", text: "text-fuchsia-700", dot: "bg-fuchsia-500" },
+            { name: "Lime Rangers", bg: "bg-lime-50", border: "border-lime-200", text: "text-lime-700", dot: "bg-lime-500" },
+            { name: "Orange Comets", bg: "bg-orange-50", border: "border-orange-200", text: "text-orange-700", dot: "bg-orange-500" },
+            { name: "Teal Guardians", bg: "bg-teal-50", border: "border-teal-200", text: "text-teal-700", dot: "bg-teal-500" },
+            { name: "Indigo Knights", bg: "bg-indigo-50", border: "border-indigo-200", text: "text-indigo-700", dot: "bg-indigo-500" },
+            { name: "Pink Falcons", bg: "bg-pink-50", border: "border-pink-200", text: "text-pink-700", dot: "bg-pink-500" }
         ];
 
         const state = {
@@ -1872,7 +1892,7 @@
             state.soundEnabled = !state.soundEnabled;
             const icon = document.getElementById('sound-icon');
             if (state.soundEnabled) {
-                icon.className = 'fa-solid fa-volume-high text-emerald-400';
+                icon.className = 'fa-solid fa-volume-high text-emerald-600';
                 playTone('move');
             } else {
                 icon.className = 'fa-solid fa-volume-xmark text-slate-400';
@@ -1932,9 +1952,9 @@
                 const countSpan = document.getElementById(`solved-count-${lvl}`);
                 countSpan.textContent = `(${state.solvedMap[lvl].size}/40)`;
                 if (state.difficulty === lvl) {
-                    btn.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all flex items-center gap-1.5 bg-indigo-600 text-white shadow';
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all flex items-center gap-1.5 bg-slate-900 text-white shadow-sm';
                 } else {
-                    btn.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all flex items-center gap-1.5 text-slate-300 hover:text-white hover:bg-slate-700/60';
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-sm font-bold transition-all flex items-center gap-1.5 text-slate-600 hover:text-slate-900 hover:bg-white/80';
                 }
             });
 
@@ -1966,49 +1986,49 @@
                 row.dataset.index = idx;
 
                 // Determine border & status styling
-                let statusClasses = 'bg-slate-800/90 border-slate-700 hover:border-slate-500';
-                let posBadgeClasses = 'bg-slate-900 text-slate-300 border-slate-700';
+                let statusClasses = 'bg-white border-slate-200 hover:border-indigo-400 shadow-sm';
+                let posBadgeClasses = 'bg-slate-100 text-slate-700 border-slate-200';
 
                 if (card.locked) {
-                    statusClasses = 'bg-amber-950/35 border-amber-500/60';
-                    posBadgeClasses = 'bg-amber-500 text-slate-950 border-amber-400';
+                    statusClasses = 'bg-amber-50 border-amber-300';
+                    posBadgeClasses = 'bg-amber-400 text-slate-900 border-amber-500';
                 } else if (card.status === 'correct') {
-                    statusClasses = 'bg-emerald-950/40 border-emerald-500/70';
-                    posBadgeClasses = 'bg-emerald-500 text-slate-950 border-emerald-400';
+                    statusClasses = 'bg-emerald-50 border-emerald-400';
+                    posBadgeClasses = 'bg-emerald-500 text-white border-emerald-600';
                 } else if (card.status === 'wrong') {
-                    statusClasses = 'bg-rose-950/40 border-rose-500/70';
-                    posBadgeClasses = 'bg-rose-500 text-white border-rose-400';
+                    statusClasses = 'bg-rose-50 border-rose-400';
+                    posBadgeClasses = 'bg-rose-500 text-white border-rose-600';
                 }
 
-                row.className = `sentence-card rounded-2xl border-2 p-3.5 sm:p-4 flex items-center gap-3 sm:gap-4 shadow-md ${statusClasses} ${card.locked ? 'cursor-default' : 'cursor-grab active:cursor-grabbing'}`;
+                row.className = `sentence-card rounded-2xl border-2 p-3.5 sm:p-4 flex items-center gap-3 sm:gap-4 ${statusClasses} ${card.locked ? 'cursor-default' : 'cursor-grab active:cursor-grabbing'}`;
 
                 row.innerHTML = `
                     <!-- Position Slot Number (1, 2, 3...) -->
                     <div class="flex flex-col items-center gap-1 shrink-0">
-                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border font-display font-bold text-base sm:text-lg flex items-center justify-center shadow-inner ${posBadgeClasses}">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 font-display font-bold text-base sm:text-lg flex items-center justify-center ${posBadgeClasses}">
                             ${idx + 1}
                         </div>
-                        <span class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30" title="Original Jumbled Card Letter">
+                        <span class="text-[11px] font-mono font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200" title="Original Jumbled Card Letter">
                             Card ${card.initialLetter}
                         </span>
                     </div>
 
                     <!-- Sentence Text -->
                     <div class="flex-1 min-w-0">
-                        <p class="sentence-text text-slate-100 font-medium select-text">${card.text}</p>
-                        ${card.locked ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-300 mt-1"><i class="fa-solid fa-lock"></i> Locked in 1st Place (Hint)</span>` : ''}
+                        <p class="sentence-text text-slate-800 font-medium select-text">${card.text}</p>
+                        ${card.locked ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 mt-1"><i class="fa-solid fa-lock"></i> Locked in 1st Place (Hint)</span>` : ''}
                     </div>
 
                     <!-- Smartboard Up / Down Controls -->
                     <div class="flex flex-col sm:flex-row items-center gap-1.5 shrink-0">
                         <button onclick="moveCard(${idx}, -1)" ${idx === 0 || card.locked || (idx === 1 && state.currentCards[0].locked) ? 'disabled' : ''} 
                             title="Move Sentence Up"
-                            class="w-9 h-9 rounded-xl bg-slate-900/90 hover:bg-sky-500 hover:text-slate-950 disabled:opacity-30 disabled:pointer-events-none text-slate-300 border border-slate-700 flex items-center justify-center transition">
+                            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-indigo-600 hover:text-white disabled:opacity-30 disabled:pointer-events-none text-slate-700 border-2 border-slate-200 flex items-center justify-center transition">
                             <i class="fa-solid fa-arrow-up"></i>
                         </button>
                         <button onclick="moveCard(${idx}, 1)" ${idx === state.currentCards.length - 1 || card.locked ? 'disabled' : ''} 
                             title="Move Sentence Down"
-                            class="w-9 h-9 rounded-xl bg-slate-900/90 hover:bg-sky-500 hover:text-slate-950 disabled:opacity-30 disabled:pointer-events-none text-slate-300 border border-slate-700 flex items-center justify-center transition">
+                            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-indigo-600 hover:text-white disabled:opacity-30 disabled:pointer-events-none text-slate-700 border-2 border-slate-200 flex items-center justify-center transition">
                             <i class="fa-solid fa-arrow-down"></i>
                         </button>
                     </div>
@@ -2091,8 +2111,8 @@
                 btn.disabled = used;
                 btn.onclick = () => handleCalloutLetterClick(letter);
                 btn.className = used
-                    ? 'w-8 h-8 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs opacity-50 cursor-not-allowed'
-                    : 'w-8 h-8 rounded-lg bg-slate-800 hover:bg-sky-500 hover:text-slate-950 text-sky-300 border border-slate-700 font-bold text-xs transition';
+                    ? 'w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold text-xs opacity-50 cursor-not-allowed'
+                    : 'w-8 h-8 rounded-lg bg-white hover:bg-indigo-600 hover:text-white text-indigo-700 border border-slate-200 font-bold text-xs transition';
                 container.appendChild(btn);
             });
 
@@ -2203,14 +2223,14 @@
                         'emerald',
                         `Brilliant! Paragraph Solved Correctly! (+${pts} PTS to ${awardedTeamName})`,
                         `All ${state.currentCards.length} sentences are arranged in logical order.`,
-                        `<button onclick="nextQuestion()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow">Next Question <i class="fa-solid fa-arrow-right ml-1"></i></button>`
+                        `<button onclick="nextQuestion()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow">Next Question <i class="fa-solid fa-arrow-right ml-1"></i></button>`
                     );
                 } else {
                     showFeedbackBanner(
                         'emerald',
                         `Correct Order!`,
                         `This puzzle was already solved earlier in the session. Use 'Next Question' to continue.`,
-                        `<button onclick="nextQuestion()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm shadow">Next Question <i class="fa-solid fa-arrow-right ml-1"></i></button>`
+                        `<button onclick="nextQuestion()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow">Next Question <i class="fa-solid fa-arrow-right ml-1"></i></button>`
                     );
                 }
             } else {
@@ -2219,7 +2239,7 @@
                     'rose',
                     `Not Quite Right (${correctCount} / ${state.currentCards.length} in position)`,
                     `Look closely at pronouns, time markers, and transitions. Green cards are correct; adjust the red cards!`,
-                    `<button onclick="nextTurn()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold">Pass to Next Team</button>`
+                    `<button onclick="nextTurn()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border-2 border-slate-200 text-xs font-bold">Pass to Next Team</button>`
                 );
             }
         }
@@ -2272,7 +2292,7 @@
                 'amber',
                 'Solution Revealed (No Automatic Points Awarded)',
                 'Review the explanation below with the class, then advance to the next puzzle.',
-                `<button onclick="nextQuestion()" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs sm:text-sm">Next Question <i class="fa-solid fa-arrow-right ml-1"></i></button>`
+                `<button onclick="nextQuestion()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm">Next Question <i class="fa-solid fa-arrow-right ml-1"></i></button>`
             );
         }
 
@@ -2283,22 +2303,22 @@
             const subEl = document.getElementById('feedback-subtitle');
             const actEl = document.getElementById('feedback-actions');
 
-            banner.className = 'rounded-2xl p-4 border transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3';
+            banner.className = 'rounded-2xl p-4 border-2 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3';
             if (color === 'emerald') {
-                banner.classList.add('bg-emerald-950/60', 'border-emerald-500/50', 'text-emerald-200');
-                icon.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-lg bg-emerald-500 text-slate-950';
+                banner.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-900');
+                icon.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-lg bg-emerald-500 text-white';
                 icon.innerHTML = '<i class="fa-solid fa-trophy"></i>';
             } else if (color === 'rose') {
-                banner.classList.add('bg-rose-950/60', 'border-rose-500/50', 'text-rose-200');
+                banner.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-900');
                 icon.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-lg bg-rose-500 text-white';
                 icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
             } else if (color === 'amber') {
-                banner.classList.add('bg-amber-950/60', 'border-amber-500/50', 'text-amber-200');
-                icon.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-lg bg-amber-400 text-slate-950';
+                banner.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-900');
+                icon.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-lg bg-amber-400 text-slate-900';
                 icon.innerHTML = '<i class="fa-solid fa-lightbulb"></i>';
             } else {
-                banner.classList.add('bg-sky-950/60', 'border-sky-500/50', 'text-sky-200');
-                icon.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-lg bg-sky-400 text-slate-950';
+                banner.classList.add('bg-sky-50', 'border-sky-300', 'text-sky-900');
+                icon.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 text-lg bg-sky-500 text-white';
                 icon.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i>';
             }
 
@@ -2363,13 +2383,13 @@
                     closeQuestionGridModal();
                 };
 
-                let cls = 'h-12 rounded-xl font-bold text-sm flex flex-col items-center justify-center border transition ';
+                let cls = 'h-12 rounded-xl font-bold text-sm flex flex-col items-center justify-center border-2 transition ';
                 if (isCurrent) {
-                    cls += 'bg-sky-500 text-slate-950 border-sky-300 shadow-lg shadow-sky-500/20';
+                    cls += 'bg-indigo-600 text-white border-indigo-600 shadow-sm';
                 } else if (isSolved) {
-                    cls += 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40 hover:bg-emerald-500/30';
+                    cls += 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100';
                 } else {
-                    cls += 'bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700';
+                    cls += 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100';
                 }
                 btn.className = cls;
                 btn.title = q.topic;
@@ -2422,27 +2442,27 @@
                 const palette = TEAM_COLORS[team.colorIdx % TEAM_COLORS.length];
 
                 const card = document.createElement('div');
-                card.className = `rounded-xl p-3 border transition flex items-center justify-between gap-2 ${palette.bg} ${palette.border} ${isActive ? 'ring-2 ring-sky-400 active-team-ring' : 'opacity-90 hover:opacity-100'}`;
+                card.className = `rounded-2xl p-3 border-2 transition flex items-center justify-between gap-2 ${palette.bg} ${palette.border} ${isActive ? 'ring-2 ring-indigo-500 active-team-ring' : 'opacity-95 hover:opacity-100'}`;
 
                 card.innerHTML = `
                     <div class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer" onclick="setActiveTeam(${idx})" title="Click to set as Active Turn">
                         <span class="w-3 h-3 rounded-full shrink-0 ${palette.dot}"></span>
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-1.5">
-                                <span class="font-bold text-sm text-white truncate">${team.name}</span>
-                                ${isActive ? '<span class="text-[10px] uppercase font-extrabold px-1.5 py-0.5 rounded bg-sky-400 text-slate-950">Turn</span>' : ''}
+                                <span class="font-bold text-sm text-slate-900 truncate">${team.name}</span>
+                                ${isActive ? '<span class="text-[10px] uppercase font-extrabold px-1.5 py-0.5 rounded bg-indigo-600 text-white">Turn</span>' : ''}
                             </div>
                         </div>
                     </div>
 
                     <div class="flex items-center gap-1.5 shrink-0">
-                        <button onclick="adjustTeamScore(${idx}, -5)" title="Subtract 5 pts" class="w-7 h-7 rounded-lg bg-slate-900/80 hover:bg-rose-500/30 text-slate-300 hover:text-rose-200 border border-slate-700 text-xs font-bold">
+                        <button onclick="adjustTeamScore(${idx}, -5)" title="Subtract 5 pts" class="w-7 h-7 rounded-lg bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-700 border border-slate-200 text-xs font-bold">
                             -5
                         </button>
-                        <div class="min-w-[52px] text-center font-display font-bold text-lg text-white bg-slate-950/70 px-2 py-0.5 rounded-lg border border-slate-800">
+                        <div class="min-w-[52px] text-center font-display font-bold text-lg text-slate-900 bg-white px-2 py-0.5 rounded-lg border border-slate-200">
                             ${team.score}
                         </div>
-                        <button onclick="adjustTeamScore(${idx}, ${stepPts})" title="Add +${stepPts} pts" class="w-8 h-7 rounded-lg bg-slate-900/80 hover:bg-emerald-500/30 text-emerald-300 border border-slate-700 text-xs font-bold">
+                        <button onclick="adjustTeamScore(${idx}, ${stepPts})" title="Add +${stepPts} pts" class="w-8 h-7 rounded-lg bg-white hover:bg-emerald-50 text-emerald-700 border border-slate-200 text-xs font-bold">
                             +${stepPts}
                         </button>
                     </div>
@@ -2544,14 +2564,14 @@
             state.teams.forEach((team, idx) => {
                 const palette = TEAM_COLORS[team.colorIdx % TEAM_COLORS.length];
                 const item = document.createElement('div');
-                item.className = `flex items-center gap-2 p-2.5 rounded-xl border ${palette.bg} ${palette.border}`;
+                item.className = `flex items-center gap-2 p-2.5 rounded-xl border-2 ${palette.bg} ${palette.border}`;
                 item.innerHTML = `
                     <span class="w-3 h-3 rounded-full shrink-0 ${palette.dot}"></span>
                     <input type="text" value="${team.name}" 
                         oninput="state.teams[${idx}].name = this.value; renderTeamsSidebar();"
-                        class="flex-1 bg-slate-900/90 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-bold text-white focus:outline-none focus:border-sky-400">
+                        class="flex-1 bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-900 focus:outline-none focus:border-indigo-500">
                     ${state.teams.length > 1 ? `
-                        <button onclick="removeTeamAt(${idx})" title="Remove Team" class="w-7 h-7 rounded-lg bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 flex items-center justify-center text-xs">
+                        <button onclick="removeTeamAt(${idx})" title="Remove Team" class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 flex items-center justify-center text-xs">
                             <i class="fa-solid fa-trash-can"></i>
                         </button>
                     ` : ''}
@@ -2583,26 +2603,26 @@
             podiumEl.innerHTML = `
                 <!-- 2nd Place -->
                 <div class="flex flex-col items-center text-center">
-                    <span class="text-xs font-bold text-slate-300 truncate max-w-full px-1">${second.name}</span>
-                    <span class="font-display font-bold text-lg text-sky-300 mb-1">${second.score} pts</span>
-                    <div class="w-full h-20 rounded-t-xl bg-gradient-to-t from-slate-800 to-slate-700 border-t-2 border-slate-400 flex items-center justify-center font-display text-2xl font-bold text-slate-300">
+                    <span class="text-xs font-bold text-slate-700 truncate max-w-full px-1">${second.name}</span>
+                    <span class="font-display font-bold text-lg text-sky-700 mb-1">${second.score} pts</span>
+                    <div class="w-full h-20 rounded-t-xl bg-gradient-to-t from-slate-200 to-slate-100 border-t-4 border-slate-400 flex items-center justify-center font-display text-2xl font-bold text-slate-600">
                         2nd
                     </div>
                 </div>
                 <!-- 1st Place -->
                 <div class="flex flex-col items-center text-center">
-                    <i class="fa-solid fa-crown text-amber-400 text-xl mb-1 animate-bounce"></i>
-                    <span class="text-xs sm:text-sm font-bold text-white truncate max-w-full px-1">${first.name}</span>
-                    <span class="font-display font-bold text-xl text-amber-300 mb-1">${first.score} pts</span>
-                    <div class="w-full h-28 rounded-t-xl bg-gradient-to-t from-amber-600/40 to-amber-500/40 border-t-2 border-amber-400 flex items-center justify-center font-display text-3xl font-bold text-amber-300 shadow-lg">
+                    <i class="fa-solid fa-crown text-amber-500 text-xl mb-1 animate-bounce"></i>
+                    <span class="text-xs sm:text-sm font-bold text-slate-900 truncate max-w-full px-1">${first.name}</span>
+                    <span class="font-display font-bold text-xl text-amber-700 mb-1">${first.score} pts</span>
+                    <div class="w-full h-28 rounded-t-xl bg-gradient-to-t from-amber-200 to-amber-100 border-t-4 border-amber-400 flex items-center justify-center font-display text-3xl font-bold text-amber-800 shadow-sm">
                         1st
                     </div>
                 </div>
                 <!-- 3rd Place -->
                 <div class="flex flex-col items-center text-center">
-                    <span class="text-xs font-bold text-slate-300 truncate max-w-full px-1">${third.name}</span>
-                    <span class="font-display font-bold text-lg text-amber-600 mb-1">${third.score} pts</span>
-                    <div class="w-full h-16 rounded-t-xl bg-gradient-to-t from-amber-950/60 to-amber-800/40 border-t-2 border-amber-600 flex items-center justify-center font-display text-xl font-bold text-amber-500">
+                    <span class="text-xs font-bold text-slate-700 truncate max-w-full px-1">${third.name}</span>
+                    <span class="font-display font-bold text-lg text-orange-700 mb-1">${third.score} pts</span>
+                    <div class="w-full h-16 rounded-t-xl bg-gradient-to-t from-orange-200 to-orange-100 border-t-4 border-orange-400 flex items-center justify-center font-display text-xl font-bold text-orange-800">
                         3rd
                     </div>
                 </div>
@@ -2611,13 +2631,13 @@
             listEl.innerHTML = '';
             sorted.forEach((team, rank) => {
                 const row = document.createElement('div');
-                row.className = 'flex items-center justify-between bg-slate-800/70 border border-slate-700/80 rounded-xl px-4 py-2.5';
+                row.className = 'flex items-center justify-between bg-slate-50 border-2 border-slate-200 rounded-xl px-4 py-2.5';
                 row.innerHTML = `
                     <div class="flex items-center gap-3">
-                        <span class="w-6 h-6 rounded-full bg-slate-900 text-xs font-bold flex items-center justify-center text-slate-300">#${rank + 1}</span>
-                        <span class="font-bold text-sm text-white">${team.name}</span>
+                        <span class="w-6 h-6 rounded-full bg-white border border-slate-200 text-xs font-bold flex items-center justify-center text-slate-600">#${rank + 1}</span>
+                        <span class="font-bold text-sm text-slate-900">${team.name}</span>
                     </div>
-                    <span class="font-display font-bold text-base text-emerald-300">${team.score} PTS</span>
+                    <span class="font-display font-bold text-base text-emerald-700">${team.score} PTS</span>
                 `;
                 listEl.appendChild(row);
             });
@@ -2675,7 +2695,7 @@
                             'rose',
                             "Time's Up!",
                             'The classroom timer reached 00:00. Check the current arrangement or pass the turn to the next team!',
-                            `<button onclick="nextTurn()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">Pass to Next Team</button>`
+                            `<button onclick="nextTurn()" class="px-3.5 py-1.5 rounded-xl bg-amber-400 text-slate-900 font-bold text-xs">Pass to Next Team</button>`
                         );
                     }
                 }
@@ -2707,9 +2727,9 @@
             const secs = state.timerRemaining % 60;
             display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
             if (state.timerRemaining <= 10) {
-                display.className = 'font-mono font-bold text-sm sm:text-base text-rose-400 animate-pulse min-w-[46px] text-center';
+                display.className = 'font-mono font-bold text-sm sm:text-base text-rose-600 animate-pulse min-w-[46px] text-center';
             } else {
-                display.className = 'font-mono font-bold text-sm sm:text-base text-sky-300 min-w-[46px] text-center';
+                display.className = 'font-mono font-bold text-sm sm:text-base text-indigo-700 min-w-[46px] text-center';
             }
         }
 
@@ -2795,20 +2815,18 @@
     gap: 8px;
     padding: 9px 15px;
     border-radius: 9999px;
-    background: rgba(15, 23, 42, 0.88);
-    color: #f8fafc;
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    font-family: Inter, system-ui, -apple-system, sans-serif;
+    background: #ffffff;
+    color: #1e293b;
+    border: 2px solid #e2e8f0;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
-    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-" onmouseover="this.style.transform='translateY(-2px)';this.style.background='rgba(30, 41, 59, 0.96)';this.style.borderColor='rgba(56, 189, 248, 0.7)';"
-   onmouseout="this.style.transform='translateY(0)';this.style.background='rgba(15, 23, 42, 0.88)';this.style.borderColor='rgba(148, 163, 184, 0.35)';">
-    <span style="font-size:15px; line-height:1;">&#8592;</span>
+    box-shadow: 0 4px 0 #e2e8f0, 0 10px 20px -6px rgba(15, 23, 42, 0.15);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+" onmouseover="this.style.transform='translateY(-2px)';this.style.borderColor='#6366f1';"
+   onmouseout="this.style.transform='translateY(0)';this.style.borderColor='#e2e8f0';">
+    <span style="font-size:15px; line-height:1; color:#4f46e5;">&#8592;</span>
     <span>All Games</span>
 </a>
 

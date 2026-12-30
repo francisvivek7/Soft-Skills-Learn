@@ -5,109 +5,132 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Debate Jeopardy — Persuasion, Argument &amp; Philosophy</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
+        :root {
+            --paper: #fbf9f4;
+            --ink: #1e293b;
+        }
         body {
-            font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at top right, #31102f, #0f172a 70%);
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            background-color: var(--paper);
+            background-image:
+                radial-gradient(#cbd5e1 1px, transparent 1px),
+                radial-gradient(circle at 8% 6%, rgba(251, 191, 36, 0.16), transparent 36%),
+                radial-gradient(circle at 92% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
+                radial-gradient(circle at 85% 88%, rgba(244, 114, 182, 0.12), transparent 40%);
+            background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
             min-height: 100vh;
-            color: #f8fafc;
+            color: var(--ink);
         }
         h1, h2, h3, .font-display {
-            font-family: 'Fredoka', sans-serif;
+            font-family: 'Fredoka', system-ui, sans-serif;
         }
-        .glass-card {
-            background: rgba(30, 41, 59, 0.78);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        .font-hand {
+            font-family: 'Caveat', cursive;
+        }
+        .paper-card {
+            background: #ffffff;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 6px 0 #e2e8f0, 0 14px 30px -12px rgba(15, 23, 42, 0.08);
         }
         .tile-btn {
-            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .tile-btn:hover:not(:disabled) {
-            transform: translateY(-3px) scale(1.03);
-            box-shadow: 0 12px 24px -6px rgba(244, 63, 94, 0.35);
+            transform: translateY(-4px);
+            border-color: #f43f5e !important;
+            box-shadow: 0 10px 0 #fecdd3, 0 20px 32px -12px rgba(244, 63, 94, 0.2);
         }
         .tile-opened {
-            opacity: 0.32;
-            background: rgba(15, 23, 42, 0.6) !important;
-            border-color: rgba(148, 163, 184, 0.15) !important;
+            opacity: 0.45;
+            background: #f1f5f9 !important;
+            border-color: #cbd5e1 !important;
+            box-shadow: 0 3px 0 #cbd5e1 !important;
             text-decoration: line-through;
         }
     </style>
 </head>
-<body class="p-3 sm:p-6 flex flex-col min-h-screen">
+<body class="flex flex-col min-h-screen selection:bg-amber-200 selection:text-slate-900">
 
     <!-- Top Navigation Header -->
-    <header class="max-w-7xl w-full mx-auto mb-5 flex flex-wrap items-center justify-between gap-3 glass-card px-5 py-3.5 rounded-2xl">
-        <div class="flex items-center gap-3">
-            <a href="../index.html" class="px-3 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm flex items-center gap-2 transition" title="Back to Main Page">
-                <i class="fa-solid fa-arrow-left text-rose-400"></i>
-                <span class="hidden sm:inline">Back</span>
-            </a>
-            <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-500 to-amber-500 flex items-center justify-center shadow-lg shadow-rose-500/30">
-                <i class="fa-solid fa-scale-balanced text-white text-xl"></i>
+    <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b-2 border-slate-200/80 mb-6">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <a href="../index.html" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition" title="Back to Soft Skills Games Hub">
+                    <i class="fa-solid fa-arrow-left text-indigo-600"></i>
+                    <span class="hidden sm:inline">All Games</span>
+                </a>
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-amber-500 flex items-center justify-center shadow-md shadow-rose-200 text-white">
+                    <i class="fa-solid fa-scale-balanced text-xl"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900">
+                            Debate Jeopardy
+                        </h1>
+                        <span class="hidden md:inline-block font-hand text-lg text-rose-700 -rotate-2 bg-rose-100 px-2 py-0.5 rounded-lg border border-rose-200">
+                            Persuasion &amp; Debate
+                        </span>
+                    </div>
+                    <p class="text-xs font-medium text-slate-500">The Ultimate Game of Persuasion, Argument &amp; Philosophy</p>
+                </div>
             </div>
-            <div>
-                <h1 class="text-xl sm:text-2xl font-bold tracking-wide bg-gradient-to-r from-white via-rose-200 to-amber-200 bg-clip-text text-transparent">
-                    Debate Jeopardy
-                </h1>
-                <p class="text-xs text-slate-400">The Ultimate Game of Persuasion, Argument &amp; Philosophy</p>
-            </div>
-        </div>
 
-        <div class="flex items-center gap-2">
-            <button onclick="addTeam()" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 text-sm font-semibold flex items-center gap-2 transition">
-                <i class="fa-solid fa-plus text-emerald-400"></i>
-                <span class="hidden sm:inline">Add Team</span>
-            </button>
-            <button onclick="resetBoard()" class="px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-sm font-semibold flex items-center gap-2 transition">
-                <i class="fa-solid fa-rotate-left"></i>
-                <span class="hidden sm:inline">Reset Board</span>
-            </button>
+            <div class="flex items-center gap-2">
+                <button onclick="addTeam()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-plus text-emerald-600"></i>
+                    <span class="hidden sm:inline">Add Team</span>
+                </button>
+                <button onclick="resetBoard()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border-2 border-rose-200 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span class="hidden sm:inline">Reset Board</span>
+                </button>
+            </div>
         </div>
     </header>
 
     <!-- Scoreboard -->
-    <section id="scoreboard" class="max-w-7xl w-full mx-auto mb-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></section>
+    <section id="scoreboard" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 mb-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></section>
 
     <!-- Game Board -->
-    <main class="max-w-7xl w-full mx-auto flex-1">
-        <div id="boardGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+    <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pb-10 flex-1">
+        <div id="boardGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"></div>
     </main>
 
     <!-- Prompt Modal -->
-    <div id="promptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
-        <div class="glass-card max-w-2xl w-full rounded-3xl p-6 sm:p-8 border border-rose-500/30 relative">
-            <button onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center transition">
+    <div id="promptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="paper-card max-w-2xl w-full rounded-3xl p-6 sm:p-8 relative">
+            <button onclick="closeModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
-            <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-400 mb-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 border border-rose-200 text-xs font-extrabold uppercase tracking-wider text-rose-700 mb-3">
                 <span id="modalCategory">Category</span>
                 <span>•</span>
                 <span id="modalValue">$200</span>
             </div>
 
-            <div class="bg-slate-900/90 border border-slate-700 rounded-2xl p-6 sm:p-8 my-4 text-center">
-                <p id="modalPrompt" class="font-display text-2xl sm:text-3xl font-semibold text-white leading-snug"></p>
+            <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-6 sm:p-8 my-4 text-center">
+                <p id="modalPrompt" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 leading-snug"></p>
             </div>
 
-            <p class="text-xs text-slate-400 text-center mb-4">
-                The speaker has <b>60 seconds</b> to make a compelling argument or defense. Remaining players vote on whether they earned the points!
+            <p class="text-xs font-medium text-slate-500 text-center mb-4">
+                The speaker has <b class="text-slate-800">60 seconds</b> to make a compelling argument or defense. Remaining players vote on whether they earned the points!
             </p>
 
             <!-- 60s Timer -->
-            <div class="flex items-center justify-between bg-slate-900/70 rounded-2xl px-4 py-3 border border-slate-800 mb-5">
+            <div class="flex items-center justify-between bg-slate-50 rounded-2xl px-4 py-3 border-2 border-slate-200 mb-5">
                 <div class="flex items-center gap-3">
-                    <i class="fa-solid fa-stopwatch text-amber-400 text-xl"></i>
-                    <span id="timerDisplay" class="font-display text-2xl font-bold text-white">01:00</span>
+                    <i class="fa-solid fa-stopwatch text-amber-500 text-xl"></i>
+                    <span id="timerDisplay" class="font-display text-2xl font-bold text-slate-900">01:00</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button id="timerStartBtn" onclick="toggleTimer()" class="px-4 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">Start 60s</button>
-                    <button onclick="resetTimer()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition">Reset</button>
+                    <button id="timerStartBtn" onclick="toggleTimer()" class="px-4 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-bold transition shadow-sm">Start 60s</button>
+                    <button onclick="resetTimer()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border-2 border-slate-200 text-slate-700 text-xs font-bold transition">Reset</button>
                 </div>
             </div>
 
@@ -184,14 +207,14 @@
             sb.innerHTML = "";
             teams.forEach((team, idx) => {
                 const card = document.createElement("div");
-                card.className = "glass-card rounded-2xl p-3.5 flex items-center justify-between gap-2 border-l-4 border-l-rose-400";
+                card.className = "paper-card rounded-2xl p-3.5 flex items-center justify-between gap-2 border-l-8 border-l-rose-400";
                 card.innerHTML = `
                     <input type="text" value="${team.name}" onchange="renameTeam(${idx}, this.value)"
-                        class="bg-transparent font-display text-base font-bold text-rose-200 focus:outline-none focus:border-b border-rose-400 w-28" />
+                        class="bg-transparent font-display text-base font-bold text-rose-700 focus:outline-none focus:border-b-2 border-rose-400 w-28" />
                     <div class="flex items-center gap-1.5">
-                        <button onclick="adjustScore(${idx}, -200)" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-bold">-200</button>
-                        <span class="font-display text-xl font-bold text-white min-w-[3.5rem] text-center">$${team.score}</span>
-                        <button onclick="adjustScore(${idx}, 200)" class="px-2 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-xs text-rose-200 font-bold">+200</button>
+                        <button onclick="adjustScore(${idx}, -200)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-xs text-slate-700 font-bold">-200</button>
+                        <span class="font-display text-xl font-bold text-slate-900 min-w-[3.5rem] text-center">$${team.score}</span>
+                        <button onclick="adjustScore(${idx}, 200)" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs text-rose-700 font-bold">+200</button>
                     </div>
                 `;
                 sb.appendChild(card);
@@ -222,7 +245,7 @@
                 col.className = "flex flex-col gap-3";
 
                 const header = document.createElement("div");
-                header.className = "glass-card rounded-2xl p-3 text-center font-display font-bold text-sm sm:text-base text-rose-300 border border-rose-500/30 min-h-[4rem] flex items-center justify-center";
+                header.className = "paper-card rounded-2xl p-3 text-center font-display font-bold text-sm sm:text-base text-rose-700 bg-rose-50 border-rose-200 min-h-[4rem] flex items-center justify-center";
                 header.textContent = catName;
                 col.appendChild(header);
 
@@ -230,7 +253,7 @@
                 colTiles.forEach(tile => {
                     const isOpened = openedTiles.has(tile.id);
                     const btn = document.createElement("button");
-                    btn.className = `tile-btn glass-card rounded-2xl py-5 px-3 text-center font-display text-2xl sm:text-3xl font-bold border ${isOpened ? "tile-opened text-slate-500" : "text-amber-300 border-rose-500/30 hover:border-amber-400"}`;
+                    btn.className = `tile-btn paper-card rounded-2xl py-5 px-3 text-center font-display text-2xl sm:text-3xl font-bold ${isOpened ? "tile-opened text-slate-400" : "text-rose-600 hover:text-rose-700"}`;
                     btn.textContent = `$${tile.val}`;
                     btn.onclick = () => openTile(tile);
                     col.appendChild(btn);
@@ -250,14 +273,14 @@
             awardContainer.innerHTML = "";
             teams.forEach((team, idx) => {
                 const btn = document.createElement("button");
-                btn.className = "px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-200 font-bold text-sm transition";
+                btn.className = "px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-200 text-emerald-800 font-bold text-sm transition";
                 btn.textContent = `+ $${tile.val} to ${team.name}`;
                 btn.onclick = () => awardTile(idx);
                 awardContainer.appendChild(btn);
             });
 
             const noPts = document.createElement("button");
-            noPts.className = "px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-semibold text-sm transition";
+            noPts.className = "px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border-2 border-slate-200 text-slate-700 font-bold text-sm transition";
             noPts.textContent = "Mark Played (No Points)";
             noPts.onclick = () => awardTile(null);
             awardContainer.appendChild(noPts);
@@ -299,7 +322,7 @@
             const secs = String(timerSeconds % 60).padStart(2, "0");
             const el = document.getElementById("timerDisplay");
             el.textContent = `${mins}:${secs}`;
-            el.className = `font-display text-2xl font-bold ${timerSeconds <= 10 ? "text-rose-400" : "text-white"}`;
+            el.className = `font-display text-2xl font-bold ${timerSeconds <= 10 ? "text-rose-600" : "text-slate-900"}`;
         }
 
         function toggleTimer() {

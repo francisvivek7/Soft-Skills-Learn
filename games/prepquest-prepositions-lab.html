@@ -8,16 +8,35 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --paper: #fbf9f4;
+      --ink: #1e293b;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
     body {
       font-family: var(--font-sans);
-      background: #f8fafc;
-      color: #0f172a;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(#cbd5e1 1px, transparent 1px),
+        radial-gradient(circle at 8% 6%, rgba(251, 191, 36, 0.16), transparent 36%),
+        radial-gradient(circle at 92% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 85% 88%, rgba(244, 114, 182, 0.12), transparent 40%);
+      background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+      color: var(--ink);
       -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', system-ui, sans-serif;
+    }
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+    .paper-card {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 6px 0 #e2e8f0, 0 14px 30px -12px rgba(15, 23, 42, 0.08);
     }
     @keyframes floatBob {
       0%, 100% { transform: translateY(0px); }
@@ -37,25 +56,29 @@
     .hotspot-btn:hover { opacity: 1 !important; }
     .prep-chip { transition: all 0.14s ease; }
     .prep-chip:active { transform: scale(0.96); }
-    .choice-btn { transition: all 0.15s ease; }
-    .choice-btn:not(:disabled):hover { transform: translateY(-1px); }
+    .choice-btn { transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease; }
+    .choice-btn:not(:disabled):hover {
+      transform: translateY(-2px);
+      border-color: #6366f1;
+      box-shadow: 0 4px 0 #c7d2fe;
+    }
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-slate-900">
 
   <!-- Top Navigation & Gamification Bar -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b-2 border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
       <!-- Brand -->
-      <div class="flex items-center gap-2.5">
-        <a href="../index.html" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-sm font-medium flex items-center gap-1.5 transition" title="Back to Main Page">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-          <span class="hidden sm:inline">Back</span>
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition" title="Back to Soft Skills Games Hub">
+          <svg class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span class="hidden sm:inline">All Games</span>
         </a>
-        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-500 text-white flex items-center justify-center shadow-md shadow-indigo-200">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
             <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
@@ -63,38 +86,41 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-none">PrepQuest</h1>
-          <p class="text-[11px] font-medium text-slate-500 mt-0.5">56 Prepositions &bull; 336 Visual MCQs</p>
+          <div class="flex items-center gap-2">
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 leading-none">PrepQuest: Prepositions Lab</h1>
+            <span class="hidden md:inline-block font-hand text-lg text-violet-700 -rotate-2 bg-violet-100 px-2 py-0.5 rounded-lg border border-violet-200">Visual Lab!</span>
+          </div>
+          <p class="text-xs font-medium text-slate-500 mt-0.5">56 Prepositions &bull; 336 Visual MCQs</p>
         </div>
       </div>
 
       <!-- Mode Switcher Tabs -->
-      <nav class="flex items-center bg-slate-100 p-1 rounded-xl gap-1" aria-label="App Modes">
+      <nav class="flex items-center bg-slate-100 p-1 rounded-xl border-2 border-slate-200 gap-1" aria-label="App Modes">
         <button id="tab-learn" type="button" data-tab="learn"
-          class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-indigo-700 shadow-sm">
+          class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-indigo-700 shadow-sm">
           1. Lesson Lab
         </button>
         <button id="tab-spot" type="button" data-tab="spot"
-          class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+          class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
           2. Place It!
         </button>
         <button id="tab-quiz" type="button" data-tab="quiz"
-          class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-600 hover:text-slate-900">
+          class="nav-tab px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
           3. MCQ Quiz
         </button>
       </nav>
 
       <!-- Gamification HUD -->
       <div class="flex items-center gap-2 sm:gap-3">
-        <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 px-2.5 py-1 rounded-full text-xs font-bold" title="Total Experience Points">
-          <svg class="w-3.5 h-3.5 text-amber-500" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <div class="flex items-center gap-1.5 bg-amber-100 border-2 border-amber-200 text-amber-900 px-3 py-1 rounded-full text-xs font-extrabold" title="Total Experience Points">
+          <svg class="w-3.5 h-3.5 text-amber-600" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
           <span id="hud-xp">0</span> XP
         </div>
-        <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 px-2.5 py-1 rounded-full text-xs font-bold" title="Lesson Mastery">
+        <div class="flex items-center gap-1.5 bg-emerald-50 border-2 border-emerald-200 text-emerald-800 px-3 py-1 rounded-full text-xs font-extrabold" title="Lesson Mastery">
           <span id="hud-mastered">0</span>/<span id="hud-total-preps">56</span>
         </div>
         <button id="btn-sound" type="button" aria-label="Toggle Sound Effects" title="Toggle Sound Effects"
-          class="w-8 h-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-center text-slate-600 transition-colors">
+          class="w-9 h-9 rounded-xl border-2 border-slate-200 bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition-colors">
           <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
@@ -114,12 +140,12 @@
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <!-- Main Workspace -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:py-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-7">
 
     <!-- ==================== TAB 1: INTERACTIVE LESSON LAB ==================== -->
-    <section id="view-learn" class="space-y-5">
+    <section id="view-learn" class="space-y-6">
       <!-- Mastery Progress Strip -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+      <div class="paper-card rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex-1">
           <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1.5">
             <span>Complete Preposition Explorer — explore all 56 prepositions across 4 categories</span>
@@ -139,9 +165,9 @@
       </div>
 
       <!-- Main Lesson Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <!-- Left Column: Visual Aid Stage (7 cols) -->
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+        <div class="lg:col-span-7 paper-card rounded-3xl overflow-hidden">
           <!-- Stage Header Controls -->
           <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70">
             <div class="flex flex-wrap items-center gap-1.5">
@@ -197,8 +223,8 @@
         </div>
 
         <!-- Right Column: Sentence Grammar & Usage Panel (5 cols) -->
-        <div class="lg:col-span-5 space-y-4">
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+        <div class="lg:col-span-5 space-y-5">
+          <div class="paper-card rounded-3xl p-5 sm:p-6 space-y-4">
             <div class="flex items-start justify-between gap-3">
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
@@ -282,7 +308,7 @@
 
     <!-- ==================== TAB 2: PLACE THE OBJECT MINI-GAME ==================== -->
     <section id="view-spot" class="hidden space-y-5">
-      <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+      <div class="max-w-4xl mx-auto paper-card rounded-3xl overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Place the Object Challenge</h2>
@@ -322,7 +348,7 @@
     <!-- ==================== TAB 3: MULTIPLE CHOICE QUIZ ARENA (336 QUESTIONS) ==================== -->
     <section id="view-quiz" class="hidden space-y-5">
       <!-- Quiz Setup Screen -->
-      <div id="quiz-setup" class="max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+      <div id="quiz-setup" class="max-w-2xl mx-auto paper-card rounded-3xl p-6 sm:p-8 space-y-6">
         <div class="text-center space-y-2">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold">
             ✓ 336 Visual MCQ Questions Ready
@@ -400,7 +426,7 @@
 
       <!-- Active Quiz Screen -->
       <div id="quiz-active" class="hidden max-w-4xl mx-auto space-y-4">
-        <div class="bg-white rounded-2xl border border-slate-200 px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-xs">
+        <div class="paper-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-3 flex-1 min-w-[180px]">
             <span id="quiz-counter" class="text-xs font-extrabold text-slate-700 whitespace-nowrap">Q 1 / 10</span>
             <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -423,7 +449,7 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+        <div class="paper-card rounded-3xl overflow-hidden">
           <div class="grid grid-cols-1 md:grid-cols-12">
             <!-- Left: Visual Aid -->
             <div class="md:col-span-6 p-4 sm:p-5 bg-gradient-to-b from-sky-50/70 to-slate-50 border-b md:border-b-0 md:border-r border-slate-200 flex flex-col justify-center">
@@ -467,7 +493,7 @@
       </div>
 
       <!-- Quiz Results Screen -->
-      <div id="quiz-results" class="hidden max-w-2xl mx-auto bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6 anim-pop">
+      <div id="quiz-results" class="hidden max-w-2xl mx-auto paper-card rounded-3xl p-6 sm:p-8 space-y-6 anim-pop">
         <div class="text-center space-y-2">
           <div id="res-stars" class="text-3xl tracking-widest">⭐⭐⭐</div>
           <h2 id="res-title" class="text-2xl font-extrabold text-slate-900">Outstanding Work!</h2>

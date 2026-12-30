@@ -9,9 +9,11 @@
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --paper: #fbf9f4;
+      --ink: #1e293b;
       --past-main: #d97706;
       --past-soft: #fef3c7;
       --present-main: #059669;
@@ -20,24 +22,36 @@
       --future-soft: #e0e7ff;
     }
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(#cbd5e1 1px, transparent 1px),
+        radial-gradient(circle at 8% 6%, rgba(251, 191, 36, 0.16), transparent 36%),
+        radial-gradient(circle at 92% 10%, rgba(56, 189, 248, 0.16), transparent 36%),
+        radial-gradient(circle at 85% 88%, rgba(244, 114, 182, 0.12), transparent 40%);
+      background-size: 24px 24px, 100% 100%, 100% 100%, 100% 100%;
+      color: var(--ink);
       overflow-x: hidden;
     }
-    .tab-active {
-      background-color: #0f172a;
-      color: #ffffff;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', system-ui, sans-serif;
     }
-    .glass-card {
+    .font-hand {
+      font-family: 'Caveat', cursive;
+    }
+    .tab-active {
+      background-color: #1e293b;
+      color: #ffffff;
+      box-shadow: 0 3px 0 #0f172a;
+    }
+    .glass-card, .paper-card {
       background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.03);
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 6px 0 #e2e8f0, 0 14px 30px -12px rgba(15, 23, 42, 0.08);
     }
     .tense-pill-active {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.12);
     }
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
@@ -59,17 +73,18 @@
       align-items: center;
       padding: 0.2rem 0.55rem;
       border-radius: 0.5rem;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.82rem;
       line-height: 1.2;
     }
     .option-btn {
-      transition: all 0.16s ease;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
     }
     .option-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      border-color: #94a3b8;
-      background-color: #f8fafc;
+      transform: translateY(-2px);
+      border-color: #6366f1;
+      box-shadow: 0 5px 0 #c7d2fe;
+      background-color: #ffffff;
     }
     .fade-in {
       animation: fadeIn 0.22s ease-out;
@@ -85,43 +100,43 @@
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col selection:bg-amber-200 selection:text-slate-900">
 
   <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
-        <a href="../index.html" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-sm font-medium flex items-center gap-1.5 transition" title="Back to Main Page">
-          <i data-lucide="arrow-left" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Back</span>
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b-2 border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border-2 border-slate-200 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition" title="Back to Soft Skills Games Hub">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-indigo-600"></i>
+          <span class="hidden sm:inline">All Games</span>
         </a>
-        <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-indigo-500 text-white flex items-center justify-center shadow-md shadow-emerald-200">
           <i data-lucide="clock" class="w-5 h-5"></i>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 leading-none">TenseCraft</h1>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Beginner Friendly</span>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 leading-none">TenseCraft Studio</h1>
+            <span class="hidden md:inline-block font-hand text-lg text-emerald-700 -rotate-2 bg-emerald-100 px-2 py-0.5 rounded-lg border border-emerald-200">Beginner Friendly!</span>
           </div>
-          <p class="text-xs text-slate-500 mt-0.5">English Tenses Timeline & 2,000-Question Arcade</p>
+          <p class="text-xs font-medium text-slate-500 mt-0.5">English Tenses Timeline &amp; 2,000-Question Arcade</p>
         </div>
       </div>
 
       <!-- Navigation Tabs -->
-      <nav class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl overflow-x-auto max-w-full" aria-label="Main navigation">
-        <button id="nav-learn" data-tab="learn" class="nav-tab tab-active flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+      <nav class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border-2 border-slate-200 overflow-x-auto max-w-full" aria-label="Main navigation">
+        <button id="nav-learn" data-tab="learn" class="nav-tab tab-active flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition-all">
           <i data-lucide="book-open" class="w-4 h-4"></i>
           <span>Learn</span>
         </button>
-        <button id="nav-timeline" data-tab="timeline" class="nav-tab text-slate-600 hover:text-slate-900 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+        <button id="nav-timeline" data-tab="timeline" class="nav-tab text-slate-600 hover:text-slate-900 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition-all">
           <i data-lucide="git-commit-horizontal" class="w-4 h-4"></i>
           <span>Timeline</span>
         </button>
-        <button id="nav-game1" data-tab="game1" class="nav-tab text-slate-600 hover:text-slate-900 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+        <button id="nav-game1" data-tab="game1" class="nav-tab text-slate-600 hover:text-slate-900 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition-all">
           <i data-lucide="search-check" class="w-4 h-4"></i>
           <span>Identify Game</span>
         </button>
-        <button id="nav-game2" data-tab="game2" class="nav-tab text-slate-600 hover:text-slate-900 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-all">
+        <button id="nav-game2" data-tab="game2" class="nav-tab text-slate-600 hover:text-slate-900 flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition-all">
           <i data-lucide="pen-line" class="w-4 h-4"></i>
           <span>Fill Blanks</span>
         </button>
@@ -129,7 +144,7 @@
 
       <!-- Sound & Stats Quick Controls -->
       <div class="flex items-center gap-2">
-        <button id="btn-sound-toggle" type="button" title="Toggle sound effects" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors">
+        <button id="btn-sound-toggle" type="button" title="Toggle sound effects" class="flex items-center gap-1.5 px-3 py-2 rounded-xl border-2 border-slate-200 bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition-colors">
           <i data-lucide="volume-2" id="sound-icon" class="w-4 h-4 text-emerald-600"></i>
           <span id="sound-label" class="hidden md:inline">Sound On</span>
         </button>
@@ -138,7 +153,7 @@
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7">
 
     <!-- ==================== TAB 1: LEARN & STRUCTURE ==================== -->
     <section id="view-learn" class="fade-in space-y-6">
@@ -497,8 +512,8 @@
   </main>
 
   <!-- Compact Footer -->
-  <footer class="border-t border-slate-200 bg-white mt-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+  <footer class="border-t-2 border-slate-200/80 bg-white/80 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-medium text-slate-500">
       <span>TenseCraft Learning Studio • 12 Tenses • <strong id="footer-counts" class="text-slate-700">2,000 Unique Questions</strong></span>
       <span>Designed for beginner English learners with everyday examples</span>
     </div>
@@ -2373,20 +2388,18 @@ window.addEventListener('DOMContentLoaded', () => {
     gap: 8px;
     padding: 9px 15px;
     border-radius: 9999px;
-    background: rgba(15, 23, 42, 0.88);
-    color: #f8fafc;
-    border: 1px solid rgba(148, 163, 184, 0.35);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    font-family: Inter, system-ui, -apple-system, sans-serif;
+    background: #ffffff;
+    color: #1e293b;
+    border: 2px solid #e2e8f0;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
-    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-" onmouseover="this.style.transform='translateY(-2px)';this.style.background='rgba(30, 41, 59, 0.96)';this.style.borderColor='rgba(56, 189, 248, 0.7)';"
-   onmouseout="this.style.transform='translateY(0)';this.style.background='rgba(15, 23, 42, 0.88)';this.style.borderColor='rgba(148, 163, 184, 0.35)';">
-    <span style="font-size:15px; line-height:1;">&#8592;</span>
+    box-shadow: 0 4px 0 #e2e8f0, 0 10px 20px -6px rgba(15, 23, 42, 0.15);
+    transition: transform 0.18s ease, border-color 0.18s ease;
+" onmouseover="this.style.transform='translateY(-2px)';this.style.borderColor='#6366f1';"
+   onmouseout="this.style.transform='translateY(0)';this.style.borderColor='#e2e8f0';">
+    <span style="font-size:15px; line-height:1; color:#4f46e5;">&#8592;</span>
     <span>All Games</span>
 </a>
 
