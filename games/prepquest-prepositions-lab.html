@@ -3441,7 +3441,15 @@
       } else {
         transEl.textContent = 'Connecting WebRTC...';
         try {
-          roomState.peer = new Peer(getRoomPeerId(code));
+          roomState.peer = new Peer(getRoomPeerId(code), {
+            config: {
+              iceServers: [
+                { urls: 'stun:stun.l.google.com:19302' },
+                { urls: 'stun:stun1.l.google.com:19302' },
+                { urls: 'stun:stun2.l.google.com:19302' }
+              ]
+            }
+          });
           roomState.peer.on('open', () => {
             transEl.textContent = 'WebRTC Live (GitHub Pages Ready)';
             showToast(`Room #${code} is live! Share the 6-digit code with students.`, 'emerald');
@@ -3473,6 +3481,15 @@
       showRoomPanel('room-host-dashboard');
     }
 
+    let rosterRenderTimer = null;
+    function scheduleHostRosterRender() {
+      if (rosterRenderTimer) return;
+      rosterRenderTimer = setTimeout(() => {
+        rosterRenderTimer = null;
+        renderHostRoster();
+      }, 250);
+    }
+
     function hostHandleIncoming(conn, data) {
       if (!data || !roomState.active || roomState.role !== 'host') return;
       if (data.type === 'STUDENT_JOIN') {
@@ -3501,7 +3518,7 @@
             finishedAt: ''
           };
         }
-        renderHostRoster();
+        scheduleHostRosterRender();
         try {
           conn.send({
             type: 'ROOM_WELCOME',
@@ -3519,7 +3536,7 @@
         rec.score = Math.max(rec.score, data.score || 0);
         rec.total = data.total || roomState.questionIds.length;
         if (rec.status === 'Waiting') rec.status = 'In Progress';
-        renderHostRoster();
+        scheduleHostRosterRender();
       } else if (data.type === 'STUDENT_FINISH') {
         const regNo = (data.regNo || '').trim().toUpperCase();
         const rec = roomState.students[regNo];
@@ -3529,7 +3546,7 @@
         rec.total = data.total || roomState.questionIds.length;
         rec.status = data.finishStatus || 'Submitted';
         rec.finishedAt = rec.finishedAt || new Date().toLocaleTimeString();
-        renderHostRoster();
+        scheduleHostRosterRender();
       }
     }
 
@@ -3611,11 +3628,6 @@
             hostEndByTimeUp();
           }
         }, 1000);
-        roomState.syncInterval = setInterval(() => {
-          if (roomState.status === 'running') {
-            hostBroadcastToStudents({ type: 'TIMER_SYNC', remainingSec: getHostRemainingSec() });
-          }
-        }, 5000);
       }
       showToast('Test started for all connected students!', 'emerald');
     }
@@ -3804,16 +3816,33 @@
 
       setupBroadcastTransport(code, 'student');
 
+      let joinedHandled = false;
+      let connectTimeoutId = null;
+
       const enterStudentWaitingUI = () => {
+        if (joinedHandled) return;
+        joinedHandled = true;
+        if (connectTimeoutId) { clearTimeout(connectTimeoutId); connectTimeoutId = null; }
         document.getElementById('stu-lobby-code').textContent = code;
         document.getElementById('stu-lobby-identity').textContent = `${name} • Reg. No: ${regNo}`;
-        document.getElementById('stu-lobby-title').textContent = 'Connecting...';
+        document.getElementById('stu-lobby-title').textContent = 'Connected! Waiting for Host...';
         document.getElementById('stu-lobby-status-box').textContent = '⏳ Waiting for the Host to start the test...';
         document.getElementById('stu-lobby-status-box').className = 'rounded-xl bg-indigo-50 border border-indigo-200 px-4 py-3 text-xs sm:text-sm font-bold text-indigo-800';
         btn.disabled = false;
         btn.textContent = 'Connect & Join Test Room';
         updateRoomHeaderPill();
         showRoomPanel('room-student-lobby');
+      };
+
+      const failJoin = (msg) => {
+        if (joinedHandled) return;
+        if (connectTimeoutId) { clearTimeout(connectTimeoutId); connectTimeoutId = null; }
+        btn.disabled = false;
+        btn.textContent = 'Connect & Join Test Room';
+        errBox.textContent = msg;
+        errBox.classList.remove('hidden');
+        roomState.active = false;
+        updateRoomHeaderPill();
       };
 
       if (isPreviewWebSocketBlocked() || typeof Peer === 'undefined') {
@@ -3830,8 +3859,27 @@
         return;
       }
 
+      // Also try same-browser BroadcastChannel immediately in case Host is on another tab
+      if (roomState.bcChannel) {
+        try {
+          roomState.bcChannel.postMessage({ target: 'host', senderId: stuId, data: { type: 'STUDENT_JOIN', name, regNo } });
+        } catch (e) {}
+      }
+
+      connectTimeoutId = setTimeout(() => {
+        failJoin(`Connection to Room #${code} timed out. Check the 6-digit code, make sure the Host room is open, and try again.`);
+      }, 9000);
+
       try {
-        roomState.peer = new Peer();
+        roomState.peer = new Peer({
+          config: {
+            iceServers: [
+              { urls: 'stun:stun.l.google.com:19302' },
+              { urls: 'stun:stun1.l.google.com:19302' },
+              { urls: 'stun:stun2.l.google.com:19302' }
+            ]
+          }
+        });
         roomState.peer.on('open', (myPeerId) => {
           roomState.studentInfo.id = myPeerId;
           const conn = roomState.peer.connect(getRoomPeerId(code), { reliable: true });
@@ -3840,31 +3888,22 @@
             enterStudentWaitingUI();
             conn.send({ type: 'STUDENT_JOIN', name, regNo });
           });
-          conn.on('data', (data) => studentHandleIncoming(data));
+          conn.on('data', (data) => {
+            enterStudentWaitingUI();
+            studentHandleIncoming(data);
+          });
           conn.on('error', () => {
-            btn.disabled = false;
-            btn.textContent = 'Connect & Join Test Room';
-            errBox.textContent = `Could not connect to Room #${code}. Confirm the Host has opened the room.`;
-            errBox.classList.remove('hidden');
-            roomState.active = false;
-            updateRoomHeaderPill();
+            failJoin(`Could not connect to Room #${code}. Confirm the Host has opened the room.`);
           });
         });
-        roomState.peer.on('error', () => {
-          btn.disabled = false;
-          btn.textContent = 'Connect & Join Test Room';
-          errBox.textContent = `Room #${code} was not found or is offline.`;
-          errBox.classList.remove('hidden');
-          roomState.active = false;
-          updateRoomHeaderPill();
+        roomState.peer.on('error', (err) => {
+          const msg = (err && err.type === 'peer-unavailable')
+            ? `Room #${code} was not found. Ask the Host to check the 6-digit code.`
+            : `Could not reach Room #${code} (${err && err.type ? err.type : 'network error'}).`;
+          failJoin(msg);
         });
       } catch (e) {
-        btn.disabled = false;
-        btn.textContent = 'Connect & Join Test Room';
-        errBox.textContent = 'Unable to connect to PeerJS signaling server.';
-        errBox.classList.remove('hidden');
-        roomState.active = false;
-        updateRoomHeaderPill();
+        failJoin('Unable to connect to PeerJS signaling server.');
       }
     }
 
