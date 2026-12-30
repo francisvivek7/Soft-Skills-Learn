@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Placement Essay Studio — 52 Beginner-Friendly Topics</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --paper-bg: #FAF7F0;
+      --paper-line: rgba(166, 189, 208, 0.22);
+      --chalk-green: #1E6B52;
+      --chalk-green-dark: #15523E;
+      --ink-dark: #1F2937;
+      --ink-muted: #57606A;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--paper-bg);
+      background-image: linear-gradient(to bottom, transparent 31px, var(--paper-line) 32px);
+      background-size: 100% 32px;
+      color: var(--ink-dark);
+      min-height: 100vh;
+    }
+
+    .notebook-card {
+      background: #FFFFFF;
+      border: 1px solid #E8E1D3;
+      box-shadow: 0 2px 6px rgba(60, 50, 30, 0.05), 0 1px 2px rgba(60, 50, 30, 0.04);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .notebook-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(30, 107, 82, 0.10), 0 2px 6px rgba(60, 50, 30, 0.06);
+      border-color: #B8D4C8;
+    }
+
+    .sticky-note {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.07);
+    }
+
+    .essay-sheet {
+      background: #FFFEFA;
+      border: 1px solid #E8E0CE;
+      position: relative;
+    }
+
+    .essay-sheet-margin {
+      border-left: 3px solid #F5B7B1;
+    }
+
+    .chalkboard-badge {
+      background: linear-gradient(135deg, #1E6B52 0%, #165440 100%);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .animate-pop {
+      animation: popIn 0.2s ease-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-900">
+
+  <!-- Top Classroom Header -->
+  <header class="sticky top-0 z-30 bg-[#FFFDF8]/95 backdrop-blur border-b border-[#E7DFCF] shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../index.html" class="px-3 py-2 rounded-xl bg-white hover:bg-emerald-50 text-slate-700 border border-[#E2D9C8] text-xs sm:text-sm font-bold flex items-center gap-1.5 transition shrink-0" title="Back to Soft Skills Games Hub">
+          <i data-lucide="arrow-left" class="w-4 h-4 text-[#1E6B52]"></i>
+          <span class="hidden sm:inline">All Games</span>
+        </a>
+        <div class="chalkboard-badge w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-sm shrink-0">
+          <i data-lucide="book-open-text" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-slate-800 truncate">
+            Placement Essay Studio
+          </h1>
+          <p class="text-xs text-slate-500 hidden sm:block">
+            52 Beginner-Friendly Topics &bull; Hints, Outlines &amp; Sample Essays
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+        <div id="progressBadge" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span id="progressText">0 / 52 Practiced</span>
+        </div>
+
+        <button id="guidelinesBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-amber-50 text-slate-700 hover:text-amber-900 border border-[#E2D9C8] text-xs sm:text-sm font-medium transition cursor-pointer">
+          <i data-lucide="graduation-cap" class="w-4 h-4 text-amber-600"></i>
+          <span>Essay Guidelines</span>
+        </button>
+
+        <button id="randomTopicBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1E6B52] hover:bg-[#15523E] text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+          <i data-lucide="dices" class="w-4 h-4"></i>
+          <span>Random Topic</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Welcome Classroom Banner -->
+    <section class="notebook-card rounded-2xl p-5 sm:p-6 mb-6 relative overflow-hidden">
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#1E6B52] via-[#D97706] to-[#2563EB]"></div>
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-1">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100/80 text-amber-900 text-xs font-semibold mb-2">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>Classroom Practice Board</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-800 leading-snug">
+            Learn Placement Essay Writing Step by Step
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1.5 leading-relaxed">
+            Pick any topic below or click <strong>Random Topic</strong>. Every card gives you friendly <strong>Hints</strong> first, then lets you choose between the <strong>4-Part Essay Outline</strong> and the <strong>Full Sample Essay</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
+          <div class="bg-[#FAF7F0] border border-[#E8E1D3] rounded-xl px-3 py-2.5 text-center">
+            <div class="text-lg sm:text-xl font-bold text-[#1E6B52]">52</div>
+            <div class="text-[11px] font-medium text-slate-500">Topics</div>
+          </div>
+          <div class="bg-[#FAF7F0] border border-[#E8E1D3] rounded-xl px-3 py-2.5 text-center">
+            <div class="text-lg sm:text-xl font-bold text-amber-700">4 Parts</div>
+            <div class="text-[11px] font-medium text-slate-500">Structure</div>
+          </div>
+          <div class="bg-[#FAF7F0] border border-[#E8E1D3] rounded-xl px-3 py-2.5 text-center">
+            <div id="mobileProgressNum" class="text-lg sm:text-xl font-bold text-blue-700">0</div>
+            <div class="text-[11px] font-medium text-slate-500">Practiced</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="mb-6 space-y-3">
+      <div class="flex flex-col sm:flex-row gap-3">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search topics, keywords, or ideas (e.g., AI, teamwork, tea, stress)..."
+            class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white border border-[#DED6C6] text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-600/30 focus:border-[#1E6B52] shadow-sm"
+          />
+          <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer" aria-label="Clear search">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <button id="practicedFilterBtn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#DED6C6] text-sm font-medium text-slate-700 hover:bg-emerald-50 transition shadow-sm cursor-pointer shrink-0">
+          <i data-lucide="bookmark-check" class="w-4 h-4 text-emerald-600"></i>
+          <span>Practiced Only</span>
+        </button>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="categoryBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-slate-500 px-0.5">
+        <span id="resultsCount">Showing 52 of 52 topics</span>
+        <span class="hidden sm:inline">Tip: Click any card to view Hints, Outline, and Full Sample Essay</span>
+      </div>
+    </section>
+
+    <!-- Topics Grid -->
+    <section id="topicsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+      <!-- Populated by JS -->
+    </section>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden notebook-card rounded-2xl p-10 text-center my-8">
+      <div class="w-12 h-12 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="search-x" class="w-6 h-6"></i>
+      </div>
+      <h3 class="text-base font-bold text-slate-800">No matching essay topics found</h3>
+      <p class="text-sm text-slate-500 mt-1">Try a different keyword or reset your filters to see all 52 topics.</p>
+      <button id="resetFiltersBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-[#1E6B52] hover:bg-[#15523E] text-white text-sm font-semibold transition cursor-pointer">
+        Show All 52 Topics
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl mx-auto px-4 sm:px-6 py-8 mt-4 border-t border-[#E7DFCF] text-center text-xs text-slate-500">
+    Placement Essay Studio &bull; Light Classroom Edition &bull; Designed for beginner-friendly placement training
+  </footer>
+
+  <!-- Topic Detail Modal (Hints -> Option for Outline / Option for Full Essay) -->
+  <div id="topicModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-900/45 backdrop-blur-[2px]">
+    <div class="bg-[#FAF7F0] border border-[#DFD7C6] rounded-2xl shadow-2xl w-full max-w-3xl max-h-[92vh] flex flex-col overflow-hidden animate-pop">
+
+      <!-- Modal Top Bar -->
+      <div class="bg-white border-b border-[#E8E1D3] px-4 sm:px-6 py-4 flex items-start justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="modalTopicNum" class="text-xs font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">#01</span>
+            <span id="modalCategoryBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full">Category</span>
+            <span id="modalRandomBadge" class="hidden text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Random Pick</span>
+            <span class="text-xs text-slate-500 hidden sm:inline">&bull; Beginner-Friendly &bull; 15&ndash;20 mins</span>
+          </div>
+          <h2 id="modalTitle" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+            Topic Title
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="modalPracticeBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition cursor-pointer">
+            <i data-lucide="check" class="w-3.5 h-3.5"></i>
+            <span id="modalPracticeLabel">Mark Practiced</span>
+          </button>
+          <button id="closeModalBtn" type="button" class="p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition cursor-pointer" aria-label="Close topic">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div id="modalScrollBody" class="overflow-y-auto px-4 sm:px-6 py-5 space-y-5 flex-1">
+
+        <!-- Hints & Brainstorm Sticky Note -->
+        <div class="sticky-note rounded-2xl p-4 sm:p-5">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-lg bg-amber-200/70 text-amber-800 flex items-center justify-center">
+                <i data-lucide="lightbulb" class="w-4 h-4"></i>
+              </div>
+              <h3 class="text-sm font-bold text-amber-950">Brainstorming Hints &amp; Helpful Words</h3>
+            </div>
+            <button id="toggleHintsBtn" type="button" class="text-xs font-semibold text-amber-800 hover:text-amber-950 underline underline-offset-2 cursor-pointer">
+              Hide Hints
+            </button>
+          </div>
+
+          <div id="hintsContent" class="space-y-3">
+            <ul id="modalHintsList" class="space-y-1.5 text-sm text-amber-950/90">
+              <!-- Populated by JS -->
+            </ul>
+            <div class="pt-2 border-t border-amber-200/80">
+              <span class="text-xs font-semibold uppercase tracking-wide text-amber-800 block mb-1.5">Useful Words &amp; Phrases:</span>
+              <div id="modalKeywords" class="flex flex-wrap gap-1.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Clear Interactive Options: Outline vs Full Essay -->
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2.5">
+            Choose What to View
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button id="optOutlineBtn" type="button" class="text-left p-4 rounded-2xl border-2 transition cursor-pointer flex items-start gap-3">
+              <div id="optOutlineIcon" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+                <i data-lucide="list-tree" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="font-bold text-sm sm:text-base">1. View Essay Outline</div>
+                <div class="text-xs opacity-80 mt-0.5">4-paragraph blueprint to write your own essay</div>
+              </div>
+            </button>
+
+            <button id="optEssayBtn" type="button" class="text-left p-4 rounded-2xl border-2 transition cursor-pointer flex items-start gap-3">
+              <div id="optEssayIcon" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+                <i data-lucide="file-text" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="font-bold text-sm sm:text-base">2. Read Full Sample Essay</div>
+                <div class="text-xs opacity-80 mt-0.5">Complete beginner-friendly model answer</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Prompt Banner before selecting an option -->
+        <div id="choosePromptBox" class="rounded-2xl border border-dashed border-[#D5CCB8] bg-white/70 p-6 text-center">
+          <p class="text-sm text-slate-600 font-medium">
+            Read the hints above to brainstorm your own ideas first, then click <strong>View Essay Outline</strong> or <strong>Read Full Sample Essay</strong> whenever you are ready!
+          </p>
+        </div>
+
+        <!-- Panel 1: Essay Outline -->
+        <div id="outlinePanel" class="hidden essay-sheet rounded-2xl p-5 sm:p-6 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#EDE6D6]">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#1E6B52]"></span>
+              <h3 class="font-bold text-slate-800 text-base">Structured 4-Paragraph Outline</h3>
+            </div>
+            <button id="copyOutlineBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FAF7F0] hover:bg-emerald-50 border border-[#E2D9C8] text-xs font-semibold text-slate-700 transition cursor-pointer">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copy Outline</span>
+            </button>
+          </div>
+
+          <div id="outlineSteps" class="space-y-3.5">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="mt-5 pt-4 border-t border-[#EDE6D6] flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs text-slate-500">Ready to see how this outline turns into a finished essay?</p>
+            <button id="switchToEssayBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1E6B52] hover:bg-[#15523E] text-white text-xs font-semibold transition cursor-pointer">
+              <span>Read Full Sample Essay</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel 2: Full Sample Essay -->
+        <div id="essayPanel" class="hidden essay-sheet essay-sheet-margin rounded-2xl p-5 sm:p-6 animate-pop">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#EDE6D6]">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+              <h3 class="font-bold text-slate-800 text-base">Model Sample Essay</h3>
+              <span id="essayWordCount" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">200 words</span>
+            </div>
+
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button id="highlightPartsBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FAF7F0] hover:bg-blue-50 border border-[#E2D9C8] text-xs font-semibold text-slate-700 transition cursor-pointer">
+                <i data-lucide="highlighter" class="w-3.5 h-3.5 text-blue-600"></i>
+                <span id="highlightPartsLabel">Show Structure Labels</span>
+              </button>
+              <button id="fontDownBtn" type="button" class="px-2 py-1.5 rounded-lg bg-[#FAF7F0] hover:bg-slate-100 border border-[#E2D9C8] text-xs font-bold text-slate-700 cursor-pointer" title="Smaller text">A-</button>
+              <button id="fontUpBtn" type="button" class="px-2 py-1.5 rounded-lg bg-[#FAF7F0] hover:bg-slate-100 border border-[#E2D9C8] text-xs font-bold text-slate-700 cursor-pointer" title="Larger text for classroom projector">A+</button>
+              <button id="copyEssayBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-[#FAF7F0] hover:bg-emerald-50 border border-[#E2D9C8] text-xs font-semibold text-slate-700 transition cursor-pointer">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <article id="essayBody" class="space-y-4 text-slate-800 leading-relaxed text-[15px] sm:text-base">
+            <!-- Populated by JS -->
+          </article>
+
+          <div class="mt-5 pt-4 border-t border-[#EDE6D6] flex flex-wrap items-center justify-between gap-3">
+            <p class="text-xs text-slate-500">Notice how each paragraph matches one step of the 4-part outline.</p>
+            <button id="switchToOutlineBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-[#DED6C6] text-slate-700 text-xs font-semibold transition cursor-pointer">
+              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+              <span>Back to Outline</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer Navigation -->
+      <div class="bg-white border-t border-[#E8E1D3] px-4 sm:px-6 py-3 flex items-center justify-between gap-2 shrink-0">
+        <button id="prevTopicBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FAF7F0] hover:bg-slate-100 border border-[#E2D9C8] text-xs sm:text-sm font-medium text-slate-700 transition cursor-pointer">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          <span>Previous</span>
+        </button>
+
+        <button id="modalRandomBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <i data-lucide="shuffle" class="w-4 h-4"></i>
+          <span>Another Random</span>
+        </button>
+
+        <button id="nextTopicBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#FAF7F0] hover:bg-slate-100 border border-[#E2D9C8] text-xs sm:text-sm font-medium text-slate-700 transition cursor-pointer">
+          <span>Next</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Essay Writing Guidelines Modal -->
+  <div id="guidelinesModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/45 backdrop-blur-[2px]">
+    <div class="bg-[#FAF7F0] border border-[#DFD7C6] rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden animate-pop">
+      <div class="chalkboard-badge px-5 py-4 flex items-center justify-between text-white shrink-0">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="graduation-cap" class="w-5 h-5 text-amber-300"></i>
+          <h2 class="text-base sm:text-lg font-bold">Placement Essay Writing Guidelines</h2>
+        </div>
+        <button id="closeGuidelinesBtn" type="button" class="p-1.5 rounded-lg hover:bg-white/15 transition cursor-pointer" aria-label="Close guidelines">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="overflow-y-auto p-5 sm:p-6 space-y-5">
+        <div class="bg-white rounded-xl border border-[#E8E1D3] p-4">
+          <h3 class="font-bold text-slate-800 text-sm mb-2.5 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-md bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">4</span>
+            The Simple 4-Paragraph Formula (180&ndash;240 Words)
+          </h3>
+          <ol class="space-y-2 text-sm text-slate-700">
+            <li><strong class="text-emerald-800">1. Introduction (2&ndash;3 sentences):</strong> Start with a relatable opening line (hook) and clearly state your main viewpoint (thesis).</li>
+            <li><strong class="text-blue-800">2. Body Paragraph 1 (3&ndash;4 sentences):</strong> Present your first main idea or advantage, backed by a simple real-life example.</li>
+            <li><strong class="text-amber-800">3. Body Paragraph 2 (3&ndash;4 sentences):</strong> Present your second main idea—or the opposite side of a debate—with another clear example.</li>
+            <li><strong class="text-purple-800">4. Conclusion (2&ndash;3 sentences):</strong> Summarize your main message in fresh words and end with a positive, memorable closing thought.</li>
+          </ol>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+            <h4 class="font-bold text-emerald-900 text-sm mb-2">Do's for Beginners</h4>
+            <ul class="text-xs sm:text-sm text-emerald-950/85 space-y-1.5 list-disc pl-4">
+              <li>Spend 2 minutes jotting down your outline before writing.</li>
+              <li>Use short, clear sentences instead of confusing big words.</li>
+              <li>Leave a clear break between each paragraph.</li>
+              <li>Spend the last 2 minutes checking spelling and tenses.</li>
+            </ul>
+          </div>
+          <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-4">
+            <h4 class="font-bold text-rose-900 text-sm mb-2">Avoid These Mistakes</h4>
+            <ul class="text-xs sm:text-sm text-rose-950/85 space-y-1.5 list-disc pl-4">
+              <li>Writing one giant block of text with no paragraphs.</li>
+              <li>Using texting slang (like "u", "btw", or "gonna").</li>
+              <li>Introducing brand-new arguments in the conclusion.</li>
+              <li>Going off-topic or repeating the same sentence twice.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="sticky-note rounded-xl p-4">
+          <h4 class="font-bold text-amber-950 text-sm mb-2">Handy Linking Words (Connectors)</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-amber-950/90">
+            <div><strong>Adding ideas:</strong> Moreover, Furthermore, In addition, Also</div>
+            <div><strong>Showing contrast:</strong> However, On the other hand, Yet, Although</div>
+            <div><strong>Giving examples:</strong> For example, For instance, Such as</div>
+            <div><strong>Concluding:</strong> In conclusion, To sum up, Overall, In short</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-xl bg-slate-800 text-white text-xs sm:text-sm font-medium shadow-lg">
+    Copied!
+  </div>
+
+  <script>
+    const TOPICS = [{"id": 1, "title": "First Job vs. Higher Studies After Graduation", "category": "Campus & Career", "tag": "Career Choice", "hints": ["What are the immediate benefits of earning a salary and gaining real work experience?", "When does a master's degree help you grow faster in your chosen field?", "How can your personal goals and family finances guide this decision?"], "keywords": ["practical experience", "financial independence", "specialization", "career goals", "in the long run"], "outline": {"intro": "Hook: Every final-year student faces one big question after college. Thesis: Both a first job and higher studies are great paths, and the right choice depends on your goals and readiness.", "body1": "Benefits of taking a first job: builds real-world skills, teaches workplace teamwork, brings financial independence, and helps you discover what you truly enjoy doing.", "body2": "Benefits of higher studies: deepens subject knowledge, opens doors to specialized or research roles, and keeps your study momentum going without a break.", "conclusion": "Summary: There is no single right answer for everyone. Final thought: Choose the path that matches your interest, budget, and long-term vision."}, "essay": ["Standing at the end of college life, almost every student faces an exciting yet confusing question: should I take my first job or go for higher studies? Both options can lead to a successful future, so the best choice depends on a student's personal goals and current situation.", "Starting a job right after graduation offers valuable practical experience. In an office, freshers learn how to solve real problems, meet deadlines, and work with teammates. Earning a regular salary also brings financial independence and confidence. Even better, working for a year or two helps students understand which skills they truly want to master later.", "On the other hand, pursuing higher studies immediately after college has clear advantages. Students are already in the habit of studying and taking exams. A master's degree provides deeper specialization, which is often needed for teaching, research, or senior technical roles. It can also help graduates enter the job market at a higher starting level.", "In conclusion, neither choice is better for everyone. If you want hands-on exposure and income first, a job is a smart step. If your dream role requires an advanced degree, higher studies makes sense. The wisest decision is one made with clarity, not peer pressure."]}, {"id": 2, "title": "Work From Home vs. Working From the Office", "category": "Campus & Career", "tag": "Workplace", "hints": ["How does skipping daily travel affect a worker's energy and time?", "Why is face-to-face communication helpful for freshers joining a new company?", "Could a hybrid model offer the best of both worlds?"], "keywords": ["commute", "work-life balance", "mentorship", "collaboration", "hybrid model"], "outline": {"intro": "Hook: Modern companies no longer treat the office as the only place to work. Thesis: While working from home saves time, working from an office builds stronger teamwork, making a balanced approach ideal.", "body1": "Advantages of Work From Home: saves travel time and money, offers comfort and flexibility, and supports better work-life balance when managed well.", "body2": "Advantages of Working From the Office: easier mentorship for freshers, faster problem-solving, clear separation between work and rest, and stronger friendships.", "conclusion": "Summary: Both setups have real strengths. Final thought: A hybrid schedule gives employees both focus and connection."}, "essay": ["In the last few years, the way people work has changed dramatically. Today, many fresh graduates wonder whether working from home or working from an office is better. Both styles have clear strengths, and understanding them helps us adapt to modern workplaces.", "Working from home is popular because it saves hours of daily commute. Employees spend less money on fuel or transport and can use that extra time for exercise, family, or learning. A quiet home desk also allows deep focus without office noise, which improves work-life balance.", "However, working from the office has benefits that a laptop screen cannot easily replace. For freshers, sitting near experienced teammates makes mentorship and quick doubt-clearing much easier. Casual coffee breaks build trust and friendships. Moreover, leaving the office at the end of the day creates a healthy boundary between work and personal life.", "To sum up, home offers comfort and time savings, while the office offers teamwork and faster learning. This is why many companies now prefer a hybrid model that mixes both. A flexible workplace helps employees stay happy, connected, and productive."]}, {"id": 3, "title": "Soft Skills vs. Technical Skills: What Matters More?", "category": "Campus & Career", "tag": "Placements", "hints": ["What gets a candidate shortlisted first — technical knowledge or communication?", "Why do companies reject technically strong students during interviews?", "How do both skill sets work together in a real team project?"], "keywords": ["employability", "communication", "problem-solving", "adaptability", "hand in hand"], "outline": {"intro": "Hook: In campus placements, students often focus only on coding or core subjects. Thesis: Technical skills help you get the job, but soft skills help you grow and succeed in it.", "body1": "Role of technical skills: proves you can perform core tasks, build products, and solve domain-specific problems accurately.", "body2": "Role of soft skills: clear communication, teamwork, time management, and a positive attitude make you someone others want to work with and promote.", "conclusion": "Summary: Neither skill set is complete on its own. Final thought: Students should build both technical and soft skills hand in hand."}, "essay": ["During placement season, students often debate whether technical skills or soft skills matter more to recruiters. While strong subject knowledge is essential, modern employers look for a healthy mix of both.", "Technical skills form the foundation of any career. Whether a student is writing software, designing machines, or analyzing finances, core knowledge proves they can actually complete the job. Without technical ability, it is difficult to clear written tests or deliver quality work on time.", "At the same time, soft skills are what turn a capable individual into a great teammate. Skills like clear communication, active listening, teamwork, and adaptability help employees explain ideas, handle feedback calmly, and support clients. Many technically bright candidates struggle in interviews simply because they cannot express their thoughts clearly.", "In conclusion, technical skills open the door to a career, and soft skills help you climb higher once you are inside. Students who practice communication and teamwork alongside their core subjects become confident, well-rounded professionals."]}, {"id": 4, "title": "Should Attendance Be Mandatory in College?", "category": "Campus & Career", "tag": "Debate", "hints": ["Why do colleges enforce a 75% attendance rule in the first place?", "How might strict attendance affect students working on projects, internships, or self-study?", "What is a fair middle ground between discipline and flexibility?"], "keywords": ["discipline", "self-paced learning", "classroom interaction", "accountability", "middle ground"], "outline": {"intro": "Hook: Almost every college student has checked their attendance percentage with nervous eyes before exams. Thesis: Regular classes build discipline, but attendance rules should stay flexible enough to support real learning.", "body1": "Why attendance helps: encourages a daily routine, allows live discussions with teachers, and prevents last-minute exam panic.", "body2": "Why strict rules can hurt: students learn at different speeds, and some need time for internships, hackathons, or online certifications.", "conclusion": "Summary: Presence in class matters, yet quality of learning matters more. Final thought: Engaging lectures and reasonable flexibility work better than strict fear."}, "essay": ["Mandatory attendance is one of the most talked-about rules on any college campus. While colleges set attendance limits to support student success, many learners feel strict percentages do not always measure real understanding.", "There are good reasons behind regular attendance. Attending classes builds a steady routine and discipline, which are useful habits for future jobs. Live classrooms also allow students to ask questions, hear different viewpoints, and learn from group activities that recorded videos cannot fully match.", "On the other hand, overly rigid attendance rules can create unnecessary stress. Some students learn faster through self-study, while others participate in internships, hackathons, or skill workshops that prepare them for placements. When students sit in class only to mark attendance without paying attention, the purpose of education is lost.", "In conclusion, colleges should aim for a fair middle ground. Reasonable attendance encourages discipline, while academic flexibility rewards students who take responsibility for their learning. When classes are interactive and practical, students naturally want to attend."]}, {"id": 5, "title": "Startups vs. Established MNCs for Freshers", "category": "Campus & Career", "tag": "Career Choice", "hints": ["What kind of learning speed and variety does a small startup offer?", "What stability, training programs, and brand value do big MNCs provide?", "Which work environment suits your personality better right now?"], "keywords": ["steep learning curve", "job security", "structured training", "ownership", "career launch"], "outline": {"intro": "Hook: Fresh graduates today can choose between fast-moving startups and well-known multinational companies. Thesis: Startups offer rapid hands-on learning, while MNCs offer structure and stability.", "body1": "Life at a startup: small teams mean you wear multiple hats, take ownership early, and see the direct impact of your work.", "body2": "Life at an MNC: formal training programs, clear career ladders, steady salaries, and strong brand recognition on a resume.", "conclusion": "Summary: Both environments teach different strengths. Final thought: Pick the place where you feel excited to learn and contribute."}, "essay": ["Choosing between a startup and a large multinational company is a common dilemma for fresh graduates. Both workplaces offer exciting opportunities, yet they provide very different experiences in the early years of a career.", "Joining a startup gives freshers a steep learning curve. Because teams are small, new employees often handle real tasks from the first week. You get to interact directly with founders, try different roles, and see how your work helps customers. This builds confidence, creativity, and strong problem-solving habits.", "In contrast, established MNCs offer structured training and stability. Large companies usually have clear processes, experienced mentors, and predictable work schedules. They also provide strong job security and a well-known brand name that adds weight to a resume when applying for future roles.", "In short, startups reward curiosity and flexibility, while MNCs reward steady growth within a clear system. Neither path is superior for everyone. Freshers should look at the role, the team, and how much they will learn before making their choice."]}, {"id": 6, "title": "Internship Experience vs. High CGPA", "category": "Campus & Career", "tag": "Placements", "hints": ["How do recruiters use CGPA during the initial shortlisting stage?", "What does an internship prove that grades alone cannot show?", "How can a student balance both without burning out?"], "keywords": ["shortlisting", "hands-on exposure", "academic consistency", "real-world tasks", "balanced profile"], "outline": {"intro": "Hook: Students often ask whether grades or internships matter more on a fresher's resume. Thesis: A decent CGPA opens the interview door, while internships help you shine inside the interview room.", "body1": "Importance of CGPA: shows consistency, discipline, and basic subject clarity, and helps you clear company cut-off criteria.", "body2": "Importance of internships: shows you can apply theory to real projects, meet deadlines, and communicate in a professional setting.", "conclusion": "Summary: Grades and experience complement each other. Final thought: Maintain a healthy CGPA and use semester breaks for practical internships."}, "essay": ["Every college student preparing for placements wonders whether to chase a high CGPA or focus on internships. While people often treat them as opposites, both play distinct and important roles in getting hired.", "A good CGPA acts as your first entry ticket. Many companies receive thousands of applications and use academic scores to shortlist candidates. Consistent grades also show recruiters that you are sincere, disciplined, and capable of understanding core concepts taught in class.", "However, once you reach the interview round, internship experience makes you stand out. Internships prove that you can apply classroom theory to real-world tasks. They give you genuine stories to share about teamwork, fixing mistakes, and meeting deadlines, which makes interviews much more natural and convincing.", "In conclusion, students do not need to sacrifice one for the other. Keeping a solid CGPA ensures you never miss an opportunity, while completing one or two meaningful internships gives you practical confidence. Together, they create a strong, balanced student profile."]}, {"id": 7, "title": "Learning From Failure: Why Mistakes Make Us Stronger", "category": "Campus & Career", "tag": "Growth", "hints": ["Why do most people feel embarrassed when they fail a test or interview?", "What practical lessons can a rejected interview or failed project teach you?", "Can you think of a simple everyday example where practice after failure led to success?"], "keywords": ["resilience", "feedback", "self-reflection", "stepping stone", "growth mindset"], "outline": {"intro": "Hook: Nobody enjoys failing an exam, a match, or a job interview. Thesis: Although failure hurts at first, it is often the most honest teacher we will ever have.", "body1": "Why failure is valuable: reveals weak areas clearly, builds emotional resilience, and teaches humility better than easy wins.", "body2": "How to turn failure into progress: pause, reflect without blaming others, adjust your strategy, and try again with better preparation.", "conclusion": "Summary: Failure is an event, not a permanent label. Final thought: Treat every setback as a stepping stone toward your next breakthrough."}, "essay": ["Most of us grow up trying to avoid failure at all costs. Losing a competition, scoring low in a test, or facing rejection in an interview can feel discouraging. Yet, when we look closely at successful people, we see that failure is rarely the end of the road—it is part of the journey.", "Failure teaches lessons that easy success often hides. When everything goes smoothly, we rarely stop to question our habits. A setback forces us to pause, spot our weak areas, and improve. For example, a student who does not clear a mock interview quickly learns where to polish their answers and body language before the real placement drive.", "Of course, failure only helps if we respond to it with a growth mindset. Instead of giving up or blaming luck, we should ask what went wrong and what we can do differently next time. Each honest attempt builds resilience and reduces the fear of trying again.", "In conclusion, mistakes do not define our worth; they guide our improvement. When we treat failure as feedback rather than defeat, every setback becomes a stepping stone to stronger skills and lasting confidence."]}, {"id": 8, "title": "Teamwork vs. Working Alone", "category": "Campus & Career", "tag": "Workplace", "hints": ["What types of tasks are faster or better done alone?", "How does a diverse team produce better ideas than one person?", "What makes a team actually succeed instead of arguing?"], "keywords": ["collaboration", "shared responsibility", "deep focus", "diverse perspectives", "mutual respect"], "outline": {"intro": "Hook: Some people love group projects, while others prefer working quietly on their own. Thesis: Solo work builds deep focus, while teamwork solves bigger problems through shared strengths.", "body1": "Strengths of working alone: full control over pace, fewer distractions, and clear personal accountability for tasks like writing or coding a module.", "body2": "Strengths of teamwork: combines different talents, sparks creative ideas, divides heavy workloads, and prepares students for real company environments.", "conclusion": "Summary: Great professionals know how to do both well. Final thought: Focus deeply alone, then bring your best work to the team."}, "essay": ["Whether in college labs or corporate offices, people often prefer either working alone or working in a team. Both styles have clear benefits, and knowing when to use each is an important professional skill.", "Working alone is ideal for tasks that require quiet concentration. When you work independently, you can set your own pace, follow your own plan, and focus without interruptions. Tasks such as reading, drafting a report, or debugging a specific problem are often completed faster by one focused person.", "On the other hand, big goals almost always need teamwork. A good team brings together diverse perspectives and complementary skills—one person may be strong at design, another at analysis, and another at presenting. Sharing responsibility also reduces stress and helps members catch errors that one person might miss.", "In conclusion, solo work and teamwork are not enemies; they support each other. Strong individuals make strong teams. When we combine focused personal effort with respectful collaboration, we achieve far more than we ever could alone."]}, {"id": 9, "title": "Is a College Degree Still Necessary for Success?", "category": "Campus & Career", "tag": "Opinion", "hints": ["Why are online courses and skill portfolios becoming so popular today?", "What does a college campus offer beyond just a printed certificate?", "In which fields is a formal degree strictly needed, and where do skills speak louder?"], "keywords": ["formal education", "skill portfolio", "networking", "credibility", "lifelong learning"], "outline": {"intro": "Hook: With free tutorials and online bootcamps everywhere, many ask if a college degree still holds value. Thesis: While skills are the true key to success, a college degree still offers strong structure, credibility, and growth.", "body1": "Why skills alone can work in some areas: creative fields, freelancing, and certain tech roles value real projects and portfolios over certificates.", "body2": "Why a college degree still matters: required for professions like medicine, law, and engineering; provides mentors, friendships, campus placements, and structured foundations.", "conclusion": "Summary: A degree alone is no longer enough, but it remains a strong launchpad. Final thought: Combine your degree with practical, up-to-date skills."}, "essay": ["In an age where anyone can learn coding, design, or marketing online, people frequently ask whether a college degree is still necessary. While self-taught talent is gaining respect, formal college education continues to play a valuable role.", "It is true that a degree by itself does not guarantee success anymore. Many companies look closely at a candidate's projects, internships, and problem-solving ability. In areas like digital media, entrepreneurship, and software development, skilled learners can build impressive careers through strong portfolios.", "However, a college degree offers benefits that are hard to replace. Regulated fields like healthcare, civil engineering, and law strictly require formal qualifications. Beyond textbooks, college gives students a structured environment to build friendships, join clubs, learn from professors, and access campus placement drives.", "In conclusion, success today belongs to people who never stop learning. A college degree is still a powerful foundation, especially when paired with curiosity and practical skills. Think of the degree as the launchpad and your skills as the rocket."]}, {"id": 10, "title": "The Art of Saying 'No' Politely at Work and College", "category": "Campus & Career", "tag": "Soft Skills", "hints": ["Why do beginners often say 'yes' to every request even when they are overloaded?", "What happens to work quality and stress when you take on too much?", "How can you decline a request respectfully while still sounding helpful?"], "keywords": ["healthy boundaries", "burnout", "priorities", "polite refusal", "reliability"], "outline": {"intro": "Hook: Saying 'yes' to everything may seem polite, but it often leads to missed deadlines and exhaustion. Thesis: Learning to say 'no' respectfully protects your time, health, and quality of work.", "body1": "The problem with always saying yes: overcommitment lowers quality, increases stress, and can hurt your reputation if you fail to deliver.", "body2": "How to say no gracefully: thank the person, explain your current priority briefly, and suggest an alternative time or solution when possible.", "conclusion": "Summary: Clear boundaries build trust rather than breaking it. Final thought: Saying no to extra distractions lets you say a stronger yes to what truly matters."}, "essay": ["Many students and new employees feel nervous about saying 'no' to a friend, senior, or manager. We worry that refusing a request will make us look lazy or unhelpful. Yet, agreeing to everything often creates more problems than it solves.", "When we say yes to too many tasks at once, our energy gets divided. Deadlines start clashing, stress rises, and the quality of our work drops. Ironically, promising too much and delivering poorly damages trust far more than an honest refusal would.", "The secret is learning how to say no politely and clearly. A good refusal does not need to sound rude. For example, you can say, 'I would love to help, but I am finishing my project report today. Can we look at this tomorrow afternoon?' This shows respect for the other person while protecting your priorities.", "In conclusion, setting healthy boundaries is a sign of maturity and professionalism. When you politely say no to tasks you cannot handle well, you protect your peace of mind and remain reliable for the commitments that truly matter."]}, {"id": 11, "title": "Will Artificial Intelligence Replace Human Jobs or Help Us?", "category": "Tech & Digital Life", "tag": "AI & Future", "hints": ["Which repetitive tasks is AI already doing faster than humans?", "What human qualities — like empathy, judgment, and creativity — are hard for AI to replace?", "How can students prepare to work WITH AI instead of fearing it?"], "keywords": ["automation", "human empathy", "upskilling", "productivity", "co-pilot"], "outline": {"intro": "Hook: Artificial Intelligence is writing code, answering questions, and designing graphics in seconds. Thesis: Rather than ending human work, AI will reshape jobs and reward people who learn to work alongside it.", "body1": "How AI changes work: automates routine, repetitive tasks like data entry and basic summaries, which means some older job roles will shrink.", "body2": "Why humans remain essential: real-world judgment, empathy, leadership, ethical decisions, and original thinking still need a human mind—and new AI-assisted roles are emerging.", "conclusion": "Summary: Technology has always changed how we work. Final thought: Students who stay curious and use AI as a smart assistant will thrive."}, "essay": ["Artificial Intelligence has quickly moved from science fiction into our classrooms and workplaces. Because AI tools can write essays, generate code, and analyze data in seconds, many students worry about whether machines will take away their future jobs.", "It is true that AI will change the job market. Repetitive and predictable tasks—such as sorting basic data, scheduling, or answering simple customer queries—are increasingly handled by smart software. Jobs that rely purely on routine steps without creative thinking may become fewer over time.", "However, AI works best as a co-pilot rather than a full replacement for people. Machines do not possess genuine empathy, moral judgment, or real-life accountability. Doctors, teachers, engineers, and managers still need human understanding to guide decisions and connect with people. At the same time, AI is creating fresh careers in data, security, and creative problem-solving.", "In conclusion, AI will not simply replace humans, but people who know how to use AI wisely may replace those who refuse to adapt. By focusing on creativity, communication, and continuous upskilling, students can turn AI into their greatest career helper."]}, {"id": 12, "title": "Life Without a Smartphone for One Week", "category": "Tech & Digital Life", "tag": "Creative", "hints": ["What daily habits would immediately feel strange without your phone?", "What peaceful or positive things might you notice after day two or three?", "What does this thought experiment teach us about healthy phone use?"], "keywords": ["digital detox", "notifications", "mindfulness", "real-world connection", "habit"], "outline": {"intro": "Hook: For most of us, our smartphone is the first thing we touch in the morning and the last thing we see at night. Thesis: Spending one week without a phone would feel difficult at first, but it would reveal how much calm and time we can reclaim.", "body1": "The initial challenge: missing quick maps, digital payments, instant messages, and the urge to check notifications out of pure habit.", "body2": "The surprising rewards: deeper sleep, better focus while studying, longer face-to-face talks with family, and noticing the world around us.", "conclusion": "Summary: Smartphones are wonderful tools, not masters. Final thought: Even short daily breaks from screens can refresh our minds."}, "essay": ["Imagine waking up tomorrow and locking your smartphone inside a drawer for seven whole days. For today's students, that idea sounds both scary and oddly refreshing. A week without a phone would certainly test our daily routines, yet it could also teach us a lot about ourselves.", "The first two days would probably feel awkward. Without a phone, simple tasks like checking the time, paying via QR code, or texting a friend about class notes would require extra planning. Our hands might even reach into empty pockets out of pure habit, showing how deeply notifications control our attention.", "By the middle of the week, however, the quiet would begin to feel peaceful. Without endless short videos and messages, there would be extra hours for reading, walking, or talking face to face with family and friends. Sleep would likely improve too, since bright screens would no longer keep the brain awake at night.", "In conclusion, smartphones are helpful tools, but we should control them rather than letting them control us. Even if we cannot give them up for a full week, taking a short digital detox every evening can bring back focus and calm."]}, {"id": 13, "title": "Social Media: Connecting Us or Making Us Lonely?", "category": "Tech & Digital Life", "tag": "Debate", "hints": ["How does social media help students stay in touch with distant friends and learning communities?", "Why can scrolling through 'perfect' highlight reels make people feel left out or anxious?", "How can we use social media in a healthier, more meaningful way?"], "keywords": ["virtual connection", "comparison trap", "highlight reel", "meaningful interaction", "mindful scrolling"], "outline": {"intro": "Hook: With one tap, we can message a friend across the globe, yet many young people report feeling lonelier than ever. Thesis: Social media connects us easily, but passive scrolling and comparison can quietly create loneliness.", "body1": "How it connects: keeps distant family close, helps students find study groups, job alerts, and creative communities with shared interests.", "body2": "How it isolates: comparing our real lives to edited highlight reels, replacing real conversations with quick likes, and losing hours to mindless feeds.", "conclusion": "Summary: The effect depends on how we use it. Final thought: Use social media to start real conversations, not to replace them."}, "essay": ["Social media was built to bring the world closer together. Today, billions of people share photos, messages, and ideas online every day. Yet, a surprising question remains: is social media truly connecting us, or is it making us feel more alone?", "On the positive side, social platforms remove distance. Students living in hostels can video-call their families anytime, reconnect with school friends, and join online communities for coding, art, or placement preparation. For shy individuals, online spaces can also make it easier to find people who share their hobbies.", "At the same time, heavy use can create a quiet sense of loneliness. Most people post only their happiest moments—a polished highlight reel—which pushes others into an unfair comparison trap. Counting likes and scrolling silently for hours cannot replace the warmth of laughing with a friend in person.", "In conclusion, social media itself is neither good nor bad; it mirrors our habits. When we use it actively to message loved ones and learn new things, it brings us closer. When we let it replace real-world friendships, loneliness grows."]}, {"id": 14, "title": "Online Classes vs. Traditional Classroom Learning", "category": "Tech & Digital Life", "tag": "Education", "hints": ["What makes online courses convenient for learning new skills?", "What special energy and focus do you get inside a physical classroom?", "How can blended learning combine both approaches?"], "keywords": ["flexibility", "interactive environment", "self-discipline", "peer learning", "blended learning"], "outline": {"intro": "Hook: Today a student can attend a lecture in a college hall or watch one on a laptop at midnight. Thesis: Online classes offer unmatched convenience, while physical classrooms provide deeper engagement and community.", "body1": "Strengths of online learning: learn from anywhere, pause and replay tough lessons, and access global instructors at low cost.", "body2": "Strengths of physical classrooms: fewer home distractions, immediate teacher feedback, lab practice, and motivating peer energy.", "conclusion": "Summary: Both formats serve students well. Final thought: Blended learning uses the best features of technology and human teaching."}, "essay": ["Education has evolved rapidly over the last decade. Students now have the choice between attending traditional physical classrooms and learning online from home. Both methods offer unique benefits for learners.", "Online classes are loved for their flexibility and reach. A student in any town can learn from top educators around the world without spending time or money on travel. Recorded videos also allow beginners to pause, take notes, and replay difficult topics until they feel completely confident.", "However, traditional classrooms provide an atmosphere that screens struggle to match. Sitting with classmates encourages healthy competition, teamwork, and instant discussions. Teachers can read students' expressions and clarify doubts on the spot. Moreover, a structured classroom keeps distractions away, which helps students who struggle with self-discipline at home.", "In conclusion, online learning is wonderful for self-paced upskilling, while physical classrooms remain vital for hands-on practice and social growth. Combining both in a blended learning model gives students the richest educational experience."]}, {"id": 15, "title": "Digital Payments and the Rise of a Cashless Society", "category": "Tech & Digital Life", "tag": "Society & Tech", "hints": ["How have QR codes and UPI changed everyday shopping from tea stalls to big malls?", "What risks exist with cashless payments, such as internet issues or online scams?", "How can users stay safe while enjoying digital convenience?"], "keywords": ["convenience", "transparency", "cyber fraud", "financial tracking", "digital literacy"], "outline": {"intro": "Hook: From buying a cup of tea to paying college fees, scanning a QR code has replaced hunting for exact change. Thesis: Digital payments make daily life faster and more transparent, provided we stay alert to safety and overspending.", "body1": "Benefits of going cashless: instant transactions, no worry about loose change, clear spending history, and safer than carrying large amounts of cash.", "body2": "Challenges to watch: network failures, online phishing scams, and the temptation to overspend because digital money feels less 'real' than paper notes.", "conclusion": "Summary: Digital payments are here to stay. Final thought: Smart security habits and basic budgeting let everyone enjoy a cashless world safely."}, "essay": ["Not long ago, stepping out of the house without a wallet full of cash meant you could not buy even a bus ticket. Today, a simple smartphone scan pays for groceries, snacks, and train tickets in seconds. Digital payments have transformed everyday life.", "The biggest advantage of cashless transactions is convenience. There is no hassle of carrying heavy coins or arguing over exact change. Every payment is automatically recorded, which helps individuals track their monthly expenses and improves financial transparency across small and large businesses alike.", "Still, a cashless society comes with a few challenges. Poor internet connectivity can stall payments at awkward moments, and elderly citizens may need patience to learn new apps. Digital fraud is another serious concern, as scammers try to trick careless users into sharing OTPs or clicking fake links. Also, tapping a screen makes it easier to overspend without noticing.", "In conclusion, digital payments have made life faster, cleaner, and more efficient. By staying alert against scams, keeping a little emergency cash, and watching our budgets, we can enjoy all the benefits of a cashless future safely."]}, {"id": 16, "title": "Cyber Safety: Staying Smart in an Online World", "category": "Tech & Digital Life", "tag": "Awareness", "hints": ["What personal details do people accidentally overshare online?", "What are two common online traps, like fake job offers or weak passwords?", "What simple daily habits keep a student's accounts safe?"], "keywords": ["privacy", "strong passwords", "phishing", "two-factor authentication", "digital footprint"], "outline": {"intro": "Hook: We lock our front doors every night, yet we often leave our digital lives wide open. Thesis: Practicing basic cyber safety is just as important today as staying safe on the street.", "body1": "Common online risks: phishing links, fake placement or lottery messages, public Wi-Fi snooping, and reusing the same simple password everywhere.", "body2": "Easy safety habits: use strong unique passwords, turn on two-factor authentication, verify links before clicking, and think twice before posting personal details.", "conclusion": "Summary: Technology is safe when users are informed. Final thought: A few seconds of caution online can save you from major trouble."}, "essay": ["Almost every part of student life—banking, shopping, studying, and job hunting—now happens online. While the internet makes life wonderfully convenient, it also exposes us to digital risks that require everyday awareness.", "Online threats often look harmless at first glance. Scammers send fake messages promising instant jobs, huge discounts, or urgent bank updates to trick people into clicking harmful links. Using weak passwords like '123456' or sharing too much personal information on public profiles makes it even easier for criminals to misuse an account.", "Fortunately, staying safe does not require being a cybersecurity expert. Simple habits make a huge difference. Students should use strong, different passwords for important accounts and turn on two-factor authentication. Checking the sender's address before clicking links, avoiding sensitive logins on unknown public Wi-Fi, and keeping devices updated protect us from most attacks.", "In conclusion, our digital footprint stays with us for years. Treating cyber safety as a normal daily habit—just like wearing a helmet while riding—lets us explore, learn, and grow online with peace of mind."]}, {"id": 17, "title": "Are Video Games Good or Bad for Students?", "category": "Tech & Digital Life", "tag": "Debate", "hints": ["What skills like quick thinking, strategy, or teamwork can video games actually improve?", "When does gaming cross the line from fun hobby to harmful distraction?", "How can students set healthy time limits?"], "keywords": ["hand-eye coordination", "stress relief", "moderation", "sleep cycle", "healthy balance"], "outline": {"intro": "Hook: Parents often blame video games for low marks, while students argue games help them relax. Thesis: Video games can sharpen the mind in moderation, but excessive gaming harms health and studies.", "body1": "Positive side of gaming: improves quick decision-making, hand-eye coordination, teamwork in multiplayer games, and offers fun stress relief after classes.", "body2": "Negative side of excess gaming: steals sleep, reduces physical exercise, lowers focus on academics, and can turn into an unhealthy habit.", "conclusion": "Summary: The game is not the villain—lack of balance is. Final thought: Enjoy gaming as a timed reward after finishing your daily goals."}, "essay": ["Video games are one of the most popular hobbies among young people today. While critics worry that games waste valuable time, players argue that modern games are creative and mentally engaging. The truth lies in how much time we spend playing.", "When played in moderation, video games offer several real benefits. Strategy and puzzle games train problem-solving skills, patience, and quick decision-making. Multiplayer games encourage clear communication and teamwork with friends. After a tiring day of lectures or exams, thirty minutes of gaming can also be a cheerful way to unwind.", "Problems appear only when gaming takes over daily priorities. Playing late into the night ruins sleep cycles and leaves students tired in class. Sitting in front of a screen for hours without exercise can also affect posture and eyesight, while unfinished assignments pile up.", "In conclusion, video games are neither purely good nor purely bad. Like any form of entertainment, they work best in moderation. When students finish their studies and outdoor activities first, gaming becomes a fun, harmless reward."]}, {"id": 18, "title": "Should Students Use AI Tools for Homework and Assignments?", "category": "Tech & Digital Life", "tag": "Education", "hints": ["What is the difference between using AI to understand a topic vs. copy-pasting answers?", "How can AI act like a patient personal tutor for beginners?", "What happens in an exam or interview if you never practiced thinking on your own?"], "keywords": ["learning aid", "original thinking", "academic honesty", "personal tutor", "critical skills"], "outline": {"intro": "Hook: With AI chatbots answering homework questions in seconds, schools and colleges face a brand-new challenge. Thesis: Students should use AI as a study guide to learn faster, never as a shortcut to skip thinking.", "body1": "Smart ways to use AI: explaining tough concepts in simple words, generating practice quizzes, checking grammar, and brainstorming essay outlines.", "body2": "Danger of misusing AI: copy-pasting work weakens writing and coding skills, breaks academic honesty, and leaves students helpless in live interviews.", "conclusion": "Summary: AI should strengthen your brain, not replace it. Final thought: Use AI to ask 'why' and 'how,' then write your final work in your own voice."}, "essay": ["AI tools have quickly become a regular part of student life. Whenever a tough assignment appears, a ready-made answer is just one prompt away. This raises an important question: should students be allowed to use AI for homework?", "Used thoughtfully, AI is like a patient tutor available at any hour. A beginner who feels shy asking doubts in class can ask an AI tool to explain a tough concept step by step, suggest practice questions, or point out grammar mistakes in a draft. This builds confidence and saves hours of confusion.", "However, copying AI-generated answers directly without understanding them hurts the student most. Assignments exist to train your brain, not just to fill pages. If a student relies on copy-paste shortcuts, they fail to build real writing, coding, and logical skills—and that gap quickly shows up during closed-book exams and placement interviews.", "In conclusion, banning AI completely is unrealistic, but using it blindly is harmful. Students should treat AI as a helpful coach that explains and guides, while always doing the final thinking and writing themselves."]}, {"id": 19, "title": "Too Much Screen Time: How to Protect Our Focus", "category": "Tech & Digital Life", "tag": "Wellness", "hints": ["How many hours a day do students spend looking at phones, laptops, and TVs?", "What physical and mental signs tell us we are getting too much screen time?", "What simple, realistic rules can reduce screen fatigue?"], "keywords": ["eye strain", "attention span", "digital fatigue", "offline hobbies", "intentional breaks"], "outline": {"intro": "Hook: Between online notes, coding labs, and evening reels, our eyes barely get a break from glowing screens. Thesis: Managing screen time thoughtfully is essential for protecting our eyes, sleep, and concentration.", "body1": "Effects of excess screens: dry eyes, neck pain, shorter attention spans from rapid scrolling, and restless sleep.", "body2": "Practical fixes: follow the 20-20-20 eye rule, keep phones away during meals and study hours, and schedule offline hobbies like walking or sports.", "conclusion": "Summary: Screens are part of modern life, but rest is part of human health. Final thought: Small daily limits bring back sharper focus and better energy."}, "essay": ["From attending lectures on laptops to relaxing with videos on smartphones, screens surround us from morning until night. While digital devices help us learn and stay connected, excessive screen time is quietly harming our focus and health.", "Spending uninterrupted hours staring at displays takes a clear toll. Physically, it leads to eye strain, headaches, and stiff necks. Mentally, jumping rapidly between notifications and short videos trains the brain to expect constant entertainment, making it harder to concentrate on a single textbook chapter or deep task.", "Fortunately, we do not need to abandon technology to feel better. Small, practical habits can restore balance. Following the 20-20-20 rule—looking 20 feet away for 20 seconds every 20 minutes—relaxes the eyes. Keeping phones in another room during study blocks and switching off screens thirty minutes before bed improves both concentration and sleep quality.", "In conclusion, protecting our attention is one of the smartest skills a student can build today. By taking regular offline breaks and enjoying screen-free hobbies, we can stay healthy, rested, and genuinely productive."]}, {"id": 20, "title": "Automation in Daily Life: Blessing or Laziness?", "category": "Tech & Digital Life", "tag": "Modern Life", "hints": ["What everyday machines or apps save us hours of manual effort today?", "Does relying on smart gadgets make us forget basic everyday skills?", "How can we use the time saved by automation meaningfully?"], "keywords": ["efficiency", "smart appliances", "time-saving", "over-dependence", "meaningful effort"], "outline": {"intro": "Hook: Washing machines, food delivery apps, and voice assistants now handle chores that once took half a day. Thesis: Automation in daily life is a great blessing as long as we use the saved time wisely and stay active.", "body1": "Why automation helps: reduces boring physical chores, lowers human error, and frees up time for study, family, and creative work.", "body2": "The hidden risk: over-dependence can reduce physical movement and basic life skills like mental math, navigation, or simple cooking.", "conclusion": "Summary: Convenience should support an active life, not replace it. Final thought: Let machines handle routine chores while we invest our energy in learning and health."}, "essay": ["Everyday life today is full of quiet automation. Alarms wake us up, washing machines clean our clothes, GPS guides our routes, and apps deliver groceries to our doorstep. Many people wonder whether all this convenience is a wonderful blessing or a path to laziness.", "On the bright side, automation saves precious time and energy. Chores that once exhausted families now finish at the press of a button. For busy students and working parents, smart tools reduce stress and create extra hours for learning, rest, and spending time with loved ones.", "Yet, there is a small catch when we rely on automation for everything. When apps remember every phone number, calculate every bill, and bring every meal to our door, we risk losing basic mental sharpness and daily physical movement. Comfort becomes unhealthy if it keeps us sitting on the sofa all day.", "In conclusion, automation is a blessing when we stay in charge of our habits. By letting technology simplify routine chores while still choosing to walk, cook, and think actively, we enjoy the best of modern comfort without losing our strength."]}, {"id": 21, "title": "Early Bird vs. Night Owl: Which Schedule Works Better?", "category": "Everyday & Fun", "tag": "Lifestyle", "hints": ["Why do morning people love starting their day before everyone else wakes up?", "Why do night owls feel more creative and focused late at night?", "What matters more for students — waking up at 5 AM or getting consistent sleep?"], "keywords": ["body clock", "quiet hours", "consistency", "productivity", "quality sleep"], "outline": {"intro": "Hook: Some students bounce out of bed at 5 AM, while others do their best studying at midnight. Thesis: Both early birds and night owls can succeed if they protect their sleep and stay consistent.", "body1": "Strengths of early birds: aligns smoothly with college and office timings, offers peaceful morning air, and builds a sense of early achievement.", "body2": "Strengths of night owls: enjoys zero daytime interruptions, calm silence for deep creative work, and natural peak energy in the evening.", "conclusion": "Summary: Success depends on focus and rest, not the hour on the clock. Final thought: Know your natural rhythm and always guard seven to eight hours of sleep."}, "essay": ["People often divide the world into two playful camps: early birds who love the sunrise and night owls who come alive after dinner. Students frequently wonder which routine is truly better for academic and career success.", "Early birds enjoy a clear practical advantage because most colleges, exams, and offices start in the morning. Waking up early gives you peaceful, distraction-free hours to exercise, revise notes, and plan the day before messages start arriving. Finishing an important task before breakfast also boosts confidence.", "Night owls, however, are no less productive. Late at night, the house is silent, phones stop ringing, and creative thoughts often flow freely. Many programmers, writers, and designers find their deepest concentration when the rest of the world is asleep.", "In conclusion, there is no magic hour that guarantees success. What truly matters is consistency and getting enough quality sleep every day. Whether you shine at dawn or at midnight, respecting your body clock will help you do your best work."]}, {"id": 22, "title": "Tea vs. Coffee: The Great Student Debate", "category": "Everyday & Fun", "tag": "Fun Debate", "hints": ["What cozy memories and campus moments are linked to a cup of chai?", "Why do many students reach for coffee during late-night exam prep?", "What do both drinks have in common in student life?"], "keywords": ["refreshing", "energy boost", "campus culture", "ritual", "conversation starter"], "outline": {"intro": "Hook: Walk into any college canteen during a break and you will see two loyal teams: tea lovers and coffee fans. Thesis: While tea brings warmth and comfort and coffee brings a bold energy kick, both are really about connection.", "body1": "The case for tea: soothing, affordable, gentle on the body, and deeply tied to rainy evenings and friendly roadside chats.", "body2": "The case for coffee: rich aroma, stronger alertness for late-night studying or coding, and fun varieties from filter coffee to iced lattes.", "conclusion": "Summary: Each cup suits a different mood. Final thought: The best drink is whichever one you share with good friends."}, "essay": ["Few campus debates are as lighthearted and passionate as tea versus coffee. From exam mornings to rainy afternoon breaks, both drinks have earned a special place in every student's heart.", "Tea lovers praise chai for its comforting warmth and variety. Whether it is ginger tea, masala chai, or simple green tea, a hot cup feels soothing after a long lecture. It is affordable, gentle on the stomach, and closely tied to relaxed conversations with friends at the campus tea stall.", "Coffee fans, on the other hand, swear by its bold aroma and quick energy boost. During late-night assignment sprints or early morning placement prep, a cup of strong filter coffee or cold coffee helps sharpen focus and chase away sleepiness. For many, the smell of fresh coffee alone signals it is time to get to work.", "In conclusion, declaring one winner is almost impossible because both drinks shine in different moments. Tea comforts the soul, while coffee sparks energy. In the end, the best cup is simply the one shared over laughter during a well-earned break."]}, {"id": 23, "title": "What If We Had a 4-Day Work and Study Week?", "category": "Everyday & Fun", "tag": "Future Ideas", "hints": ["How would an extra day off each week change students' and employees' energy levels?", "What challenges might companies or colleges face when fitting work into four days?", "Could happier, better-rested people actually get just as much done?"], "keywords": ["productivity", "rested mind", "longer shifts", "personal projects", "work-life balance"], "outline": {"intro": "Hook: Imagine having a three-day weekend every single week. Thesis: A 4-day week could boost happiness and focus, though it requires smart planning to keep productivity high.", "body1": "Exciting benefits: less burnout, more time for hobbies, upskilling, and family, plus lower travel costs and pollution.", "body2": "Practical challenges: longer daily hours could feel tiring, and essential services like hospitals, shops, and transport still need coverage all week.", "conclusion": "Summary: Quality of work matters more than just sitting at a desk for five days. Final thought: Testing flexible 4-day models where possible is a smart step toward modern well-being."}, "essay": ["For generations, a five- or six-day week has been treated as the normal rhythm of work and study. Recently, however, several companies around the world have experimented with a four-day week, sparking an exciting question: could working fewer days actually help us do better?", "The benefits of a four-day week are easy to imagine. With a three-day weekend, students and employees would return on Monday feeling genuinely rested rather than exhausted. The extra day could be used for learning new skills, spending time with family, exercising, or simply recharging. Fewer commute days would also save money and reduce traffic.", "Of course, the idea has real challenges. Squeezing five days of syllabus or office work into four days could create stressful, overly long workdays. Moreover, sectors like healthcare, banking, retail, and emergency services cannot simply close for three days, so teams would need careful shift planning.", "In conclusion, a four-day week reminds us that smart, focused effort beats tired hours at a desk. While it may not fit every profession immediately, adopting more flexible schedules can make work healthier and more productive for everyone."]}, {"id": 24, "title": "Money Can't Buy Happiness: True or False?", "category": "Everyday & Fun", "tag": "Opinion", "hints": ["How does having enough money remove daily stress about food, rent, and healthcare?", "What precious parts of happiness — like true friendship or peace of mind — cannot be bought?", "What is the healthiest way to think about money?"], "keywords": ["basic security", "peace of mind", "meaningful relationships", "contentment", "tool not a goal"], "outline": {"intro": "Hook: We have all heard the famous saying that money cannot buy happiness, yet everyone works hard to earn it. Thesis: Money cannot buy true joy on its own, but having enough money creates the security that lets happiness grow.", "body1": "Where money truly helps: pays for healthy food, education, healthcare, safe housing, and freedom from constant financial worry.", "body2": "Where money falls short: cannot purchase genuine love, loyal friends, good character, or lasting inner peace once basic needs are met.", "conclusion": "Summary: Money is a helpful tool, not the final destination. Final thought: Earn honestly for comfort and freedom, and invest your heart in people and purpose."}, "essay": ["The saying 'money can't buy happiness' is repeated so often that people rarely stop to examine both sides of it. In real life, the relationship between money and happiness is more balanced than a simple true or false.", "First, we must be honest about how much money matters for basic comfort. Financial stability pays for nutritious food, quality education, medical care, and a safe home. When a family does not have to worry about paying next month's bills, stress drops sharply. Money also gives us the freedom to travel, support loved ones, and help others.", "However, once our basic needs are comfortably met, extra wealth does not automatically bring extra joy. Money can buy a luxury bed, but not peaceful sleep; it can buy expensive gifts, but not loyal friendships or genuine respect. People who chase wealth endlessly while ignoring health and family often feel empty.", "In conclusion, money is an essential tool for a secure life, not a magic formula for happiness. True contentment comes from balancing financial responsibility with kindness, good health, and meaningful relationships."]}, {"id": 25, "title": "Traveling Solo vs. Traveling With Friends", "category": "Everyday & Fun", "tag": "Travel", "hints": ["What kind of freedom and self-confidence do you gain from a solo trip?", "Why are group trips with friends full of laughter and shared memories?", "Which style fits different kinds of destinations?"], "keywords": ["independence", "shared memories", "flexibility", "safety", "personal discovery"], "outline": {"intro": "Hook: Nothing refreshes the mind quite like packing a bag and exploring a new place. Thesis: Traveling solo builds independence and calm, while traveling with friends creates unforgettable shared joy.", "body1": "Joy of solo travel: total freedom to pick your schedule, stop wherever you like, meet new locals, and discover how capable you are on your own.", "body2": "Joy of group travel: shared jokes, splitting hotel and food costs, feeling safer in unfamiliar places, and reliving stories together for years.", "conclusion": "Summary: Both styles enrich your life in unique ways. Final thought: Enjoy group trips for celebration, and try a solo trip at least once to grow."}, "essay": ["Travel opens our eyes to new cultures, foods, and landscapes. Whenever a holiday approaches, travelers often choose between two exciting styles: heading out solo or planning a trip with friends.", "Traveling solo offers complete freedom. You decide when to wake up, which museum to visit, and how long to sit by a beach without waiting for a group vote. Navigating train stations and unfamiliar streets on your own builds real self-confidence and often makes it easier to strike up friendly conversations with locals.", "On the other hand, traveling with friends multiplies the fun. Long bus rides turn into singing sessions, funny mistakes become lifelong inside jokes, and sharing rooms or cabs makes the trip much more budget-friendly. Having trusted companions nearby also adds comfort and safety when exploring new places.", "In conclusion, solo travel teaches you who you are, while group travel celebrates the people you love. Both experiences are worth having. A mix of quiet solo adventures and lively trips with friends makes life truly memorable."]}, {"id": 26, "title": "Books vs. Movies: Which Tells a Better Story?", "category": "Everyday & Fun", "tag": "Culture", "hints": ["How does reading a book let your own imagination build the world?", "What magic do visuals, music, and acting bring to a movie?", "Why do people often say 'the book was better'?"], "keywords": ["imagination", "visual storytelling", "character depth", "emotional impact", "entertainment"], "outline": {"intro": "Hook: Whenever a famous novel becomes a movie, fans immediately argue over which version is better. Thesis: Books offer deeper imagination and detail, while movies deliver powerful shared emotions in just two hours.", "body1": "Magic of books: lets you hear a character's inner thoughts, builds vocabulary, and lets your mind paint every scene uniquely.", "body2": "Magic of movies: combines cinematography, background music, and expressive acting to bring stories alive quickly for groups of friends or family.", "conclusion": "Summary: Books and movies are different art forms, not rivals. Final thought: Read to dive deep, and watch to experience stories together."}, "essay": ["Humans have loved stories since ancient times, and today we enjoy them mainly through books and movies. Whenever a popular book is adapted for the big screen, audiences love debating which format tells a better story.", "Books have a unique power because they invite the reader to become a co-creator. Pages allow authors to explore a character's inner thoughts, hidden feelings, and rich backstories without rushing. Reading also strengthens imagination, focus, and vocabulary, making each chapter feel deeply personal.", "Movies, however, shine through sight and sound. A great film blends stunning visuals, expressive acting, and emotional music to pull viewers into another world within minutes. Because a movie finishes in about two hours, it is also a wonderful social experience that friends and families can enjoy together.", "In conclusion, books and movies do not need to compete. Books give us quiet depth and freedom of imagination, while movies give us vivid sights, sound, and shared excitement. Enjoying both makes us richer storytellers and thinkers."]}, {"id": 27, "title": "City Life vs. Village Life", "category": "Everyday & Fun", "tag": "Lifestyle", "hints": ["What career, education, and entertainment options attract people to big cities?", "What peace, fresh air, and community warmth make villages special?", "How is modern technology slowly bridging the gap between the two?"], "keywords": ["opportunities", "fast-paced", "fresh air", "close-knit community", "quality of life"], "outline": {"intro": "Hook: People living in busy cities dream of peaceful villages, while village youth often dream of bright city lights. Thesis: Cities offer faster opportunities and facilities, whereas villages offer calm nature and close community ties.", "body1": "Life in a city: top colleges, diverse jobs, modern hospitals, fast transport, and exciting cultural events—balanced against traffic, noise, and high costs.", "body2": "Life in a village: clean air, open green spaces, fresh food, friendly neighbors, and slower, less stressful days—balanced against fewer specialized jobs.", "conclusion": "Summary: Each environment satisfies different needs at different stages of life. Final thought: Improving digital connectivity in villages can bring the best of both worlds together."}, "essay": ["The choice between city life and village life is a timeless topic. Both places offer very different rhythms of living, and each holds a special charm depending on what a person values most.", "Cities are centers of opportunity and convenience. They offer leading universities, varied career options, advanced hospitals, and lively shopping or entertainment hubs. Living in a city exposes young people to diverse cultures and fast-moving ideas. However, crowded streets, air pollution, and high rent can make urban life tiring.", "Village life moves at a gentler, healthier pace. Mornings begin with fresh air, greenery, and quieter surroundings. Neighbors usually know and support one another like extended family, creating a warm sense of belonging. Though villages may have fewer big offices or malls, everyday life feels less rushed and closer to nature.", "In conclusion, cities fuel ambition and convenience, while villages nurture peace and community. Today, better roads and high-speed internet are helping smaller towns grow too, allowing more people to enjoy modern careers without leaving their roots behind."]}, {"id": 28, "title": "If I Could Invent One Useful App for Students", "category": "Everyday & Fun", "tag": "Creative", "hints": ["What annoying everyday problem do college students face (notes, budgeting, exam prep, or canteen queues)?", "What 2 or 3 simple features would your dream app have?", "How would it make campus life calmer or smarter?"], "keywords": ["daily struggle", "user-friendly", "smart reminder", "time-saver", "student-centered"], "outline": {"intro": "Hook: Students already have dozens of apps on their phones, yet campus life still gets chaotic during exam week. Thesis: If I could invent one student app, I would build a simple 'Campus Buddy' that unites schedules, notes, and gentle study goals.", "body1": "The problem it solves: students juggle scattered WhatsApp messages, PDFs, assignment deadlines, and attendance counts across too many places.", "body2": "Key features: a clean daily planner, one-tap shared class notes, a 25-minute focus timer, and a friendly reminder for water breaks and sleep.", "conclusion": "Summary: Good technology reduces clutter rather than adding to it. Final thought: One calm, well-designed app could help students study smarter with less stress."}, "essay": ["Students today use separate apps for chatting, reading PDFs, checking timetables, and setting alarms. Ironically, switching between so many tools often causes distraction instead of organization. If I could invent one useful app for students, I would create an all-in-one planner called 'Campus Buddy.'", "The main goal of this app would be to remove daily confusion. Many students miss deadlines or forget lab records simply because updates get buried inside busy group chats. Campus Buddy would automatically organize class timetables, assignment due dates, and attendance percentages on one clean, clutter-free screen.", "To make studying friendlier, the app would include two helpful features: a shared revision folder where classmates can exchange neat notes, and a built-in 25-minute focus timer that mutes distracting notifications. At the end of the day, it would celebrate small wins rather than making students feel guilty.", "In conclusion, the best inventions solve everyday problems in the simplest way possible. By keeping schedules, notes, and healthy study habits in one calm place, a student-centered app could turn stressful semesters into confident, enjoyable learning."]}, {"id": 29, "title": "The Power of a Good First Impression", "category": "Everyday & Fun", "tag": "Soft Skills", "hints": ["How quickly do people form an initial opinion when they meet someone new?", "What small details — like posture, a warm smile, and punctuality — create a positive impression?", "Can a bad first impression be fixed, and why is starting well still easier?"], "keywords": ["body language", "punctuality", "warm smile", "confidence", "lasting impact"], "outline": {"intro": "Hook: Within the first few seconds of walking into an interview room, people begin forming an impression of you. Thesis: A sincere, confident first impression opens doors and builds instant trust.", "body1": "What shapes a first impression: neat appearance, arriving on time, steady eye contact, a polite greeting, and attentive listening.", "body2": "Why it matters in placements and life: sets a positive tone for the whole conversation; while second chances exist, starting strong gives you a clear edge.", "conclusion": "Summary: Good first impressions are built on respect, not expensive clothes. Final thought: Show up prepared, polite, and genuine wherever you go."}, "essay": ["It takes only a few seconds to form a first impression, yet that quick moment can shape how someone views us for a long time. Whether meeting a new classmate, a professor, or a placement interviewer, starting on a positive note makes every conversation smoother.", "Creating a good first impression does not require fancy clothes or big speeches. Simple habits speak the loudest. Arriving on time shows respect for the other person's schedule. Clean, neat attire, upright posture, gentle eye contact, and a warm smile immediately signal confidence and friendliness.", "In campus interviews, a strong opening sets the mood for the entire discussion. When a candidate greets the panel politely and speaks clearly, interviewers feel relaxed and eager to hear more. Although a rough start can sometimes be repaired later, working uphill takes much more effort than starting well.", "In conclusion, a good first impression is really an act of kindness and preparation. When we present ourselves with honesty, energy, and respect, we invite trust and create opportunities before we even finish our first sentence."]}, {"id": 30, "title": "Why Cooking Is a Must-Have Life Skill for Everyone", "category": "Everyday & Fun", "tag": "Life Skills", "hints": ["What happens when a student moves to a new city for a job and cannot cook basic meals?", "How does cooking your own food help both your health and your monthly budget?", "Why should cooking be learned by all genders, not just one?"], "keywords": ["independence", "healthy eating", "budget-friendly", "basic survival", "creative joy"], "outline": {"intro": "Hook: Ordering food online is easy, until your monthly budget runs out or your stomach misses simple home food. Thesis: Cooking is a basic survival skill that every young adult should learn for health, savings, and independence.", "body1": "Practical benefits: saves a lot of money compared to daily takeout, lets you control oil, salt, and nutrition, and keeps you independent anywhere in the world.", "body2": "Personal joy: breaks old stereotypes since everyone eats, acts as a relaxing creative break, and brings friends together over shared meals.", "conclusion": "Summary: You do not need to be a master chef—just knowing five simple dishes changes your life. Final thought: Start learning simple cooking before graduation."}, "essay": ["For many students, the first real shock of living away from home after graduation is realizing how hard it is to eat well every day. Relying on restaurant meals or instant noodles quickly becomes expensive and unhealthy. This is why basic cooking is an essential life skill for everyone.", "Knowing how to cook gives you true independence. When you can prepare simple meals like rice, dal, stir-fried vegetables, or omelets, you never feel helpless in a new city. Cooking at home also saves a surprising amount of money each month and lets you choose fresh, clean ingredients that keep your energy high.", "Beyond health and savings, cooking is a skill that belongs to all genders equally—because everyone needs to eat. Many people also discover that chopping vegetables and trying a new recipe after work is a calming, creative hobby. Sharing a homemade meal is one of the warmest ways to welcome friends.", "In conclusion, you do not need to cook grand feasts to benefit from the kitchen. Mastering even a handful of simple, nutritious dishes prepares students for a healthier, happier, and more independent adult life."]}, {"id": 31, "title": "Plastic-Free Campus: Small Steps, Big Impact", "category": "Society & Environment", "tag": "Environment", "hints": ["Where do we see the most single-use plastic on a college campus (bottles, cups, wrappers)?", "What easy swaps can students make every single day?", "How can student clubs encourage everyone to join in?"], "keywords": ["single-use plastic", "reusable bottle", "eco-friendly", "collective effort", "sustainable habits"], "outline": {"intro": "Hook: Walk past a college canteen after lunch and you will quickly notice bins overflowing with disposable cups and wrappers. Thesis: Making a campus plastic-free does not require giant budgets—it starts with small, consistent student habits.", "body1": "Why plastic is a problem: single-use items are used for five minutes but pollute soil and water for hundreds of years.", "body2": "Easy campus solutions: carrying reusable steel bottles and cloth bags, installing clean water refill stations, and using paper or steel plates at events.", "conclusion": "Summary: Thousands of small daily choices create massive change. Final thought: A cleaner campus inspires greener habits for life."}, "essay": ["Single-use plastic is so convenient that we barely notice how much of it we throw away every day. On a busy college campus, hundreds of disposable water bottles, plastic straws, and food wrappers end up in trash bins before evening. Turning a campus plastic-free may sound ambitious, yet small everyday steps can create a huge difference.", "Plastic waste harms the environment because it does not break down naturally. Discarded bags and bottles clog drains, pollute rivers, and endanger stray animals. Since colleges bring thousands of young people together in one place, reducing waste on campus immediately cuts down a large pile of daily garbage.", "The best solutions are simple and affordable. Students can carry a reusable metal water bottle and a foldable cloth bag in their backpacks. Colleges can support this habit by placing clean drinking-water refill stations near every block and switching to steel or biodegradable plates during cultural fests and canteen hours.", "In conclusion, environmental care does not begin in distant conferences; it begins with what we hold in our hands today. When students choose reusable habits together, a cleaner, greener campus becomes effortless."]}, {"id": 32, "title": "Electric Vehicles: Are They the Future of Travel?", "category": "Society & Environment", "tag": "Green Tech", "hints": ["Why are electric scooters and cars becoming so common on Indian roads?", "What hurdles — like charging stations or battery cost — still need improvement?", "How do EVs help reduce city air and noise pollution?"], "keywords": ["zero tailpipe emissions", "charging infrastructure", "running cost", "clean energy", "green mobility"], "outline": {"intro": "Hook: Quiet electric scooters and cars are now a familiar sight on our streets. Thesis: Electric vehicles are strongly positioned to be the future of daily travel as charging networks and battery technology improve.", "body1": "Major advantages: lower daily running and maintenance costs, silent smooth rides, and zero tailpipe smoke in crowded cities.", "body2": "Current challenges: higher upfront purchase price, limited fast-charging points on highways, and the need to recycle old batteries responsibly.", "conclusion": "Summary: The shift to electric transport is already underway. Final thought: Pairing EVs with solar and wind power will make future travel truly clean."}, "essay": ["With rising fuel prices and growing concern over city air pollution, electric vehicles—often called EVs—have quickly moved into the spotlight. From college students riding electric scooters to families buying electric cars, green mobility is changing how we travel.", "EVs offer several attractive benefits. Because electricity costs far less than petrol or diesel, daily commuting becomes much cheaper. Electric motors also have fewer moving parts, which means lower maintenance expenses. Best of all, EVs produce zero tailpipe emissions and run almost silently, helping cities breathe cleaner air.", "Still, a few practical hurdles remain before everyone switches completely. Electric vehicles often have a higher starting price, and long highway trips require more fast-charging stations to remove range anxiety. In addition, countries must ensure electricity comes from renewable sources and that used batteries are recycled safely.", "In conclusion, while technology is still improving, the direction is clear. As batteries become cheaper and charging points appear everywhere, electric vehicles are set to become the smart, eco-friendly future of everyday travel."]}, {"id": 33, "title": "Mental Health Matters: Breaking the Silence Among Youth", "category": "Society & Environment", "tag": "Well-being", "hints": ["Why do students easily talk about a fever or headache, but hide stress or anxiety?", "What pressures do college students commonly face today?", "How can friends, families, and colleges build a supportive environment?"], "keywords": ["emotional well-being", "stigma", "open conversation", "support system", "self-care"], "outline": {"intro": "Hook: We care for our bodies when we catch a cold, yet we often ignore our minds when we feel overwhelmed. Thesis: Treating mental health with the same care and openness as physical health is vital for today's youth.", "body1": "Why youth feel pressured: academic competition, placement worries, social media comparison, and fear of disappointing family.", "body2": "How we can help: listening without judgment, talking openly to trusted friends or counselors, taking healthy breaks, and removing shame around asking for help.", "conclusion": "Summary: Asking for support is a sign of courage, not weakness. Final thought: A kinder, more open community helps every young person thrive."}, "essay": ["When someone breaks an arm or catches a fever, they visit a doctor without hesitation. Yet when a student feels deeply stressed, anxious, or exhausted emotionally, they often stay silent out of fear of being judged. It is time to treat mental health with the same care as physical health.", "Young people today juggle many pressures at once. Heavy exam schedules, placement expectations, financial worries, and constant comparison on social media can quietly wear down a student's confidence. Carrying all of that alone makes even small setbacks feel overwhelming.", "Breaking the silence starts with simple empathy. Friends and families can help by listening patiently without offering harsh criticism. Colleges can also make a big difference by offering approachable counselors and reminding students that taking rest is normal. Daily habits like walking, sleeping well, and journaling also support emotional balance.", "In conclusion, good health means a healthy body and a peaceful mind. Speaking up when we struggle is not a sign of weakness—it is a brave first step toward healing, strength, and a happier life."]}, {"id": 34, "title": "Junk Food vs. Home-Cooked Food", "category": "Society & Environment", "tag": "Health", "hints": ["Why is fast food so tempting for busy college students?", "How does regular junk food affect your energy, focus, and long-term health?", "How can we enjoy treats occasionally without harming our health?"], "keywords": ["nutrition", "processed food", "steady energy", "homemade meals", "balanced diet"], "outline": {"intro": "Hook: Crispy fries and cheesy pizzas are hard to resist after a long day of classes. Thesis: While junk food is tasty and fast, fresh home-cooked meals are the true fuel for a sharp mind and healthy body.", "body1": "Appeal and downside of junk food: convenient and delicious, but high in sugar, salt, and unhealthy fats that cause sluggishness and long-term health issues.", "body2": "Power of home-cooked food: fresh ingredients, balanced nutrients, cleaner preparation, and steady energy for studying and sports.", "conclusion": "Summary: Food is fuel for our dreams. Final thought: Make home-cooked meals your daily habit and keep junk food as an occasional treat."}, "essay": ["Walk near any college campus and you will see colorful fast-food stalls packed with hungry students. Junk food is quick, tasty, and easy to share, which makes it a daily temptation. However, our bodies quickly feel the difference between fast food and home-cooked meals.", "Junk food is designed to delight our taste buds using extra salt, sugar, and deep-fried oils. While it gives a quick burst of pleasure, that energy crashes soon after, leaving us feeling sleepy in afternoon classes. Over time, eating heavily processed food every day can lead to poor stamina, weight gain, and health problems.", "Home-cooked food, on the other hand, nourishes both the body and the brain. Meals prepared at home use fresher vegetables, grains, and cleaner oil in balanced portions. They keep our immunity strong, support clear thinking during exams, and cost far less than eating out every day.", "In conclusion, healthy living does not mean never enjoying a burger or snack with friends. It simply means keeping fresh, home-cooked food as our everyday foundation and treating junk food as an occasional pleasure."]}, {"id": 35, "title": "Public Transport vs. Personal Vehicles", "category": "Society & Environment", "tag": "Urban Life", "hints": ["How does taking a bus or metro help reduce traffic jams and air pollution?", "Why do many people still prefer their own two-wheeler or car?", "What improvements would encourage more people to choose public transport?"], "keywords": ["traffic congestion", "affordable commute", "carbon footprint", "last-mile connectivity", "smart cities"], "outline": {"intro": "Hook: Anyone stuck in evening rush-hour traffic knows how crowded our city roads have become. Thesis: Personal vehicles offer door-to-door comfort, but strong public transport is the only sustainable way to keep cities moving.", "body1": "Why public transport wins for society: one bus or metro train replaces dozens of cars, cuts fuel costs, lowers pollution, and lets commuters read or relax.", "body2": "Why people still use personal vehicles: flexible timings, privacy, and easier access to areas where bus or metro routes do not reach.", "conclusion": "Summary: Clean, punctual public transit benefits everyone. Final thought: Choosing buses, trains, or carpooling whenever possible makes our cities greener and calmer."}, "essay": ["As cities grow rapidly, traffic jams and air pollution have become daily headaches for commuters. Deciding between using public transport and driving a personal vehicle affects not only our wallet, but also the future of our cities.", "Public transport—such as buses, metros, and local trains—is the smartest solution for crowded roads. A single full bus carries as many passengers as thirty cars while using a fraction of the road space and fuel. Commuters also save money on parking and maintenance, and they can spend travel time reading or listening to podcasts instead of fighting traffic.", "Even so, personal bikes and cars remain popular because they offer door-to-door convenience and flexible schedules. In neighborhoods where buses are crowded, delayed, or infrequent, people naturally turn to their own vehicles for comfort and reliability.", "In conclusion, the real answer is to make public transport cleaner, safer, and better connected. When buses and metros run on time and reach more neighborhoods, choosing public transit becomes an easy win for both commuters and the environment."]}, {"id": 36, "title": "Why Financial Literacy Should Be Taught in College", "category": "Society & Environment", "tag": "Money Smarts", "hints": ["What financial decisions do freshers face as soon as they get their first salary?", "Why do many young earners struggle with savings, EMIs, or taxes?", "What 3 simple money habits should every graduate know?"], "keywords": ["budgeting", "emergency fund", "compound interest", "impulse spending", "financial freedom"], "outline": {"intro": "Hook: Colleges teach complex equations and theories, yet many graduates do not know how to budget their first paycheck. Thesis: Teaching basic financial literacy in college prepares students for a stress-free, independent adult life.", "body1": "Common money traps for beginners: overspending on easy EMIs, ignoring savings, falling for get-rich-quick schemes, and feeling confused about basic taxes.", "body2": "Essential habits to teach: tracking expenses, saving a portion of every paycheck first, building an emergency fund, and understanding safe long-term investing.", "conclusion": "Summary: Earning money is only half the skill; managing it is the other half. Final thought: Simple money lessons in college pay lifelong dividends."}, "essay": ["Students spend more than fifteen years learning math, science, and communication so they can earn a good living. Yet surprisingly few colleges teach students how to manage the money they earn. Adding basic financial literacy to college education is a practical step every student needs.", "When fresh graduates receive their first salary, excitement often leads to careless spending. Easy credit cards, flashy online sales, and tempting EMIs can quickly trap young earners in debt before they even realize it. Without basic knowledge of taxes, insurance, or inflation, even a good salary can disappear by the end of the month.", "A short, beginner-friendly course in college could prevent these mistakes. Students should learn how to make a simple monthly budget, save before spending, build a small emergency fund, and understand the power of steady long-term investing. Learning how to spot financial scams is equally valuable.", "In conclusion, financial literacy is not just for commerce or finance majors—it is a life skill for everyone. Teaching students to respect and plan their money early gives them confidence, security, and true independence."]}, {"id": 37, "title": "Climate Change: What Can One Student Really Do?", "category": "Society & Environment", "tag": "Environment", "hints": ["Why do individuals sometimes feel too small to fight a global issue like climate change?", "What everyday choices — electricity, water, food waste, transport — actually add up?", "How does personal action inspire friends and family?"], "keywords": ["sustainability", "energy conservation", "food waste", "ripple effect", "shared responsibility"], "outline": {"intro": "Hook: Hearing news about melting glaciers and record summer heat can make one student feel powerless. Thesis: While big policies matter, everyday habits of millions of students create a powerful ripple effect against climate change.", "body1": "Simple daily actions: switching off unused fans and lights, avoiding food waste in hostels, saving water, planting trees, and carrying reusable items.", "body2": "Power of voice and example: choosing sustainable brands, taking part in campus green drives, and encouraging family and friends to adopt greener habits.", "conclusion": "Summary: No single person can fix the planet alone, but nobody is too small to help. Final thought: Start where you are, with what you use every day."}, "essay": ["Climate change is one of the biggest challenges facing our generation. Rising temperatures, unpredictable rains, and water shortages affect communities everywhere. Because the problem is global, many students wonder whether their small personal choices even matter.", "The truth is that global change is built from millions of everyday habits. A single student can make an immediate difference by switching off lights and fans when leaving a room, taking shorter showers, and putting only as much food on their plate as they can finish. Walking or taking public transport for short distances also lowers carbon emissions.", "Equally important is the ripple effect of our example. When you carry a reusable bottle, repair items instead of throwing them away, or join a weekend tree-planting drive, friends notice and often join in. Young people also shape the future as voters, engineers, and consumers who can demand cleaner energy and eco-friendly products.", "In conclusion, we do not need to be perfect to help the Earth; we just need to be consistent. When millions of students take small, thoughtful actions together, those drops become a wave of real change."]}, {"id": 38, "title": "Volunteering and Giving Back to the Community", "category": "Society & Environment", "tag": "Social Impact", "hints": ["What simple ways can college students volunteer (teaching kids, blood donation, clean-up drives)?", "How does helping others also help the volunteer grow in empathy and leadership?", "Why do recruiters appreciate community service on a resume?"], "keywords": ["empathy", "community service", "social responsibility", "leadership", "purpose"], "outline": {"intro": "Hook: True education is not just about building a career; it is also about becoming a kinder citizen. Thesis: Volunteering benefits communities in need while teaching students empathy, teamwork, and real-world leadership.", "body1": "How volunteering helps society: tutoring underprivileged children, organizing campus clean-ups, supporting animal shelters, or visiting senior citizens brings real hope.", "body2": "How it helps the student: builds gratitude, improves communication with diverse people, strengthens teamwork, and gives a deep sense of purpose.", "conclusion": "Summary: Giving time is one of the richest gifts we own. Final thought: Even two hours a month of community service can brighten someone's world—and yours."}, "essay": ["College life is often focused on grades, resumes, and personal goals. Yet some of the most meaningful lessons happen outside the classroom when students step forward to help others through volunteering.", "Community service creates direct, visible good. Students can spend a Sunday teaching basic math or English to neighborhood children, join a park clean-up drive, or help organize a blood donation camp. Even small acts of kindness remind people in difficult situations that their community cares about them.", "Surprisingly, volunteers often receive just as much as they give. Working with people from different walks of life builds empathy, patience, and gratitude for what we have. Planning a charity event also sharpens practical skills like teamwork, budgeting, and leadership—qualities that employers deeply value.", "In conclusion, volunteering reminds us that success feels empty if we keep it only to ourselves. Giving a few hours of our time and energy helps build a gentler society while shaping us into grounded, compassionate leaders."]}, {"id": 39, "title": "Women in Leadership and Technology", "category": "Society & Environment", "tag": "Equality", "hints": ["Why is having diverse voices in tech and leadership teams good for everyone?", "What barriers have women historically faced in entering senior roles?", "How can schools, families, and companies encourage equal opportunities?"], "keywords": ["diversity", "equal opportunity", "role models", "innovation", "inclusive workplace"], "outline": {"intro": "Hook: Today, women are leading global companies, designing spacecraft, and building breakthrough software. Thesis: Encouraging more women in leadership and technology is not only fair—it makes organizations smarter and more innovative.", "body1": "Value of diverse teams: brings fresh viewpoints, helps build products that work well for all users, and unlocks half of the world's talent.", "body2": "How to support progress: encouraging girls in STEM early, offering mentorship and fair parental policies at work, and celebrating visible role models.", "conclusion": "Summary: Talent has no gender. Final thought: When every capable person gets an equal stage, society moves forward faster."}, "essay": ["Across the world, women are breaking old barriers and excelling as engineers, scientists, entrepreneurs, and company leaders. Still, women remain underrepresented in many senior technology and management roles. Expanding opportunities for women in these fields benefits everyone.", "Diverse teams simply perform better. When people with different life experiences sit at the decision-making table, they spot blind spots and design better solutions. Technology shapes daily life for billions of men and women alike, so having women help build and lead that technology leads to smarter, fairer products.", "To keep this progress growing, support must start early and continue through every career stage. Families and schools should encourage girls to explore science, coding, and public speaking with confidence. Workplaces can help by ensuring equal pay, providing strong mentorship, and offering flexible support for working parents.", "In conclusion, leadership and innovation should be decided by ability and passion, never by gender. Creating inclusive classrooms and workplaces unlocks tremendous human potential and builds a brighter future for all."]}, {"id": 40, "title": "Fake News in the Digital Age: How to Spot the Truth", "category": "Society & Environment", "tag": "Media Literacy", "hints": ["Why do shocking or angry forwarded messages spread faster than boring facts?", "What harm can a single fake message cause to families or communities?", "What simple 3-step check should we do before clicking 'Forward'?"], "keywords": ["misinformation", "fact-checking", "reliable source", "critical thinking", "responsible sharing"], "outline": {"intro": "Hook: A false rumor can travel across thousands of phones before the truth even gets dressed. Thesis: In a world of instant forwards, checking facts before sharing is every citizen's responsibility.", "body1": "Why fake news spreads: emotional headlines, edited photos, and the habit of forwarding messages quickly without reading carefully.", "body2": "How to fight it: pause when a post makes you angry or shocked, check trusted news outlets, verify the date and source, and refuse to forward unverified claims.", "conclusion": "Summary: Being informed requires a few seconds of healthy doubt. Final thought: Think before you forward—your click can stop a rumor in its tracks."}, "essay": ["In the past, news came from newspapers and television channels that followed editorial checks. Today, anyone with a smartphone can create a dramatic message and send it to thousands of people within minutes. As a result, fake news has become one of the biggest challenges of the digital age.", "False stories spread rapidly because they are designed to trigger strong emotions like fear, anger, or excitement. Edited videos, fake health cures, and misleading headlines trick well-meaning people into hitting 'Forward' immediately. Unchecked rumors can cause unnecessary panic, harm reputations, and divide communities.", "Fortunately, every student can help stop misinformation with a few simple habits. Whenever a post sounds too shocking or too good to be true, pause before sharing. Check whether trusted news organizations are reporting the same story, look at the date of the article, and verify quotes or images from reliable sources.", "In conclusion, technology gives us the power to share information instantly, and with that power comes responsibility. Practicing calm critical thinking and fact-checking keeps our conversations honest and our communities safe."]}, {"id": 41, "title": "Time Management for Busy College Students", "category": "Mindset & Growth", "tag": "Productivity", "hints": ["Why do students often feel busy all day yet still rush before deadlines?", "What simple techniques — like a to-do list or studying in 25-minute blocks — actually work?", "Why should rest and fun also be part of a good schedule?"], "keywords": ["prioritization", "procrastination", "daily planner", "small chunks", "consistency"], "outline": {"intro": "Hook: Every student receives the exact same 24 hours in a day, yet some stay calm while others constantly race the clock. Thesis: Good time management is not about working non-stop—it is about focusing on the right tasks first.", "body1": "Why time slips away: procrastination, multitasking with phone notifications, and waiting until the last night to start big assignments.", "body2": "Simple strategies that work: list your top three daily priorities, break big projects into small chunks, keep distractions away during study blocks, and schedule proper rest.", "conclusion": "Summary: Managing time reduces stress and increases freedom. Final thought: Plan your day for five minutes each morning, and watch your confidence grow."}, "essay": ["Balancing classes, assignments, placement prep, hobbies, and rest can make college life feel like a juggling act. Many students wish for extra hours in the day, yet the real secret is learning how to manage the hours we already have.", "Most time problems come from procrastination and distraction rather than a lack of hours. Checking phone messages every five minutes breaks concentration, turning a one-hour assignment into a three-hour struggle. Leaving exam revision until the final night also creates panic and poor memory.", "Effective time management can be surprisingly simple. Start each morning by writing down the three most important tasks for the day. Break large projects into small, manageable steps and work on them in focused 25-minute sessions with your phone kept aside. Just as importantly, schedule guilt-free time for friends, exercise, and sleep so your mind stays fresh.", "In conclusion, time management is not about filling every minute with work; it is about making room for what matters most. Building this simple habit in college prepares you for a calm, successful career."]}, {"id": 42, "title": "Overcoming Stage Fear and Speaking With Confidence", "category": "Mindset & Growth", "tag": "Communication", "hints": ["What physical signs of stage fear do almost all beginners feel (fast heartbeat, shaky voice)?", "How does good preparation and starting with small groups reduce fear?", "Why is the audience usually rooting for you to succeed?"], "keywords": ["public speaking", "preparation", "deep breathing", "eye contact", "gradual practice"], "outline": {"intro": "Hook: Even confident students often feel butterflies in their stomach when handed a microphone. Thesis: Stage fear is completely normal, and anyone can overcome it through preparation, calm breathing, and steady practice.", "body1": "Why we feel nervous: fear of forgetting lines, worrying about being judged, and expecting perfection on the very first try.", "body2": "Practical ways to beat it: practice aloud beforehand, take a slow deep breath before starting, focus on helping the audience rather than impressing them, and speak in small groups first.", "conclusion": "Summary: Confidence is built by doing, not by waiting for fear to vanish. Final thought: Every great speaker once felt nervous during their first speech."}, "essay": ["Standing in front of a classroom or interview panel to speak makes almost everyone nervous at first. A racing heartbeat, sweaty palms, or a trembling voice can feel scary, yet stage fear is one of the most common—and curable—challenges students face.", "Most stage fear comes from worrying too much about what others will think. We imagine the audience waiting for us to make a mistake. In reality, listeners want the speaker to do well, and they rarely notice tiny pauses or nerves as much as we think they do.", "Overcoming fear starts with preparation and small steps. Know your opening lines well, practice speaking aloud in front of a mirror or a friend, and take two slow, deep breaths before beginning. Instead of memorizing every word like a robot, focus on key bullet points and imagine talking warmly to one friendly face in the room. Joining group discussions or speaking clubs makes each attempt easier.", "In conclusion, courage does not mean having zero butterflies—it means getting them to fly in formation. With patient practice, your voice grows steadier, and public speaking turns from a fear into a superpower."]}, {"id": 43, "title": "Why Reading Habits Still Matter in the Video Era", "category": "Mindset & Growth", "tag": "Learning", "hints": ["Why do many people prefer watching a 60-second video over reading an article or book?", "How does regular reading improve your writing, vocabulary, and interview speaking?", "How can a busy student build a reading habit in just 10 minutes a day?"], "keywords": ["vocabulary", "deep focus", "comprehension", "perspective", "daily habit"], "outline": {"intro": "Hook: In a world full of 30-second reels and instant podcasts, sitting down with a book can feel old-fashioned. Thesis: Yet regular reading remains one of the best ways to sharpen focus, language, and independent thinking.", "body1": "Benefits of reading: naturally improves grammar and vocabulary for placement tests, trains deep concentration, and lowers stress.", "body2": "How to start easily: pick topics you genuinely enjoy—stories, biographies, or articles—and read just ten pages before sleep.", "conclusion": "Summary: Readers become clearer thinkers and stronger communicators. Final thought: Ten quiet minutes with a good book each day can transform your mind over a year."}, "essay": ["Today, almost any idea can be watched in a short video or heard in a quick podcast. Because visual content is so effortless, many students wonder whether reading books and articles still matters. The answer is a clear yes.", "Reading exercises the brain in ways passive watching cannot. When you read, your mind actively connects words, imagines scenes, and follows longer arguments. This builds deep concentration—a rare and valuable skill in a distracted world. For placement candidates, regular reading also improves vocabulary, sentence flow, and comprehension naturally, making essays and interviews much easier.", "Building a reading habit does not mean forcing yourself through boring textbooks. Start with whatever genuinely excites you: mystery novels, inspiring biographies, science blogs, or short stories. Reading for just ten to fifteen minutes every night before bed relaxes the mind and adds up to several complete books a year.", "In conclusion, videos are great for quick previews, but reading builds lasting depth. A student who reads regularly gains stronger words, calmer focus, and a wider understanding of the world."]}, {"id": 44, "title": "Smart Work vs. Hard Work", "category": "Mindset & Growth", "tag": "Success", "hints": ["What does 'hard work' look like when someone studies without a plan?", "What does 'smart work' add to effort (planning, choosing the right method, learning from feedback)?", "Can smart work succeed without any hard work at all?"], "keywords": ["strategy", "consistent effort", "efficiency", "direction", "winning combination"], "outline": {"intro": "Hook: Students are often told to work smart instead of just working hard. Thesis: Hard work provides the engine, while smart work provides the steering wheel—real success needs both.", "body1": "Value of hard work: builds discipline, grit, and the willingness to keep going when tasks get tough.", "body2": "Value of smart work: uses planning, prioritization, and better tools so energy is spent on what creates the biggest results.", "conclusion": "Summary: Effort without direction wastes energy; clever plans without effort stay dreams. Final thought: Plan smartly first, then work hard with full heart."}, "essay": ["People love debating whether hard work or smart work is the real secret to success. Some admire those who put in long, tireless hours, while others praise people who finish tasks quickly using clever methods. In truth, the best results happen when both work together.", "Hard work is the foundation of every meaningful achievement. Learning a programming language, mastering an instrument, or preparing for placements requires patience, repetition, and honest effort. Without hard work, even the smartest plan remains just an idea on paper.", "Smart work makes that effort far more effective. Instead of studying blindly for ten hours, a smart student reviews past exam patterns, focuses on weak chapters first, and uses active recall to remember faster. Smart work asks, 'Is there a clearer, better way to solve this?' before rushing ahead.", "In conclusion, hard work without strategy can lead to exhaustion, while smart work without effort leads nowhere. Think of hard work as the fuel and smart work as the map—together, they take you to your goal smoothly."]}, {"id": 45, "title": "The Role of Sports and Fitness in Student Life", "category": "Mindset & Growth", "tag": "Health & Teamwork", "hints": ["How does physical activity help students handle exam stress and sleep better?", "What life lessons do team sports like cricket, football, or badminton teach?", "Why shouldn't students give up play completely when college gets busy?"], "keywords": ["stamina", "team spirit", "sportsmanship", "stress buster", "active mind"], "outline": {"intro": "Hook: As exams approach, sports and exercise are usually the first things students cut from their routine. Thesis: Staying active through sports keeps the body fit, refreshes the mind, and teaches unforgettable life lessons.", "body1": "Physical and mental boost: improves stamina, clears exam stress, sharpens memory, and helps students sleep deeply.", "body2": "Character building: teaches teamwork, discipline, handling victory with humility, and bouncing back cleanly after a loss.", "conclusion": "Summary: A healthy body supports a sharp brain. Final thought: Make at least thirty minutes of play or movement part of your daily college life."}, "essay": ["When college schedules get packed with classes, labs, and placement preparation, many students stop playing sports or exercising. They assume every spare minute must be spent at a desk. Yet stepping onto a playground or going for a brisk walk actually makes students better learners.", "Physical activity is a natural stress buster. Playing badminton, football, running, or practicing yoga releases energy, refreshes a tired brain, and improves sleep quality. Students who stay active often notice better concentration and stronger stamina during long study sessions and exam weeks.", "Beyond fitness, sports teach lessons that textbooks rarely capture. On the field, you learn to trust teammates, follow rules, stay calm under pressure, and accept both wins and losses with grace. These exact qualities—team spirit, discipline, and resilience—are what companies look for in future leaders.", "In conclusion, sports are not a distraction from studies; they are a partner to them. Setting aside even thirty minutes a day for movement keeps students healthier, happier, and sharper in every area of life."]}, {"id": 46, "title": "Patience in an Instant-Delivery World", "category": "Mindset & Growth", "tag": "Modern Mindset", "hints": ["How have 10-minute delivery apps and instant streaming changed how long we are willing to wait?", "What important things in life — like skills, trust, and careers — still take time to grow?", "How can practicing patience make us calmer and happier?"], "keywords": ["instant gratification", "long-term growth", "calmness", "persistence", "worth waiting for"], "outline": {"intro": "Hook: Today we get groceries in ten minutes and movies in one click, so waiting even five minutes feels frustrating. Thesis: While fast services are convenient, patience remains essential for building real skills, relationships, and careers.", "body1": "The instant culture: fast apps make life easy, yet they quietly train us to quit quickly when something does not give instant results.", "body2": "Why real growth needs time: mastering English, coding, fitness, or a meaningful career happens slowly through daily drops of effort.", "conclusion": "Summary: Fast is great for deliveries, not for deep personal growth. Final thought: Trust the process and stay patient while your hard work takes root."}, "essay": ["We live in an era of remarkable speed. Groceries arrive in ten minutes, messages cross the globe in a second, and entire television seasons stream on demand. While this convenience is wonderful, it has quietly made patience a rare virtue.", "Because almost everything feels instant, we easily grow frustrated when real life moves slowly. Many beginners give up on learning a new language, coding skill, or workout plan after just two weeks because they do not see immediate perfection. Chasing instant gratification makes it harder to stick with worthwhile goals.", "Yet the most valuable things in life still grow slowly. Just like a tree needs steady sunlight and water before bearing fruit, real confidence, deep friendships, and strong careers take months and years of quiet effort. Patience keeps us calm during setbacks and lets small daily improvements add up.", "In conclusion, enjoying modern speed is fine, as long as we do not expect overnight magic from ourselves. When we combine steady effort with patience, we give our dreams the time they need to bloom."]}, {"id": 47, "title": "Small Daily Habits That Shape Your Future", "category": "Mindset & Growth", "tag": "Self-Improvement", "hints": ["Why do tiny daily habits often beat big New Year resolutions?", "What are 2 or 3 small habits a student can do in 10 minutes a day?", "How do tiny improvements multiply over a whole year?"], "keywords": ["tiny steps", "routine", "compound effect", "self-discipline", "steady progress"], "outline": {"intro": "Hook: Many people wait for a big burst of motivation to change their lives, only to quit a week later. Thesis: Small, repeatable daily habits shape our future far more reliably than occasional big efforts.", "body1": "Why small habits work: they feel easy to start, do not depend on mood, and remove the fear of huge tasks.", "body2": "Examples for students: learning two new English words daily, solving one aptitude puzzle, drinking enough water, or tidying your desk each night.", "conclusion": "Summary: Success is the sum of small efforts repeated daily. Final thought: Pick one tiny positive habit today and protect it every day."}, "essay": ["When students dream about transforming their lives, they often make huge promises: studying eight hours a day, waking up at 4 AM, or never touching their phone again. Usually, those extreme plans fade within a week. Real, lasting change almost always comes from small daily habits.", "Small habits work because they feel friendly and achievable. Reading five pages, solving two aptitude questions, or taking a fifteen-minute walk does not feel overwhelming even on a tiring day. Because it is easy to start, you show up consistently, and consistency builds identity and self-trust.", "Over months, tiny actions create a powerful compound effect. Practicing English speaking for ten minutes every day may feel minor on day one, yet after six months, you sound noticeably smoother and more confident in interviews. In the same way, small negative habits—like sleeping late every night—quietly drain our energy over time.", "In conclusion, your future is hidden inside your daily routine. You do not need dramatic overnight changes; simply choose one or two small, positive habits today and repeat them faithfully."]}, {"id": 48, "title": "Listening: The Most Underrated Communication Skill", "category": "Mindset & Growth", "tag": "Soft Skills", "hints": ["When people think of 'good communication,' why do they mostly think about speaking?", "What is the difference between hearing words and truly listening?", "How does active listening help in group discussions, interviews, and friendships?"], "keywords": ["active listening", "understanding", "empathy", "interrupting", "thoughtful response"], "outline": {"intro": "Hook: Most of us spend years learning how to speak impressively, yet very few practice how to listen well. Thesis: Active listening is the secret backbone of clear communication, strong teamwork, and better interviews.", "body1": "Common listening mistakes: checking phones while others talk, interrupting mid-sentence, or only waiting for your own turn to speak.", "body2": "Power of active listening: helps you answer interview questions accurately, prevents workplace errors, and makes friends and teammates feel genuinely respected.", "conclusion": "Summary: Good speakers catch attention, but good listeners win trust. Final thought: Listen first to understand, and your words will carry twice the weight."}, "essay": ["Whenever students prepare to improve their communication skills, they usually focus on speaking faster, using impressive words, or practicing speeches. Yet one half of every conversation is often forgotten: listening.", "There is a big difference between merely hearing noise and actively listening. Too often, while someone is talking, we glance at our phones or rehearse our own reply instead of absorbing their point. This leads to misunderstandings, repeated mistakes at work, and conversations where nobody feels heard.", "Active listening transforms both personal and professional life. In a placement interview or group discussion, listening carefully ensures you answer the exact question asked rather than going off-topic. Among friends and teammates, giving someone your full attention, nodding, and asking thoughtful follow-up questions builds instant trust and respect.", "In conclusion, communication is a two-way bridge, and listening is its strongest pillar. When we slow down and truly listen to understand others, we learn faster, make better decisions, and become people others genuinely enjoy working with."]}, {"id": 49, "title": "Curiosity Is More Important Than Memorizing Marks", "category": "Mindset & Growth", "tag": "Education", "hints": ["What happens to memorized notes a week after an exam ends?", "How does asking 'why' and 'how' make learning genuinely enjoyable?", "Why do companies love hiring curious learners?"], "keywords": ["rote learning", "asking questions", "lifelong learner", "innovation", "deep understanding"], "outline": {"intro": "Hook: Many students memorize pages of answers the night before an exam and forget them the very next afternoon. Thesis: Marks matter for milestones, but curiosity is what creates lasting knowledge and career growth.", "body1": "Limits of rote memorization: works only for predictable questions and fails when real-world problems look slightly different.", "body2": "Power of curiosity: turns studying into discovery, helps you connect ideas creatively, and keeps you excited to learn new tools throughout your career.", "conclusion": "Summary: Exams end after college, but learning continues for life. Final thought: Never lose the habit of asking 'why' and exploring beyond the syllabus."}, "essay": ["From school days onward, students are often rewarded for memorizing definitions word for word and reproducing them neatly on exam sheets. While good marks certainly open doors, pure memorization rarely prepares us for the real world. Curiosity is what truly drives lifelong growth.", "Rote learning has a short shelf life. When we memorize answers without understanding them, the information fades quickly once exams finish. Worse, if an interviewer twists a familiar question slightly, a student who only memorized steps feels stuck immediately.", "Curiosity works differently. A curious student asks 'why does this work?' and 'where is it used in real life?' That simple mindset turns boring chapters into interesting puzzles. In modern workplaces where tools and technologies update every year, companies value curious learners who gladly explore, experiment, and pick up new skills on their own.", "In conclusion, marks show what you remembered on one day, while curiosity shows how far you can grow tomorrow. Keep your grades healthy, but let curiosity be the spark that guides your learning."]}, {"id": 50, "title": "Dealing With Exam and Placement Stress", "category": "Mindset & Growth", "tag": "Student Life", "hints": ["Why do exams and placement drives make even well-prepared students feel anxious?", "What unhealthy habits make stress worse (skipping sleep, comparing with friends)?", "What calm, practical steps help you stay steady during tough weeks?"], "keywords": ["calm preparation", "perspective", "healthy routine", "self-belief", "one step at a time"], "outline": {"intro": "Hook: Walking into an exam hall or waiting outside a placement interview room can make anyone's palms sweat. Thesis: A little pressure is natural, and simple preparation and self-care habits keep stress from taking over.", "body1": "What fuels stress: last-minute cramming, comparing yourself with classmates, skipping sleep, and treating one test as the end of the world.", "body2": "Healthy ways to cope: revise steadily in small chunks, sleep well before the big day, practice deep breathing, and talk openly with supportive friends or mentors.", "conclusion": "Summary: No single exam or interview defines your entire future. Final thought: Prepare sincerely, breathe deeply, and trust your steady effort."}, "essay": ["Exam season and campus placement drives are exciting milestones, yet they often bring waves of stress. Watching friends get selected or worrying about tough questions can easily make a student doubt their own abilities.", "Stress usually grows louder when we fall into unhelpful habits. Studying all night without sleep leaves the brain foggy, while constantly comparing our journey with classmates creates needless panic. When we convince ourselves that one single test decides our whole life, fear blocks clear thinking.", "Managing stress starts with calm, steady routines. Breaking preparation into small daily targets reduces last-minute panic. Protecting seven hours of sleep, eating light healthy meals, and taking short evening walks keep the mind sharp. On the morning of an interview or exam, a few slow breaths and positive self-talk remind you of the hard work you have already done.", "In conclusion, feeling nervous simply means you care about your future. Keep perspective: there are always multiple opportunities ahead. Prepare honestly, take care of your mind, and take one confident step at a time."]}, {"id": 51, "title": "Why Kindness Is a Quiet Superpower", "category": "Mindset & Growth", "tag": "Values", "hints": ["What small everyday acts of kindness cost zero money yet brighten someone's day?", "How does kindness improve teamwork in a college or office?", "Why is being kind a sign of strength rather than weakness?"], "keywords": ["compassion", "small gestures", "positive atmosphere", "respect", "inner strength"], "outline": {"intro": "Hook: In a competitive world, people sometimes think being harsh is the only way to get ahead. Thesis: In reality, kindness is a quiet superpower that builds strong relationships, happier teams, and lasting respect.", "body1": "Everyday kindness in action: thanking support staff, helping a confused fresher, sharing notes willingly, or offering an encouraging word to a nervous friend.", "body2": "Why kindness wins at work and life: creates safe, supportive teams where people do their best work, and leaves a warm reputation that outlasts titles.", "conclusion": "Summary: Being kind does not mean letting people walk over you—it means choosing warmth with strength. Final thought: Leave every room a little brighter than you found it."}, "essay": ["In a fast, competitive world, people often admire loud confidence and sharp ambition while overlooking simple kindness. Yet, if we think about the teachers, friends, or mentors we remember most fondly, kindness is almost always the quality that stands out.", "Kindness does not require grand gestures or money. It shows up in small everyday moments: holding a door open, thanking the bus driver or canteen staff, helping a classmate understand a tough topic, or checking in on a friend who seems quiet. These tiny acts take only seconds, yet they can completely change someone's day.", "Even in professional workplaces, kindness is a real strength. Teams led with respect and empathy communicate more openly, solve problems faster, and support one another under tight deadlines. Being kind does not mean being weak; it takes real inner strength to stay patient and polite when things get stressful.", "In conclusion, skills may help us win a job, but kindness helps us win hearts and build meaningful lives. Choosing to be gentle, respectful, and helpful is a quiet superpower anyone can practice every day."]}, {"id": 52, "title": "My Dream Career Five Years From Now", "category": "Mindset & Growth", "tag": "Personal Vision", "hints": ["What kind of work makes you feel proud and excited to wake up for?", "What skills, certifications, or habits do you want to build over the next five years?", "How do you want your career to help both your family and society?"], "keywords": ["clear vision", "continuous growth", "meaningful work", "milestones", "responsibility"], "outline": {"intro": "Hook: Interviewers love asking, 'Where do you see yourself in five years?' because it reveals our hopes and direction. Thesis: Five years from now, I want a career defined not just by a job title, but by real skill, continuous learning, and meaningful impact.", "body1": "Professional goals: becoming a reliable specialist in my field, leading small projects smoothly, and mentoring new freshers the way seniors guide me today.", "body2": "Personal values: keeping a healthy work-life balance, supporting my family proudly, and using my skills to solve real everyday problems.", "conclusion": "Summary: A five-year dream becomes reality through today's discipline. Final thought: Stay curious, work sincerely, and build the future one honest step at a time."}, "essay": ["Thinking about life five years from now is both exciting and motivating. While nobody can predict every twist in the road, having a clear vision gives direction to the choices we make today as students.", "Professionally, I hope to grow from an eager fresher into a skilled, dependable professional in my chosen domain. Over the next five years, I want to work on challenging real-world projects, sharpen both my technical and communication abilities, and earn the trust of my teammates. I would also love to mentor new joiners, sharing the lessons I learned along the way.", "Equally important to me is the quality of life surrounding my career. I want to support my family comfortably, stay connected with friends, and keep time for health and hobbies. True success, in my eyes, means doing honest work that solves real problems while still feeling peaceful and excited to keep learning.", "In conclusion, a dream career does not appear overnight; it is built quietly through today's habits. By staying curious, welcoming feedback, and working with sincerity, I am excited to turn this five-year vision into reality."]}];
+
+    const CATEGORY_STYLES = {
+      "Campus & Career": { badge: "bg-teal-50 text-teal-800 border border-teal-200", dot: "bg-teal-600" },
+      "Tech & Digital Life": { badge: "bg-blue-50 text-blue-800 border border-blue-200", dot: "bg-blue-600" },
+      "Everyday & Fun": { badge: "bg-amber-50 text-amber-800 border border-amber-200", dot: "bg-amber-600" },
+      "Society & Environment": { badge: "bg-emerald-50 text-emerald-800 border border-emerald-200", dot: "bg-emerald-600" },
+      "Mindset & Growth": { badge: "bg-orange-50 text-orange-800 border border-orange-200", dot: "bg-orange-600" }
+    };
+
+    const CATEGORIES = ["All", ...Object.keys(CATEGORY_STYLES)];
+
+    const state = {
+      selectedCategory: "All",
+      searchQuery: "",
+      practicedOnly: false,
+      practicedIds: new Set(),
+      activeTopicId: null,
+      activeView: null, // null | 'outline' | 'essay'
+      hintsVisible: true,
+      showStructureLabels: false,
+      essayFontStep: 1, // 0, 1, 2
+      openedViaRandom: false
+    };
+
+    // Safe localStorage load
+    try {
+      const saved = localStorage.getItem("placement_essay_practiced_v1");
+      if (saved) {
+        const arr = JSON.parse(saved);
+        if (Array.isArray(arr)) {
+          arr.forEach(id => state.practicedIds.add(Number(id)));
+        }
+      }
+    } catch (e) {
+      // Ignore storage errors in restricted environments
+    }
+
+    function savePracticed() {
+      try {
+        localStorage.setItem("placement_essay_practiced_v1", JSON.stringify([...state.practicedIds]));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    // DOM references
+    const els = {
+      categoryBar: document.getElementById("categoryBar"),
+      topicsGrid: document.getElementById("topicsGrid"),
+      emptyState: document.getElementById("emptyState"),
+      resultsCount: document.getElementById("resultsCount"),
+      searchInput: document.getElementById("searchInput"),
+      clearSearchBtn: document.getElementById("clearSearchBtn"),
+      practicedFilterBtn: document.getElementById("practicedFilterBtn"),
+      resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+      progressText: document.getElementById("progressText"),
+      mobileProgressNum: document.getElementById("mobileProgressNum"),
+      randomTopicBtn: document.getElementById("randomTopicBtn"),
+      guidelinesBtn: document.getElementById("guidelinesBtn"),
+      guidelinesModal: document.getElementById("guidelinesModal"),
+      closeGuidelinesBtn: document.getElementById("closeGuidelinesBtn"),
+      topicModal: document.getElementById("topicModal"),
+      closeModalBtn: document.getElementById("closeModalBtn"),
+      modalScrollBody: document.getElementById("modalScrollBody"),
+      modalTopicNum: document.getElementById("modalTopicNum"),
+      modalCategoryBadge: document.getElementById("modalCategoryBadge"),
+      modalRandomBadge: document.getElementById("modalRandomBadge"),
+      modalTitle: document.getElementById("modalTitle"),
+      modalPracticeBtn: document.getElementById("modalPracticeBtn"),
+      modalPracticeLabel: document.getElementById("modalPracticeLabel"),
+      toggleHintsBtn: document.getElementById("toggleHintsBtn"),
+      hintsContent: document.getElementById("hintsContent"),
+      modalHintsList: document.getElementById("modalHintsList"),
+      modalKeywords: document.getElementById("modalKeywords"),
+      optOutlineBtn: document.getElementById("optOutlineBtn"),
+      optOutlineIcon: document.getElementById("optOutlineIcon"),
+      optEssayBtn: document.getElementById("optEssayBtn"),
+      optEssayIcon: document.getElementById("optEssayIcon"),
+      choosePromptBox: document.getElementById("choosePromptBox"),
+      outlinePanel: document.getElementById("outlinePanel"),
+      outlineSteps: document.getElementById("outlineSteps"),
+      essayPanel: document.getElementById("essayPanel"),
+      essayBody: document.getElementById("essayBody"),
+      essayWordCount: document.getElementById("essayWordCount"),
+      highlightPartsBtn: document.getElementById("highlightPartsBtn"),
+      highlightPartsLabel: document.getElementById("highlightPartsLabel"),
+      fontDownBtn: document.getElementById("fontDownBtn"),
+      fontUpBtn: document.getElementById("fontUpBtn"),
+      copyOutlineBtn: document.getElementById("copyOutlineBtn"),
+      copyEssayBtn: document.getElementById("copyEssayBtn"),
+      switchToEssayBtn: document.getElementById("switchToEssayBtn"),
+      switchToOutlineBtn: document.getElementById("switchToOutlineBtn"),
+      prevTopicBtn: document.getElementById("prevTopicBtn"),
+      nextTopicBtn: document.getElementById("nextTopicBtn"),
+      modalRandomBtn: document.getElementById("modalRandomBtn"),
+      toast: document.getElementById("toast")
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.add("hidden"), 2200);
+    }
+
+    function copyText(text, successMessage) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMessage);
+        }).catch(() => fallbackCopy(text, successMessage));
+      } else {
+        fallbackCopy(text, successMessage);
+      }
+    }
+
+    function fallbackCopy(text, successMessage) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMessage);
+      } catch (e) {
+        showToast("Could not copy text.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getFilteredTopics() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return TOPICS.filter(t => {
+        if (state.selectedCategory !== "All" && t.category !== state.selectedCategory) return false;
+        if (state.practicedOnly && !state.practicedIds.has(t.id)) return false;
+        if (!q) return true;
+        return (
+          t.title.toLowerCase().includes(q) ||
+          t.category.toLowerCase().includes(q) ||
+          t.tag.toLowerCase().includes(q) ||
+          t.keywords.some(k => k.toLowerCase().includes(q)) ||
+          t.hints.some(h => h.toLowerCase().includes(q))
+        );
+      });
+    }
+
+    function updateProgressUI() {
+      const count = state.practicedIds.size;
+      els.progressText.textContent = `${count} / ${TOPICS.length} Practiced`;
+      els.mobileProgressNum.textContent = String(count);
+    }
+
+    function renderCategories() {
+      els.categoryBar.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const count = cat === "All" ? TOPICS.length : TOPICS.filter(t => t.category === cat).length;
+        const active = state.selectedCategory === cat;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = active
+          ? "px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#1E6B52] text-white shadow-sm transition whitespace-nowrap cursor-pointer"
+          : "px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-slate-700 border border-[#E2D9C8] hover:bg-emerald-50 transition whitespace-nowrap cursor-pointer";
+        btn.textContent = `${cat} (${count})`;
+        btn.addEventListener("click", () => {
+          state.selectedCategory = cat;
+          renderCategories();
+          renderGrid();
+        });
+        els.categoryBar.appendChild(btn);
+      });
+    }
+
+    function renderGrid() {
+      const list = getFilteredTopics();
+      els.resultsCount.textContent = `Showing ${list.length} of ${TOPICS.length} topics`;
+      els.topicsGrid.innerHTML = "";
+
+      if (list.length === 0) {
+        els.emptyState.classList.remove("hidden");
+        return;
+      }
+      els.emptyState.classList.add("hidden");
+
+      list.forEach(topic => {
+        const style = CATEGORY_STYLES[topic.category] || { badge: "bg-slate-100 text-slate-700", dot: "bg-slate-500" };
+        const isDone = state.practicedIds.has(topic.id);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "notebook-card rounded-2xl p-4 sm:p-5 text-left flex flex-col justify-between h-full cursor-pointer group focus:outline-none focus:ring-2 focus:ring-[#1E6B52]";
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-xs font-bold text-slate-400">#${String(topic.id).padStart(2, "0")}</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full truncate ${style.badge}">${topic.category}</span>
+              </div>
+              ${isDone
+                ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full shrink-0">Done</span>`
+                : `<span class="text-[11px] font-medium text-slate-400 shrink-0">${topic.tag}</span>`
+              }
+            </div>
+            <h3 class="font-bold text-slate-800 group-hover:text-[#1E6B52] text-base leading-snug transition">
+              ${topic.title}
+            </h3>
+            <p class="text-xs text-slate-500 mt-2 line-clamp-2 leading-relaxed">
+              <strong class="text-amber-700">Hint:</strong> ${topic.hints[0]}
+            </p>
+          </div>
+
+          <div class="mt-4 pt-3 border-t border-[#F0EAE0] flex items-center justify-between text-xs">
+            <span class="inline-flex items-center gap-1.5 text-slate-600 font-medium">
+              <span class="w-2 h-2 rounded-full ${style.dot}"></span>
+              Hints &bull; Outline &bull; Essay
+            </span>
+            <span class="font-semibold text-[#1E6B52] group-hover:translate-x-0.5 transition">Open &rarr;</span>
+          </div>
+        `;
+        card.addEventListener("click", () => openTopic(topic.id, false));
+        els.topicsGrid.appendChild(card);
+      });
+    }
+
+    function openTopic(topicId, viaRandom) {
+      const topic = TOPICS.find(t => t.id === topicId);
+      if (!topic) return;
+
+      state.activeTopicId = topic.id;
+      state.activeView = null; // Let the student see Hints + clear choices for Outline and Full Essay first
+      state.hintsVisible = true;
+      state.openedViaRandom = Boolean(viaRandom);
+
+      renderModalContent(topic);
+      els.topicModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      els.modalScrollBody.scrollTop = 0;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeTopicModal() {
+      els.topicModal.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function renderModalContent(topic) {
+      const style = CATEGORY_STYLES[topic.category] || { badge: "bg-slate-100 text-slate-700" };
+      els.modalTopicNum.textContent = `#${String(topic.id).padStart(2, "0")}`;
+      els.modalCategoryBadge.textContent = topic.category;
+      els.modalCategoryBadge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full ${style.badge}`;
+      els.modalTitle.textContent = topic.title;
+
+      if (state.openedViaRandom) {
+        els.modalRandomBadge.classList.remove("hidden");
+      } else {
+        els.modalRandomBadge.classList.add("hidden");
+      }
+
+      // Practiced button state
+      updateModalPracticeButton(topic.id);
+
+      // Hints
+      els.hintsContent.classList.toggle("hidden", !state.hintsVisible);
+      els.toggleHintsBtn.textContent = state.hintsVisible ? "Hide Hints" : "Show Hints";
+
+      els.modalHintsList.innerHTML = "";
+      topic.hints.forEach((hint, i) => {
+        const li = document.createElement("li");
+        li.className = "flex items-start gap-2";
+        li.innerHTML = `<span class="font-bold text-amber-700 shrink-0">${i + 1}.</span><span>${hint}</span>`;
+        els.modalHintsList.appendChild(li);
+      });
+
+      els.modalKeywords.innerHTML = "";
+      topic.keywords.forEach(word => {
+        const span = document.createElement("span");
+        span.className = "px-2.5 py-1 rounded-full bg-white border border-amber-300/80 text-xs font-medium text-amber-900";
+        span.textContent = word;
+        els.modalKeywords.appendChild(span);
+      });
+
+      // Outline content
+      const steps = [
+        { label: "Paragraph 1: Introduction", color: "bg-emerald-50 border-emerald-200 text-emerald-900", badge: "bg-emerald-600 text-white", text: topic.outline.intro },
+        { label: "Paragraph 2: Body Paragraph 1", color: "bg-blue-50 border-blue-200 text-blue-900", badge: "bg-blue-600 text-white", text: topic.outline.body1 },
+        { label: "Paragraph 3: Body Paragraph 2", color: "bg-amber-50 border-amber-200 text-amber-900", badge: "bg-amber-600 text-white", text: topic.outline.body2 },
+        { label: "Paragraph 4: Conclusion", color: "bg-purple-50 border-purple-200 text-purple-900", badge: "bg-purple-600 text-white", text: topic.outline.conclusion }
+      ];
+      els.outlineSteps.innerHTML = "";
+      steps.forEach((s, idx) => {
+        const div = document.createElement("div");
+        div.className = `rounded-xl border p-3.5 ${s.color}`;
+        div.innerHTML = `
+          <div class="flex items-center gap-2 mb-1">
+            <span class="w-5 h-5 rounded-full text-[11px] font-bold flex items-center justify-center ${s.badge}">${idx + 1}</span>
+            <h4 class="font-bold text-xs sm:text-sm">${s.label}</h4>
+          </div>
+          <p class="text-sm leading-relaxed pl-7">${s.text}</p>
+        `;
+        els.outlineSteps.appendChild(div);
+      });
+
+      // Full Essay content
+      renderEssayBody(topic);
+
+      // Update option buttons & visible panel
+      updateActiveViewUI();
+    }
+
+    function renderEssayBody(topic) {
+      const fullText = topic.essay.join(" ");
+      const words = fullText.trim().split(/\s+/).length;
+      els.essayWordCount.textContent = `${words} words`;
+
+      const fontClasses = ["text-sm leading-relaxed", "text-[15px] sm:text-base leading-relaxed", "text-lg leading-loose"];
+      els.essayBody.className = `space-y-4 text-slate-800 ${fontClasses[state.essayFontStep]}`;
+
+      const partMeta = [
+        { name: "Introduction", cls: "bg-emerald-50/80 border-l-4 border-emerald-500 pl-3.5 py-2 rounded-r-lg", tag: "text-emerald-800" },
+        { name: "Body Paragraph 1", cls: "bg-blue-50/80 border-l-4 border-blue-500 pl-3.5 py-2 rounded-r-lg", tag: "text-blue-800" },
+        { name: "Body Paragraph 2", cls: "bg-amber-50/80 border-l-4 border-amber-500 pl-3.5 py-2 rounded-r-lg", tag: "text-amber-800" },
+        { name: "Conclusion", cls: "bg-purple-50/80 border-l-4 border-purple-500 pl-3.5 py-2 rounded-r-lg", tag: "text-purple-800" }
+      ];
+
+      els.essayBody.innerHTML = "";
+      topic.essay.forEach((para, idx) => {
+        const pWrap = document.createElement("div");
+        if (state.showStructureLabels) {
+          const meta = partMeta[idx];
+          pWrap.className = meta.cls;
+          pWrap.innerHTML = `<div class="text-[11px] font-bold uppercase tracking-wider mb-1 ${meta.tag}">${meta.name}</div><p>${para}</p>`;
+        } else {
+          const p = document.createElement("p");
+          p.textContent = para;
+          pWrap.appendChild(p);
+        }
+        els.essayBody.appendChild(pWrap);
+      });
+
+      els.highlightPartsLabel.textContent = state.showStructureLabels ? "Hide Structure Labels" : "Show Structure Labels";
+    }
+
+    function updateActiveViewUI() {
+      const isOutline = state.activeView === "outline";
+      const isEssay = state.activeView === "essay";
+
+      els.optOutlineBtn.className = isOutline
+        ? "text-left p-4 rounded-2xl border-2 border-[#1E6B52] bg-emerald-50 text-emerald-950 shadow-sm transition cursor-pointer flex items-start gap-3"
+        : "text-left p-4 rounded-2xl border-2 border-[#E2D9C8] bg-white hover:border-[#1E6B52]/60 hover:bg-emerald-50/40 text-slate-800 transition cursor-pointer flex items-start gap-3";
+      els.optOutlineIcon.className = isOutline
+        ? "w-10 h-10 rounded-xl bg-[#1E6B52] text-white flex items-center justify-center shrink-0"
+        : "w-10 h-10 rounded-xl bg-emerald-100 text-[#1E6B52] flex items-center justify-center shrink-0";
+
+      els.optEssayBtn.className = isEssay
+        ? "text-left p-4 rounded-2xl border-2 border-blue-600 bg-blue-50 text-blue-950 shadow-sm transition cursor-pointer flex items-start gap-3"
+        : "text-left p-4 rounded-2xl border-2 border-[#E2D9C8] bg-white hover:border-blue-400 hover:bg-blue-50/40 text-slate-800 transition cursor-pointer flex items-start gap-3";
+      els.optEssayIcon.className = isEssay
+        ? "w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0"
+        : "w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0";
+
+      els.choosePromptBox.classList.toggle("hidden", isOutline || isEssay);
+      els.outlinePanel.classList.toggle("hidden", !isOutline);
+      els.essayPanel.classList.toggle("hidden", !isEssay);
+    }
+
+    function updateModalPracticeButton(topicId) {
+      const done = state.practicedIds.has(topicId);
+      els.modalPracticeBtn.className = done
+        ? "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-600 bg-emerald-600 text-white text-xs font-semibold transition cursor-pointer"
+        : "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#D8CFC0] bg-white hover:bg-emerald-50 text-slate-700 text-xs font-semibold transition cursor-pointer";
+      els.modalPracticeLabel.textContent = done ? "Practiced" : "Mark Practiced";
+    }
+
+    function pickRandomTopic() {
+      const pool = getFilteredTopics();
+      const source = pool.length > 0 ? pool : TOPICS;
+      let chosen = source[Math.floor(Math.random() * source.length)];
+      if (source.length > 1 && chosen.id === state.activeTopicId) {
+        const others = source.filter(t => t.id !== state.activeTopicId);
+        chosen = others[Math.floor(Math.random() * others.length)];
+      }
+      openTopic(chosen.id, true);
+    }
+
+    function navigateTopic(delta) {
+      if (state.activeTopicId === null) return;
+      const idx = TOPICS.findIndex(t => t.id === state.activeTopicId);
+      if (idx === -1) return;
+      const nextIdx = (idx + delta + TOPICS.length) % TOPICS.length;
+      openTopic(TOPICS[nextIdx].id, false);
+    }
+
+    // Event Listeners
+    els.searchInput.addEventListener("input", e => {
+      state.searchQuery = e.target.value;
+      els.clearSearchBtn.classList.toggle("hidden", !state.searchQuery);
+      renderGrid();
+    });
+
+    els.clearSearchBtn.addEventListener("click", () => {
+      state.searchQuery = "";
+      els.searchInput.value = "";
+      els.clearSearchBtn.classList.add("hidden");
+      renderGrid();
+    });
+
+    els.practicedFilterBtn.addEventListener("click", () => {
+      state.practicedOnly = !state.practicedOnly;
+      els.practicedFilterBtn.className = state.practicedOnly
+        ? "inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 border border-emerald-700 text-sm font-semibold text-white transition shadow-sm cursor-pointer shrink-0"
+        : "inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#DED6C6] text-sm font-medium text-slate-700 hover:bg-emerald-50 transition shadow-sm cursor-pointer shrink-0";
+      renderGrid();
+    });
+
+    els.resetFiltersBtn.addEventListener("click", () => {
+      state.selectedCategory = "All";
+      state.searchQuery = "";
+      state.practicedOnly = false;
+      els.searchInput.value = "";
+      els.clearSearchBtn.classList.add("hidden");
+      els.practicedFilterBtn.className = "inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#DED6C6] text-sm font-medium text-slate-700 hover:bg-emerald-50 transition shadow-sm cursor-pointer shrink-0";
+      renderCategories();
+      renderGrid();
+    });
+
+    els.randomTopicBtn.addEventListener("click", pickRandomTopic);
+    els.modalRandomBtn.addEventListener("click", pickRandomTopic);
+
+    els.closeModalBtn.addEventListener("click", closeTopicModal);
+    els.topicModal.addEventListener("click", e => {
+      if (e.target === els.topicModal) closeTopicModal();
+    });
+
+    els.guidelinesBtn.addEventListener("click", () => {
+      els.guidelinesModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+      if (window.lucide) window.lucide.createIcons();
+    });
+    els.closeGuidelinesBtn.addEventListener("click", () => {
+      els.guidelinesModal.classList.add("hidden");
+      document.body.style.overflow = "";
+    });
+    els.guidelinesModal.addEventListener("click", e => {
+      if (e.target === els.guidelinesModal) {
+        els.guidelinesModal.classList.add("hidden");
+        document.body.style.overflow = "";
+      }
+    });
+
+    els.toggleHintsBtn.addEventListener("click", () => {
+      state.hintsVisible = !state.hintsVisible;
+      els.hintsContent.classList.toggle("hidden", !state.hintsVisible);
+      els.toggleHintsBtn.textContent = state.hintsVisible ? "Hide Hints" : "Show Hints";
+    });
+
+    els.optOutlineBtn.addEventListener("click", () => {
+      state.activeView = "outline";
+      updateActiveViewUI();
+    });
+
+    els.optEssayBtn.addEventListener("click", () => {
+      state.activeView = "essay";
+      updateActiveViewUI();
+    });
+
+    els.switchToEssayBtn.addEventListener("click", () => {
+      state.activeView = "essay";
+      updateActiveViewUI();
+      els.essayPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    els.switchToOutlineBtn.addEventListener("click", () => {
+      state.activeView = "outline";
+      updateActiveViewUI();
+      els.outlinePanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    els.highlightPartsBtn.addEventListener("click", () => {
+      state.showStructureLabels = !state.showStructureLabels;
+      const topic = TOPICS.find(t => t.id === state.activeTopicId);
+      if (topic) renderEssayBody(topic);
+    });
+
+    els.fontDownBtn.addEventListener("click", () => {
+      state.essayFontStep = Math.max(0, state.essayFontStep - 1);
+      const topic = TOPICS.find(t => t.id === state.activeTopicId);
+      if (topic) renderEssayBody(topic);
+    });
+
+    els.fontUpBtn.addEventListener("click", () => {
+      state.essayFontStep = Math.min(2, state.essayFontStep + 1);
+      const topic = TOPICS.find(t => t.id === state.activeTopicId);
+      if (topic) renderEssayBody(topic);
+    });
+
+    els.copyOutlineBtn.addEventListener("click", () => {
+      const topic = TOPICS.find(t => t.id === state.activeTopicId);
+      if (!topic) return;
+      const txt = `${topic.title} — Essay Outline\n\n1. Introduction: ${topic.outline.intro}\n2. Body Paragraph 1: ${topic.outline.body1}\n3. Body Paragraph 2: ${topic.outline.body2}\n4. Conclusion: ${topic.outline.conclusion}`;
+      copyText(txt, "Outline copied to clipboard!");
+    });
+
+    els.copyEssayBtn.addEventListener("click", () => {
+      const topic = TOPICS.find(t => t.id === state.activeTopicId);
+      if (!topic) return;
+      const txt = `${topic.title}\n\n${topic.essay.join("\n\n")}`;
+      copyText(txt, "Full essay copied to clipboard!");
+    });
+
+    els.modalPracticeBtn.addEventListener("click", () => {
+      if (state.activeTopicId === null) return;
+      if (state.practicedIds.has(state.activeTopicId)) {
+        state.practicedIds.delete(state.activeTopicId);
+        showToast("Removed from practiced list");
+      } else {
+        state.practicedIds.add(state.activeTopicId);
+        showToast("Great job! Marked as practiced");
+      }
+      savePracticed();
+      updateProgressUI();
+      updateModalPracticeButton(state.activeTopicId);
+      renderGrid();
+    });
+
+    els.prevTopicBtn.addEventListener("click", () => navigateTopic(-1));
+    els.nextTopicBtn.addEventListener("click", () => navigateTopic(1));
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        if (!els.guidelinesModal.classList.contains("hidden")) {
+          els.guidelinesModal.classList.add("hidden");
+          document.body.style.overflow = "";
+        } else if (!els.topicModal.classList.contains("hidden")) {
+          closeTopicModal();
+        }
+      }
+    });
+
+    // Initial render
+    updateProgressUI();
+    renderCategories();
+    renderGrid();
+    if (window.lucide) window.lucide.createIcons();
+  </script>
+</body>
+</html>

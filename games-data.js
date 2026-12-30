@@ -106,5 +106,33 @@ window.SOFT_SKILLS_GAMES = [
     accent: "from-indigo-500 to-violet-500",
     tags: ["3D Scenes", "Place / Move / Time", "Fill in the Blanks", "336 Questions"],
     players: "Solo / Classroom"
+  },
+  {
+    id: "email-writing-studio",
+    title: "Placement Email Writing Studio",
+    subtitle: "Paper Test Guide & 120 Practice Examples",
+    description:
+      "Master placement-style email writing with a step-by-step paper test format guide and 120 real-world examples (60 professional & 60 non-professional) with practice tracking.",
+    category: "Writing & Placement",
+    format: "html",
+    path: "./games/email-writing-studio.html",
+    icon: "fa-envelope-open-text",
+    accent: "from-emerald-600 to-teal-500",
+    tags: ["120 Examples", "Paper Test Guide", "Pro & Casual", "Practice Tracker"],
+    players: "Solo / Classroom"
+  },
+  {
+    id: "essay-writing-studio",
+    title: "Placement Essay Studio",
+    subtitle: "52 Beginner-Friendly Topics, Outlines & Samples",
+    description:
+      "Build structured placement essays across 52 beginner-friendly topics complete with writing guidelines, hints, paragraph outlines, sample essays, and random topic selection.",
+    category: "Writing & Placement",
+    format: "html",
+    path: "./games/essay-writing-studio.html",
+    icon: "fa-pen-nib",
+    accent: "from-teal-500 to-amber-500",
+    tags: ["52 Topics", "Outlines & Hints", "Sample Essays", "Guidelines"],
+    players: "Solo / Classroom"
   }
 ];
